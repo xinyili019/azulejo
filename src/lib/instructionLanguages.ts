@@ -1,6 +1,20 @@
 import { learningTranslations } from "./learningTranslations";
 // Instruction translations are separate from the available vocabulary translations.
 export type InstructionLocale = "en" | "zhHans" | "zhHant" | "fr" | "es" | "bn" | "ar" | "hi" | "ur" | "uk" | "ne" | "fa" | "ru" | "it";
+const swipeTourInstruction = "If you know the word, swipe left. If you are unsure, tap the tile to check the meaning.";
+const swipeTourTranslations: Partial<Record<InstructionLocale, string>> = {
+  fr: "Si vous connaissez le mot, balayez vers la gauche. Sinon, touchez la tuile pour voir son sens.",
+  es: "Si conoces la palabra, desliza a la izquierda. Si no estás seguro, toca la ficha para ver su significado.",
+  bn: "শব্দটি জানা থাকলে বাঁ দিকে সোয়াইপ করুন। নিশ্চিত না হলে অর্থ দেখতে টাইলটিতে ট্যাপ করুন।",
+  ar: "إذا كنت تعرف الكلمة، اسحب إلى اليسار. وإذا لم تكن متأكدًا، اضغط على البطاقة لمعرفة معناها.",
+  hi: "शब्द जानते हैं तो बाईं ओर स्वाइप करें। पक्का नहीं है तो अर्थ देखने के लिए टाइल पर टैप करें।",
+  ur: "اگر آپ لفظ جانتے ہیں تو بائیں طرف سوائپ کریں۔ یقین نہ ہو تو معنی دیکھنے کے لیے ٹائل پر ٹیپ کریں۔",
+  uk: "Якщо знаєте слово, проведіть ліворуч. Якщо не впевнені, торкніться плитки, щоб побачити значення.",
+  ne: "शब्द थाहा छ भने बायाँ स्वाइप गर्नुहोस्। निश्चित हुनुहुन्न भने अर्थ हेर्न टाइलमा ट्याप गर्नुहोस्।",
+  fa: "اگر واژه را می‌دانید، به چپ بکشید. اگر مطمئن نیستید، برای دیدن معنی روی کاشی بزنید.",
+  ru: "Если знаете слово, проведите влево. Если не уверены, коснитесь плитки, чтобы увидеть значение.",
+  it: "Se conosci la parola, scorri a sinistra. Se non sei sicuro, tocca la tessera per vedere il significato."
+};
 const translations: Record<string, Record<string, string>> = {
   "fr": {
     "Module": "Module",
@@ -680,6 +694,7 @@ export function instructionLocale(direction: string): InstructionLocale {
 }
 
 export function translateInstruction(text: string, locale: InstructionLocale): string {
+  if (text === swipeTourInstruction && swipeTourTranslations[locale]) return swipeTourTranslations[locale];
   const dictionary = translations[locale] ?? learningTranslations[locale];
   if (!dictionary) return text;
   if (dictionary[text]) return dictionary[text];

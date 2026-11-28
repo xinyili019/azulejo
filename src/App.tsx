@@ -105,7 +105,7 @@ const STUDY_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", readonly string[]> = {
   en: [
     "Tap ‹ to go back and switch between Manual and Situações.",
     "Use this menu to choose the module you want to study.",
-    "Tap the tile to check the meaning.",
+    "If you know the word, swipe left. If you are unsure, tap the tile to check the meaning.",
     "Tap Again if you want to see this word again soon.",
     "Tap Known if you've got it. It'll come back later, less often.",
     "Swipe right on the tile, or tap here, to go back a word.",
@@ -114,7 +114,7 @@ const STUDY_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", readonly string[]> = {
   zhHans: [
     "点击 ‹ 返回并切换“课本”和“场景”。",
     "使用此菜单选择想学习的单元。",
-    "点击卡片查看词义。",
+    "如果认识这个词，向左滑动；如果不确定，点击卡片查看词义。",
     "如果想很快再看到这个词，请点击“再练习”。",
     "如果已经掌握，请点击“已掌握”。之后它会降低出现频率。",
     "在卡片上向右滑，或点击这里，返回上一个词。",
@@ -123,7 +123,7 @@ const STUDY_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", readonly string[]> = {
   zhHant: [
     "點擊 ‹ 返回並切換「課本」和「場景」。",
     "使用此選單選擇想學習的單元。",
-    "點擊卡片查看單字意思。",
+    "如果認識這個單字，向左滑動；如果不確定，點擊卡片查看意思。",
     "如果想很快再看到這個單字，請點擊「再練習」。",
     "如果已經掌握，請點擊「已掌握」。之後它會降低出現頻率。",
     "在卡片上向右滑，或點擊這裡，返回上一個單字。",

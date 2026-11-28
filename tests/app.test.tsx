@@ -11,7 +11,7 @@ import { getActiveSession, getProgress, getSetting, importAll } from "../src/lib
 const STUDY_TOUR_COPY = [
   "Tap ‹ to go back and switch between Manual and Situações.",
   "Use this menu to choose the module you want to study.",
-  "Tap the tile to check the meaning.",
+  "If you know the word, swipe left. If you are unsure, tap the tile to check the meaning.",
   "Tap Again if you want to see this word again soon.",
   "Tap Known if you've got it. It'll come back later, less often.",
   "Swipe right on the tile, or tap here, to go back a word.",
@@ -723,15 +723,18 @@ describe("App", () => {
 
     let tile = screen.getByRole("button", { name: /reveal/i });
     const swipe = (start: { x: number; y: number }, end: { x: number; y: number }) => {
-      fireEvent.touchStart(tile, { touches: [{ clientX: start.x, clientY: start.y }] });
-      fireEvent.touchMove(tile, { touches: [{ clientX: end.x, clientY: end.y }] });
-      fireEvent.touchEnd(tile, { changedTouches: [{ clientX: end.x, clientY: end.y }] });
+      const shell = tile.closest(".tile-shell")!;
+      for (const [phase, point] of [["down", start], ["move", end], ["up", end]] as const) {
+        const event = new MouseEvent(`pointer${phase}`, { bubbles: true, clientX: point.x, clientY: point.y });
+        Object.defineProperties(event, { pointerId: { value: 1 }, pointerType: { value: "touch" } });
+        fireEvent(shell, event);
+      }
     };
 
     swipe({ x: 20, y: 200 }, { x: 120, y: 215 });
     expect(tile).toHaveTextContent(vocabulary[0].portuguese);
 
-    fireEvent.click(tile);
+    fireEvent.keyDown(tile, { key: "Enter" });
     fireEvent.click(screen.getByRole("button", { name: /known/i }));
     tile = screen.getByRole("button", { name: /reveal/i });
     expect(tile).toHaveTextContent(vocabulary[1].portuguese);
@@ -742,7 +745,7 @@ describe("App", () => {
     const progressBeforeSwipe = await getProgress();
     const secondWordText = tile.textContent;
 
-    swipe({ x: 180, y: 200 }, { x: 80, y: 210 });
+    swipe({ x: 180, y: 200 }, { x: 155, y: 210 });
     expect(tile.textContent).toBe(secondWordText);
 
     swipe({ x: 40, y: 100 }, { x: 70, y: 210 });

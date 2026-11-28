@@ -7,9 +7,11 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent,
   type ReactNode,
-  type TouchEvent
+  type TransitionEvent
 } from "react";
+import { flushSync } from "react-dom";
 import type { Direction, VocabularyEntry } from "../types";
 import { getAnswer, getPrompt } from "../lib/filtering";
 import type { UiCopy } from "../lib/i18n";
@@ -19,10 +21,29 @@ import { getPortugueseBareText, getPortugueseTermParts } from "../lib/portuguese
 import { FlashcardScreenshot } from "./FlashcardScreenshot";
 
 const AUTO_PLAY_DELAY_MS = 250;
-const PREVIOUS_SWIPE_DISTANCE_PX = 80;
+const TILE_SWIPE_DISTANCE_PX = 80;
 const MAX_SWIPE_VERTICAL_DRIFT_PX = 40;
 const HORIZONTAL_SWIPE_RATIO = 1.5;
+const DRAG_LOCK_DISTANCE_PX = 8;
 const FIRST_WORD_IDS = new Set(["az-0077", "m1-casa"]);
+
+function setSlotReveal(tile: HTMLDivElement, value: number, timing = "0ms") {
+  const style = tile.parentElement?.style;
+  style?.setProperty("--slot-reveal-transition", timing);
+  style?.setProperty("--slot-reveal", String(value));
+}
+
+interface TilePointerGesture {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  startTime: number;
+  lastX: number;
+  lastTime: number;
+  velocityX: number;
+  direction: "horizontal" | "vertical" | null;
+  pickedUpAt: number | null;
+}
 
 interface FlashcardProps {
   entry: VocabularyEntry;
@@ -55,8 +76,9 @@ export function Flashcard({
   const [activeAudioTarget, setActiveAudioTarget] = useState<"word" | "example" | null>(null);
   const audioRequestRef = useRef(0);
   const tileRef = useRef<HTMLDivElement>(null);
-  const tileSwipeStartRef = useRef<{ x: number; y: number } | null>(null);
-  const tileSwipeLastRef = useRef<{ x: number; y: number } | null>(null);
+  const tilePointerRef = useRef<TilePointerGesture | null>(null);
+  const pendingExitRef = useRef<{ property: "transform" | "opacity"; finish: () => void } | null>(null);
+  const motionTimerRef = useRef<number | null>(null);
   const suppressTileClickUntilRef = useRef(0);
   const translationId = `translation-${entry.id}`;
   const prompt = getPrompt(entry, direction);
@@ -76,6 +98,10 @@ export function Flashcard({
     setTranslationOpen(false);
   }, [entry.id, direction, revealed]);
 
+  useEffect(() => () => {
+    if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
+  }, []);
+
   function handleTileKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return;
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -91,49 +117,219 @@ export function Flashcard({
     onToggleReveal();
   }
 
-  function handleTileTouchStart(event: TouchEvent<HTMLDivElement>) {
-    if (event.touches.length !== 1) {
-      resetTileSwipe();
+  function handleTileClickCapture(event: MouseEvent<HTMLDivElement>) {
+    if (!pendingExitRef.current && event.currentTarget.dataset.swipeEntering !== "true" && Date.now() >= suppressTileClickUntilRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  function resetTileMotion(tile: HTMLDivElement) {
+    tile.style.transform = "";
+    tile.style.transition = "";
+    tile.style.animation = "";
+    tile.style.opacity = "";
+    tile.style.willChange = "";
+    tile.style.boxShadow = "";
+    tile.style.scale = "";
+    tile.style.backgroundColor = "";
+    tile.classList.remove("is-entering");
+    delete tile.dataset.swipeEntering;
+    tile.parentElement?.style.removeProperty("--slot-reveal-transition");
+    tile.parentElement?.style.removeProperty("--slot-reveal");
+  }
+
+  function springBack(tile: HTMLDivElement) {
+    const curve = "cubic-bezier(0.34, 1.25, 0.64, 1)";
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    tile.style.transition = reducedMotion
+      ? `transform 340ms ${curve}, box-shadow 340ms ${curve}`
+      : `transform 340ms ${curve}, box-shadow 340ms ${curve}, scale 340ms ${curve}`;
+    tile.style.transform = reducedMotion ? "translateX(0)" : "translateX(0) translateZ(0) rotateY(0) rotateZ(0) scale(1)";
+    tile.style.boxShadow = "";
+    if (!reducedMotion) {
+      tile.style.scale = "1";
+      setSlotReveal(tile, 0, "300ms ease-out");
+    }
+    tile.style.willChange = "";
+    if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
+    motionTimerRef.current = window.setTimeout(() => {
+      resetTileMotion(tile);
+      motionTimerRef.current = null;
+    }, 390);
+  }
+
+  function commitKnownSwipe(tile: HTMLDivElement) {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const transitionProperty = reducedMotion ? "opacity" : "transform";
+    const studyScreen = tile.closest(".study-app-shell");
+    const applyHiddenStart = (element: HTMLDivElement) => {
+      element.style.transition = "none";
+      element.style.scale = "";
+      element.style.boxShadow = reducedMotion ? "" : "0 22px 44px rgba(30, 43, 107, 0.20)";
+      element.style.backgroundColor = "var(--tile-far)";
+      element.style.opacity = "0";
+      element.style.transform = reducedMotion ? "none" : "translateY(14px) translateZ(-90px) scale(0.94) rotateX(6deg)";
+      element.style.willChange = reducedMotion ? "opacity" : "transform, opacity";
+      element.dataset.swipeEntering = "true";
+      if (!reducedMotion) element.classList.add("is-entering");
+    };
+    const finishExit = () => {
+      if (!pendingExitRef.current) return;
+      pendingExitRef.current = null;
+      if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
+      motionTimerRef.current = null;
+      applyHiddenStart(tile);
+      // Study cards are keyed by word. Hide the replacement before the browser can paint it.
+      flushSync(onKnown);
+      const incomingTile = tileRef.current ?? studyScreen?.querySelector<HTMLDivElement>(".tile-shell");
+      if (!incomingTile) return;
+      if (incomingTile !== tile) {
+        applyHiddenStart(incomingTile);
+        // Preserve the exposed imprint across the keyed card replacement.
+        if (!reducedMotion) setSlotReveal(incomingTile, 1);
+      }
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (!incomingTile.isConnected) return;
+          const finishEntrance = () => {
+            window.clearTimeout(entranceTimer);
+            window.clearTimeout(contentTimer);
+            incomingTile.removeEventListener("transitionend", handleEntranceEnd);
+            resetTileMotion(incomingTile);
+          };
+          const handleEntranceEnd = (event: globalThis.TransitionEvent) => {
+            if (event.target === incomingTile && event.propertyName === "background-color") finishEntrance();
+          };
+          const entranceTimer = window.setTimeout(finishEntrance, reducedMotion ? 300 : 500);
+          const contentTimer = reducedMotion ? undefined : window.setTimeout(() => {
+            incomingTile.classList.remove("is-entering");
+          }, 200);
+          incomingTile.addEventListener("transitionend", handleEntranceEnd);
+          incomingTile.style.transition = reducedMotion
+            ? "opacity 220ms ease-out, background-color 220ms ease-out"
+            : "opacity 360ms cubic-bezier(0.4, 0, 0.6, 1), background-color 420ms ease-out, box-shadow 360ms cubic-bezier(0.2, 0.7, 0.2, 1)";
+          if (!reducedMotion) {
+            incomingTile.style.animation = "flashcard-land 360ms cubic-bezier(0.2, 0.7, 0.2, 1)";
+            setSlotReveal(incomingTile, 0, "300ms ease-out");
+          }
+          incomingTile.style.transform = "none";
+          incomingTile.style.opacity = "1";
+          incomingTile.style.backgroundColor = "var(--tile-surface)";
+          incomingTile.style.boxShadow = "";
+        });
+      });
+    };
+    pendingExitRef.current = { property: transitionProperty, finish: finishExit };
+    tile.style.backgroundColor = "var(--tile-surface)";
+    // Establish the light surface before starting the tint transition.
+    void tile.offsetWidth;
+    if (reducedMotion) {
+      tile.style.transition = "opacity 220ms ease-out, background-color 220ms ease-out";
+    } else {
+      const timing = "380ms cubic-bezier(0.25, 0.8, 0.3, 1)";
+      setSlotReveal(tile, 1, timing);
+      tile.style.transition = `transform ${timing}, opacity 210ms ease-out 170ms, background-color ${timing}, scale ${timing}`;
+      tile.style.transform = "translateX(-115vw) translateZ(-140px) rotateY(-38deg) rotateZ(-6deg) scale(0.96)";
+    }
+    tile.style.opacity = "0";
+    tile.style.backgroundColor = "var(--tile-far)";
+    motionTimerRef.current = window.setTimeout(finishExit, 450);
+  }
+
+  function handleTilePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (pendingExitRef.current || event.currentTarget.dataset.swipeEntering === "true" || tilePointerRef.current || (event.pointerType === "mouse" && event.button !== 0)) return;
+    suppressTileClickUntilRef.current = 0;
+    if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
+    motionTimerRef.current = null;
+    resetTileMotion(event.currentTarget);
+    const now = event.timeStamp;
+    tilePointerRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startTime: now,
+      lastX: event.clientX,
+      lastTime: now,
+      velocityX: 0,
+      direction: null,
+      pickedUpAt: null
+    };
+  }
+
+  function handleTilePointerMove(event: PointerEvent<HTMLDivElement>) {
+    const gesture = tilePointerRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    const dx = event.clientX - gesture.startX;
+    const dy = event.clientY - gesture.startY;
+    if (!gesture.direction && Math.hypot(dx, dy) >= DRAG_LOCK_DISTANCE_PX) {
+      gesture.direction = Math.abs(dx) > Math.abs(dy) ? "horizontal" : "vertical";
+      suppressTileClickUntilRef.current = Date.now() + 500;
+      if (gesture.direction === "horizontal") event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
+    if (gesture.direction !== "horizontal") return;
+    event.preventDefault();
+    const elapsed = event.timeStamp - gesture.lastTime;
+    if (elapsed > 0) gesture.velocityX = (event.clientX - gesture.lastX) / elapsed;
+    gesture.lastX = event.clientX;
+    gesture.lastTime = event.timeStamp;
+    const tile = event.currentTarget;
+    const dragX = dx > 0 && !canSwipePrevious ? Math.min(dx * 0.25, 40) : dx;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width || 1;
+    const p = Math.max(-1, Math.min(0.3, dragX / tileWidth));
+    if (gesture.pickedUpAt === null) {
+      gesture.pickedUpAt = event.timeStamp;
+      tile.style.transition = "none";
+      // Separate the pickup scale so the drag transform can track the pointer without a transition.
+      if (!reducedMotion) tile.style.scale = String(1 / 1.02);
+      void tile.offsetWidth;
+      tile.style.transition = reducedMotion ? "box-shadow 140ms ease-out" : "scale 140ms ease-out, box-shadow 140ms ease-out";
+      if (!reducedMotion) tile.style.scale = "1";
+    } else if (event.timeStamp - gesture.pickedUpAt >= 140) {
+      tile.style.transition = "none";
+    }
+    tile.style.willChange = "transform, box-shadow";
+    tile.style.transform = reducedMotion
+      ? `translateX(${dragX}px)`
+      : `translateX(${dragX}px) translateZ(${p * 60}px) rotateY(${p * 22}deg) rotateZ(${p * 4}deg) scale(1.02)`;
+    const depth = Math.abs(p);
+    if (!reducedMotion) setSlotReveal(tile, Math.min(1, depth * 1.6));
+    tile.style.boxShadow = `0 ${18 + depth * 8}px ${40 + depth * 18}px rgba(30, 43, 107, ${0.22 + depth * 0.04})`;
+  }
+
+  function endTilePointer(event: PointerEvent<HTMLDivElement>, cancelled: boolean) {
+    const gesture = tilePointerRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    tilePointerRef.current = null;
+    const tile = event.currentTarget;
+    const dx = event.clientX - gesture.startX;
+    const dy = event.clientY - gesture.startY;
+    if (Math.hypot(dx, dy) >= DRAG_LOCK_DISTANCE_PX) suppressTileClickUntilRef.current = Date.now() + 500;
+    if (gesture.direction !== "horizontal") return;
+    if (cancelled) {
+      springBack(tile);
       return;
     }
-
-    const touch = event.touches[0];
-    const point = { x: touch.clientX, y: touch.clientY };
-    tileSwipeStartRef.current = point;
-    tileSwipeLastRef.current = point;
-  }
-
-  function handleTileTouchMove(event: TouchEvent<HTMLDivElement>) {
-    if (!tileSwipeStartRef.current || event.touches.length !== 1) return;
-    const touch = event.touches[0];
-    tileSwipeLastRef.current = { x: touch.clientX, y: touch.clientY };
-  }
-
-  function handleTileTouchEnd(event: TouchEvent<HTMLDivElement>) {
-    const start = tileSwipeStartRef.current;
-    const changedTouch = event.changedTouches[0];
-    const end = changedTouch ? { x: changedTouch.clientX, y: changedTouch.clientY } : tileSwipeLastRef.current;
-    resetTileSwipe();
-    if (!canSwipePrevious || !start || !end) return;
-
-    const horizontalDistance = end.x - start.x;
-    const verticalDrift = Math.abs(end.y - start.y);
-    const isPredominantlyHorizontal = horizontalDistance > verticalDrift * HORIZONTAL_SWIPE_RATIO;
-    if (
-      horizontalDistance < PREVIOUS_SWIPE_DISTANCE_PX ||
-      verticalDrift >= MAX_SWIPE_VERTICAL_DRIFT_PX ||
-      !isPredominantlyHorizontal
+    const averageVelocity = dx / Math.max(1, event.timeStamp - gesture.startTime);
+    const leftVelocity = Math.min(gesture.velocityX, averageVelocity);
+    const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width;
+    if (dx < -tileWidth * 0.3 || (dx < -40 && leftVelocity < -0.5)) {
+      commitKnownSwipe(tile);
+    } else if (
+      canSwipePrevious && dx >= TILE_SWIPE_DISTANCE_PX &&
+      Math.abs(dy) < MAX_SWIPE_VERTICAL_DRIFT_PX &&
+      dx > Math.abs(dy) * HORIZONTAL_SWIPE_RATIO
     ) {
-      return;
+      resetTileMotion(tile);
+      onPrevious();
+    } else {
+      springBack(tile);
     }
-
-    suppressTileClickUntilRef.current = Date.now() + 500;
-    onPrevious();
   }
 
-  function resetTileSwipe() {
-    tileSwipeStartRef.current = null;
-    tileSwipeLastRef.current = null;
+  function handleTileTransitionEnd(event: TransitionEvent<HTMLDivElement>) {
+    const pendingExit = pendingExitRef.current;
+    if (event.target === event.currentTarget && pendingExit?.property === event.propertyName) pendingExit.finish();
   }
 
   function handlePronunciation() {
@@ -211,17 +407,22 @@ export function Flashcard({
           "--card-answer-scale": answer.length <= 26 ? 1.25 : answer.length <= 42 ? 1.12 : 1
         } as CSSProperties}
       >
-      <div className="tile-shell" ref={tileRef}>
+      <div
+        className="tile-shell"
+        ref={tileRef}
+        onClickCapture={handleTileClickCapture}
+        onPointerDown={handleTilePointerDown}
+        onPointerMove={handleTilePointerMove}
+        onPointerUp={(event) => endTilePointer(event, false)}
+        onPointerCancel={(event) => endTilePointer(event, true)}
+        onTransitionEnd={handleTileTransitionEnd}
+      >
         <div
           className={`flip-tile ${revealed ? "is-revealed" : ""}`}
           role="button"
           tabIndex={0}
           onClick={handleTileClick}
           onKeyDown={handleTileKeyDown}
-          onTouchStart={handleTileTouchStart}
-          onTouchMove={handleTileTouchMove}
-          onTouchEnd={handleTileTouchEnd}
-          onTouchCancel={resetTileSwipe}
           aria-pressed={revealed}
           aria-label={revealed ? ui.hideAnswer : ui.revealAnswer}
         >

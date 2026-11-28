@@ -58,7 +58,7 @@ describe("instruction languages", () => {
 
   it.each(directions)("localizes tour instructions and parameterized milestones in %s", direction => {
     const locale = getUiCopy(direction).instructionLocale!;
-    const tour = "Tap the tile to check the meaning.";
+    const tour = "If you know the word, swipe left. If you are unsure, tap the tile to check the meaning.";
     expect(translateInstruction(tour, locale)).not.toBe(tour);
     const milestone = "Congrats! You have recognized 12 words!";
     expect(translateInstruction(milestone, locale)).not.toBe(milestone);

@@ -1634,12 +1634,83 @@ input[type="search"] {
   color: inherit;
 }
 
+@property --slot-reveal {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .flashcard {
+  --slot-orn-light: rgba(232, 206, 134, 0.30);
+  --slot-orn-dark: rgba(16, 22, 64, 0.55);
+  --slot-reveal: 0;
+  --slot-orn-opacity: calc(0.55 + 0.45 * var(--slot-reveal));
+  --slot-orn-inset: 20px;
+  --flashcard-tile-width: min(100%, 776px);
+  --flashcard-tile-radius: 6px;
   min-width: 0;
   max-width: 100%;
   display: grid;
   gap: 14px;
   position: relative;
+  overflow-x: clip;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+  -webkit-perspective: 1100px;
+  -webkit-perspective-origin: 50% 40%;
+  transition: --slot-reveal var(--slot-reveal-transition, 0ms);
+}
+
+.flashcard::before,
+.flashcard::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  width: var(--flashcard-tile-width);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  box-sizing: border-box;
+  border-radius: var(--flashcard-tile-radius);
+  pointer-events: none;
+}
+
+.flashcard::before {
+  --orn-petal-long: color-mix(in srgb, var(--slot-orn-light) calc(58% * var(--slot-orn-opacity)), transparent);
+  --orn-petal-wide: color-mix(in srgb, var(--slot-orn-light) calc(52% * var(--slot-orn-opacity)), transparent);
+  --orn-ring-long: color-mix(in srgb, var(--slot-orn-light) calc(68% * var(--slot-orn-opacity)), transparent);
+  --orn-ring-wide: color-mix(in srgb, var(--slot-orn-light) calc(64% * var(--slot-orn-opacity)), transparent);
+  --orn-arc: color-mix(in srgb, var(--slot-orn-light) calc(70% * var(--slot-orn-opacity)), transparent);
+  --orn-ray-deep: color-mix(in srgb, var(--slot-orn-light) calc(62% * var(--slot-orn-opacity)), transparent);
+  --orn-ray-light: color-mix(in srgb, var(--slot-orn-light) calc(62% * var(--slot-orn-opacity)), transparent);
+  --orn-ray-soft: color-mix(in srgb, var(--slot-orn-light) calc(48% * var(--slot-orn-opacity)), transparent);
+  /* The 24 artwork layers use the tile inset; only the recess spans the full slot. */
+  --slot-art-boxes:
+    content-box, content-box, content-box, content-box, content-box, content-box,
+    content-box, content-box, content-box, content-box, content-box, content-box,
+    content-box, content-box, content-box, content-box, content-box, content-box,
+    content-box, content-box, content-box, content-box, content-box, content-box;
+  padding: calc(var(--slot-orn-inset) - 1px);
+  border: 1px solid rgba(232, 206, 134, 0.22);
+  background-image: var(--tile-ornaments),
+    radial-gradient(ellipse at 50% 45%, rgba(251, 248, 241, 0.09), rgba(251, 248, 241, 0.04) 70%);
+  background-origin: var(--slot-art-boxes), border-box;
+  background-clip: var(--slot-art-boxes), border-box;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 2px 6px rgba(10, 14, 45, 0.45), inset 0 -1px 0 rgba(232, 206, 134, 0.08);
+  z-index: -2;
+}
+
+.flashcard::after {
+  padding: var(--slot-orn-inset);
+  background-color: var(--slot-orn-dark);
+  -webkit-mask-image: var(--tile-ornaments);
+  mask-image: var(--tile-ornaments);
+  mask-origin: content-box;
+  mask-clip: content-box;
+  mask-repeat: no-repeat;
+  transform: translateY(1px);
+  opacity: var(--slot-orn-opacity);
+  z-index: -1;
 }
 
 .flashcard,
@@ -1681,7 +1752,8 @@ input[type="search"] {
 }
 
 .tile-shell {
-  width: min(100%, 776px);
+  --tile-far: #c9cfe0;
+  width: var(--flashcard-tile-width);
   max-width: 100%;
   aspect-ratio: 1 / 1;
   height: auto;
@@ -1690,7 +1762,7 @@ input[type="search"] {
   position: relative;
   box-sizing: border-box;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--flashcard-tile-radius);
   padding: 8px;
   overflow: hidden;
   outline: 0;
@@ -1698,6 +1770,17 @@ input[type="search"] {
   box-shadow: none;
   perspective: 1600px;
   -webkit-perspective: 1600px;
+  touch-action: pan-y;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@supports (color: color-mix(in srgb, white, black)) {
+  .tile-shell {
+    --tile-far: color-mix(in srgb, var(--tile-surface) 72%, var(--ground-navy));
+  }
 }
 
 .flip-tile {
@@ -1717,6 +1800,26 @@ input[type="search"] {
   -webkit-transform-style: preserve-3d;
   transition: transform 360ms ease;
   will-change: transform;
+}
+
+.tile-shell[data-swipe-entering] > .flip-tile {
+  transition: transform 360ms ease, opacity 180ms ease-out;
+}
+
+.tile-shell.is-entering > * {
+  opacity: 0;
+}
+
+@keyframes flashcard-land {
+  0% {
+    transform: translateY(14px) translateZ(-90px) scale(0.94) rotateX(6deg);
+  }
+  85% {
+    transform: translateY(0) translateZ(0) scale(1.006) rotateX(0);
+  }
+  100% {
+    transform: translateY(0) translateZ(0) scale(1) rotateX(0);
+  }
 }
 
 .flip-tile:focus-visible,
@@ -1755,6 +1858,39 @@ input[type="search"] {
   box-shadow: none;
 }
 
+.flashcard::before,
+.flashcard::after,
+.tile-face::before,
+.retrieval-review::before,
+.milestone-panel::before,
+.module-quiz::before {
+  --tile-ornaments:
+    radial-gradient(ellipse 34px 86px at 118px 42px, var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 86px 34px at 42px 118px, var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 34px 96px at 78px 82px, transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+    radial-gradient(ellipse 96px 34px at 82px 78px, transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+    radial-gradient(circle at 0 0, transparent 0 54px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 55px 61px, transparent 62px),
+    conic-gradient(from 214deg at 96px 96px, transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg),
+    radial-gradient(ellipse 34px 86px at calc(100% - 118px) 42px, var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 86px 34px at calc(100% - 42px) 118px, var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 34px 96px at calc(100% - 78px) 82px, transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+    radial-gradient(ellipse 96px 34px at calc(100% - 82px) 78px, transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+    radial-gradient(circle at 100% 0, transparent 0 54px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 55px 61px, transparent 62px),
+    conic-gradient(from 326deg at calc(100% - 96px) 96px, transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg),
+    radial-gradient(ellipse 34px 86px at 118px calc(100% - 42px), var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 86px 34px at 42px calc(100% - 118px), var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 34px 96px at 78px calc(100% - 82px), transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+    radial-gradient(ellipse 96px 34px at 82px calc(100% - 78px), transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+    radial-gradient(circle at 0 100%, transparent 0 54px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 55px 61px, transparent 62px),
+    conic-gradient(from 146deg at 96px calc(100% - 96px), transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg),
+    radial-gradient(ellipse 34px 86px at calc(100% - 118px) calc(100% - 42px), var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 86px 34px at calc(100% - 42px) calc(100% - 118px), var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+    radial-gradient(ellipse 34px 96px at calc(100% - 78px) calc(100% - 82px), transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+    radial-gradient(ellipse 96px 34px at calc(100% - 82px) calc(100% - 78px), transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+    radial-gradient(circle at 100% 100%, transparent 0 54px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 55px 61px, transparent 62px),
+    conic-gradient(from 34deg at calc(100% - 96px) calc(100% - 96px), transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg);
+}
+
 .tile-face::before,
 .retrieval-review::before,
 .milestone-panel::before,
@@ -1762,31 +1898,7 @@ input[type="search"] {
   content: "";
   position: absolute;
   inset: 12px;
-  background:
-    radial-gradient(ellipse 34px 86px at 118px 42px, rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-    radial-gradient(ellipse 86px 34px at 42px 118px, rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-    radial-gradient(ellipse 34px 96px at 78px 82px, transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-    radial-gradient(ellipse 96px 34px at 82px 78px, transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-    radial-gradient(circle at 0 0, transparent 0 54px, rgba(31, 58, 147, 0.7) 55px 61px, transparent 62px),
-    conic-gradient(from 214deg at 96px 96px, transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg),
-    radial-gradient(ellipse 34px 86px at calc(100% - 118px) 42px, rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-    radial-gradient(ellipse 86px 34px at calc(100% - 42px) 118px, rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-    radial-gradient(ellipse 34px 96px at calc(100% - 78px) 82px, transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-    radial-gradient(ellipse 96px 34px at calc(100% - 82px) 78px, transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-    radial-gradient(circle at 100% 0, transparent 0 54px, rgba(31, 58, 147, 0.7) 55px 61px, transparent 62px),
-    conic-gradient(from 326deg at calc(100% - 96px) 96px, transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg),
-    radial-gradient(ellipse 34px 86px at 118px calc(100% - 42px), rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-    radial-gradient(ellipse 86px 34px at 42px calc(100% - 118px), rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-    radial-gradient(ellipse 34px 96px at 78px calc(100% - 82px), transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-    radial-gradient(ellipse 96px 34px at 82px calc(100% - 78px), transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-    radial-gradient(circle at 0 100%, transparent 0 54px, rgba(31, 58, 147, 0.7) 55px 61px, transparent 62px),
-    conic-gradient(from 146deg at 96px calc(100% - 96px), transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg),
-    radial-gradient(ellipse 34px 86px at calc(100% - 118px) calc(100% - 42px), rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-    radial-gradient(ellipse 86px 34px at calc(100% - 42px) calc(100% - 118px), rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-    radial-gradient(ellipse 34px 96px at calc(100% - 78px) calc(100% - 82px), transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-    radial-gradient(ellipse 96px 34px at calc(100% - 82px) calc(100% - 78px), transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-    radial-gradient(circle at 100% 100%, transparent 0 54px, rgba(31, 58, 147, 0.7) 55px 61px, transparent 62px),
-    conic-gradient(from 34deg at calc(100% - 96px) calc(100% - 96px), transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg);
+  background: var(--tile-ornaments);
   opacity: 1;
   pointer-events: none;
   transition:
@@ -3774,33 +3886,43 @@ progress::-moz-progress-bar {
     font-size: clamp(21px, 5.4vw, 23px);
   }
 
+  .flashcard {
+    --slot-orn-inset: 16px;
+  }
+
+  .flashcard::before,
+  .flashcard::after,
+  .tile-face::before {
+    --tile-ornaments:
+      radial-gradient(ellipse 19.125px 48.375px at 66.375px 23.625px, var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 48.375px 19.125px at 23.625px 66.375px, var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 19.125px 54px at 43.875px 46.125px, transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+      radial-gradient(ellipse 54px 19.125px at 46.125px 43.875px, transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+      radial-gradient(circle at 0 0, transparent 0 30.375px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 30.9375px 34.3125px, transparent 34.875px),
+      conic-gradient(from 214deg at 54px 54px, transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg),
+      radial-gradient(ellipse 19.125px 48.375px at calc(100% - 66.375px) 23.625px, var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 48.375px 19.125px at calc(100% - 23.625px) 66.375px, var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 19.125px 54px at calc(100% - 43.875px) 46.125px, transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+      radial-gradient(ellipse 54px 19.125px at calc(100% - 46.125px) 43.875px, transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+      radial-gradient(circle at 100% 0, transparent 0 30.375px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 30.9375px 34.3125px, transparent 34.875px),
+      conic-gradient(from 326deg at calc(100% - 54px) 54px, transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg),
+      radial-gradient(ellipse 19.125px 48.375px at 66.375px calc(100% - 23.625px), var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 48.375px 19.125px at 23.625px calc(100% - 66.375px), var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 19.125px 54px at 43.875px calc(100% - 46.125px), transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+      radial-gradient(ellipse 54px 19.125px at 46.125px calc(100% - 43.875px), transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+      radial-gradient(circle at 0 100%, transparent 0 30.375px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 30.9375px 34.3125px, transparent 34.875px),
+      conic-gradient(from 146deg at 54px calc(100% - 54px), transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg),
+      radial-gradient(ellipse 19.125px 48.375px at calc(100% - 66.375px) calc(100% - 23.625px), var(--orn-petal-long, rgba(117, 177, 222, 0.58)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 48.375px 19.125px at calc(100% - 23.625px) calc(100% - 66.375px), var(--orn-petal-wide, rgba(117, 177, 222, 0.52)) 0 43%, transparent 45%),
+      radial-gradient(ellipse 19.125px 54px at calc(100% - 43.875px) calc(100% - 46.125px), transparent 0 48%, var(--orn-ring-long, rgba(31, 58, 147, 0.68)) 49% 54%, transparent 55%),
+      radial-gradient(ellipse 54px 19.125px at calc(100% - 46.125px) calc(100% - 43.875px), transparent 0 48%, var(--orn-ring-wide, rgba(22, 50, 122, 0.64)) 49% 54%, transparent 55%),
+      radial-gradient(circle at 100% 100%, transparent 0 30.375px, var(--orn-arc, rgba(31, 58, 147, 0.7)) 30.9375px 34.3125px, transparent 34.875px),
+      conic-gradient(from 34deg at calc(100% - 54px) calc(100% - 54px), transparent 0 13deg, var(--orn-ray-deep, rgba(22, 50, 122, 0.62)) 14deg 30deg, transparent 31deg 44deg, var(--orn-ray-light, rgba(117, 177, 222, 0.62)) 45deg 61deg, transparent 62deg 77deg, var(--orn-ray-soft, rgba(31, 58, 147, 0.48)) 78deg 94deg, transparent 95deg);
+  }
+
   .tile-face::before {
     inset: 8px;
-    background:
-      radial-gradient(ellipse 19.125px 48.375px at 66.375px 23.625px, rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-      radial-gradient(ellipse 48.375px 19.125px at 23.625px 66.375px, rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-      radial-gradient(ellipse 19.125px 54px at 43.875px 46.125px, transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-      radial-gradient(ellipse 54px 19.125px at 46.125px 43.875px, transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-      radial-gradient(circle at 0 0, transparent 0 30.375px, rgba(31, 58, 147, 0.7) 30.9375px 34.3125px, transparent 34.875px),
-      conic-gradient(from 214deg at 54px 54px, transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg),
-      radial-gradient(ellipse 19.125px 48.375px at calc(100% - 66.375px) 23.625px, rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-      radial-gradient(ellipse 48.375px 19.125px at calc(100% - 23.625px) 66.375px, rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-      radial-gradient(ellipse 19.125px 54px at calc(100% - 43.875px) 46.125px, transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-      radial-gradient(ellipse 54px 19.125px at calc(100% - 46.125px) 43.875px, transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-      radial-gradient(circle at 100% 0, transparent 0 30.375px, rgba(31, 58, 147, 0.7) 30.9375px 34.3125px, transparent 34.875px),
-      conic-gradient(from 326deg at calc(100% - 54px) 54px, transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg),
-      radial-gradient(ellipse 19.125px 48.375px at 66.375px calc(100% - 23.625px), rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-      radial-gradient(ellipse 48.375px 19.125px at 23.625px calc(100% - 66.375px), rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-      radial-gradient(ellipse 19.125px 54px at 43.875px calc(100% - 46.125px), transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-      radial-gradient(ellipse 54px 19.125px at 46.125px calc(100% - 43.875px), transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-      radial-gradient(circle at 0 100%, transparent 0 30.375px, rgba(31, 58, 147, 0.7) 30.9375px 34.3125px, transparent 34.875px),
-      conic-gradient(from 146deg at 54px calc(100% - 54px), transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg),
-      radial-gradient(ellipse 19.125px 48.375px at calc(100% - 66.375px) calc(100% - 23.625px), rgba(117, 177, 222, 0.58) 0 43%, transparent 45%),
-      radial-gradient(ellipse 48.375px 19.125px at calc(100% - 23.625px) calc(100% - 66.375px), rgba(117, 177, 222, 0.52) 0 43%, transparent 45%),
-      radial-gradient(ellipse 19.125px 54px at calc(100% - 43.875px) calc(100% - 46.125px), transparent 0 48%, rgba(31, 58, 147, 0.68) 49% 54%, transparent 55%),
-      radial-gradient(ellipse 54px 19.125px at calc(100% - 46.125px) calc(100% - 43.875px), transparent 0 48%, rgba(22, 50, 122, 0.64) 49% 54%, transparent 55%),
-      radial-gradient(circle at 100% 100%, transparent 0 30.375px, rgba(31, 58, 147, 0.7) 30.9375px 34.3125px, transparent 34.875px),
-      conic-gradient(from 34deg at calc(100% - 54px) calc(100% - 54px), transparent 0 13deg, rgba(22, 50, 122, 0.62) 14deg 30deg, transparent 31deg 44deg, rgba(117, 177, 222, 0.62) 45deg 61deg, transparent 62deg 77deg, rgba(31, 58, 147, 0.48) 78deg 94deg, transparent 95deg);
+    background: var(--tile-ornaments);
   }
 
   .retrieval-review::before,
