@@ -47,6 +47,7 @@ interface TilePointerGesture {
 
 interface FlashcardProps {
   entry: VocabularyEntry;
+  nextEntry?: VocabularyEntry;
   direction: Direction;
   revealed: boolean;
   autoPlayPronunciation: boolean;
@@ -61,6 +62,7 @@ interface FlashcardProps {
 
 export function Flashcard({
   entry,
+  nextEntry,
   direction,
   revealed,
   autoPlayPronunciation,
@@ -82,6 +84,7 @@ export function Flashcard({
   const suppressTileClickUntilRef = useRef(0);
   const translationId = `translation-${entry.id}`;
   const prompt = getPrompt(entry, direction);
+  const nextPrompt = nextEntry ? getPrompt(nextEntry, direction) : "";
   const answer = getAnswer(entry, direction);
   const exampleTranslation = getExampleTranslation(entry, direction);
   const hasExample = Boolean(entry.examplePt);
@@ -106,7 +109,7 @@ export function Flashcard({
     if (event.target !== event.currentTarget) return;
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
-    onToggleReveal();
+    if (!pendingExitRef.current) onToggleReveal();
   }
 
   function handleTileClick(event: MouseEvent<HTMLDivElement>) {
@@ -118,7 +121,7 @@ export function Flashcard({
   }
 
   function handleTileClickCapture(event: MouseEvent<HTMLDivElement>) {
-    if (!pendingExitRef.current && event.currentTarget.dataset.swipeEntering !== "true" && Date.now() >= suppressTileClickUntilRef.current) return;
+    if (!pendingExitRef.current && Date.now() >= suppressTileClickUntilRef.current) return;
     event.preventDefault();
     event.stopPropagation();
   }
@@ -126,14 +129,12 @@ export function Flashcard({
   function resetTileMotion(tile: HTMLDivElement) {
     tile.style.transform = "";
     tile.style.transition = "";
-    tile.style.animation = "";
     tile.style.opacity = "";
     tile.style.willChange = "";
     tile.style.boxShadow = "";
     tile.style.scale = "";
     tile.style.backgroundColor = "";
-    tile.classList.remove("is-entering");
-    delete tile.dataset.swipeEntering;
+    delete tile.dataset.showNextCard;
     tile.parentElement?.style.removeProperty("--slot-reveal-transition");
     tile.parentElement?.style.removeProperty("--slot-reveal");
   }
@@ -161,65 +162,17 @@ export function Flashcard({
   function commitKnownSwipe(tile: HTMLDivElement) {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const transitionProperty = reducedMotion ? "opacity" : "transform";
-    const studyScreen = tile.closest(".study-app-shell");
-    const applyHiddenStart = (element: HTMLDivElement) => {
-      element.style.transition = "none";
-      element.style.scale = "";
-      element.style.boxShadow = reducedMotion ? "" : "0 22px 44px rgba(30, 43, 107, 0.20)";
-      element.style.backgroundColor = "var(--tile-far)";
-      element.style.opacity = "0";
-      element.style.transform = reducedMotion ? "none" : "translateY(14px) translateZ(-90px) scale(0.94) rotateX(6deg)";
-      element.style.willChange = reducedMotion ? "opacity" : "transform, opacity";
-      element.dataset.swipeEntering = "true";
-      if (!reducedMotion) element.classList.add("is-entering");
-    };
     const finishExit = () => {
       if (!pendingExitRef.current) return;
       pendingExitRef.current = null;
       if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
       motionTimerRef.current = null;
-      applyHiddenStart(tile);
-      // Study cards are keyed by word. Hide the replacement before the browser can paint it.
+      // Replace the preview with the interactive card in the same frame.
       flushSync(onKnown);
-      const incomingTile = tileRef.current ?? studyScreen?.querySelector<HTMLDivElement>(".tile-shell");
-      if (!incomingTile) return;
-      if (incomingTile !== tile) {
-        applyHiddenStart(incomingTile);
-        // Preserve the exposed imprint across the keyed card replacement.
-        if (!reducedMotion) setSlotReveal(incomingTile, 1);
-      }
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          if (!incomingTile.isConnected) return;
-          const finishEntrance = () => {
-            window.clearTimeout(entranceTimer);
-            window.clearTimeout(contentTimer);
-            incomingTile.removeEventListener("transitionend", handleEntranceEnd);
-            resetTileMotion(incomingTile);
-          };
-          const handleEntranceEnd = (event: globalThis.TransitionEvent) => {
-            if (event.target === incomingTile && event.propertyName === "background-color") finishEntrance();
-          };
-          const entranceTimer = window.setTimeout(finishEntrance, reducedMotion ? 300 : 500);
-          const contentTimer = reducedMotion ? undefined : window.setTimeout(() => {
-            incomingTile.classList.remove("is-entering");
-          }, 200);
-          incomingTile.addEventListener("transitionend", handleEntranceEnd);
-          incomingTile.style.transition = reducedMotion
-            ? "opacity 220ms ease-out, background-color 220ms ease-out"
-            : "opacity 360ms cubic-bezier(0.4, 0, 0.6, 1), background-color 420ms ease-out, box-shadow 360ms cubic-bezier(0.2, 0.7, 0.2, 1)";
-          if (!reducedMotion) {
-            incomingTile.style.animation = "flashcard-land 360ms cubic-bezier(0.2, 0.7, 0.2, 1)";
-            setSlotReveal(incomingTile, 0, "300ms ease-out");
-          }
-          incomingTile.style.transform = "none";
-          incomingTile.style.opacity = "1";
-          incomingTile.style.backgroundColor = "var(--tile-surface)";
-          incomingTile.style.boxShadow = "";
-        });
-      });
+      if (tile.isConnected) resetTileMotion(tile);
     };
     pendingExitRef.current = { property: transitionProperty, finish: finishExit };
+    tile.toggleAttribute("data-show-next-card", Boolean(nextEntry));
     tile.style.backgroundColor = "var(--tile-surface)";
     // Establish the light surface before starting the tint transition.
     void tile.offsetWidth;
@@ -237,7 +190,7 @@ export function Flashcard({
   }
 
   function handleTilePointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (pendingExitRef.current || event.currentTarget.dataset.swipeEntering === "true" || tilePointerRef.current || (event.pointerType === "mouse" && event.button !== 0)) return;
+    if (pendingExitRef.current || tilePointerRef.current || (event.pointerType === "mouse" && event.button !== 0)) return;
     suppressTileClickUntilRef.current = 0;
     if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
     motionTimerRef.current = null;
@@ -274,6 +227,7 @@ export function Flashcard({
     gesture.lastTime = event.timeStamp;
     const tile = event.currentTarget;
     const dragX = dx > 0 && !canSwipePrevious ? Math.min(dx * 0.25, 40) : dx;
+    tile.toggleAttribute("data-show-next-card", Boolean(nextEntry) && dragX < 0);
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width || 1;
     const p = Math.max(-1, Math.min(0.3, dragX / tileWidth));
@@ -415,6 +369,9 @@ export function Flashcard({
         onPointerMove={handleTilePointerMove}
         onPointerUp={(event) => endTilePointer(event, false)}
         onPointerCancel={(event) => endTilePointer(event, true)}
+        onLostPointerCapture={(event) => {
+          if (event.target === event.currentTarget) endTilePointer(event, true);
+        }}
         onTransitionEnd={handleTileTransitionEnd}
       >
         <div
@@ -426,13 +383,7 @@ export function Flashcard({
           aria-pressed={revealed}
           aria-label={revealed ? ui.hideAnswer : ui.revealAnswer}
         >
-            <span className="tile-face tile-front" aria-hidden={revealed}>
-              <span className="tile-content" dir="ltr">
-                <span className="prompt" lang={portugueseIsFront ? "pt-PT" : undefined}>
-                  {renderTerm(prompt, portugueseIsFront, entry)}
-                </span>
-              </span>
-            </span>
+            <TileFront entry={entry} prompt={prompt} isPortuguese={portugueseIsFront} hidden={revealed} />
             <span className={`tile-face tile-back ${translationOpen ? "translation-is-open" : ""}`} aria-hidden={!revealed}>
               <span className="tile-content tile-content-back" dir="ltr">
                 <span className="answer-pair">
@@ -488,6 +439,11 @@ export function Flashcard({
             </span>
         </div>
       </div>
+      {nextEntry && (
+        <div className="tile-preview" aria-hidden="true" style={{ "--card-term-size-adjustment": getCardTermSize(nextPrompt) } as CSSProperties}>
+          <TileFront entry={nextEntry} prompt={nextPrompt} isPortuguese={portugueseIsFront} />
+        </div>
+      )}
       <div className={`flashcard-controls ${revealed ? "is-revealed" : ""}`}>
         {!revealed && renderPronunciationButton("pronunciation-control")}
         {revealed && (
@@ -519,6 +475,23 @@ export function Flashcard({
         <FlashcardScreenshot key={`${entry.id}:${direction}`} tileRef={tileRef} ui={ui} />
       </div>
     </section>
+  );
+}
+
+function TileFront({ entry, prompt, isPortuguese, hidden }: {
+  entry: VocabularyEntry;
+  prompt: string;
+  isPortuguese: boolean;
+  hidden?: boolean;
+}) {
+  return (
+    <span className="tile-face tile-front" aria-hidden={hidden}>
+      <span className="tile-content" dir="ltr">
+        <span className="prompt" lang={isPortuguese ? "pt-PT" : undefined}>
+          {renderTerm(prompt, isPortuguese, entry)}
+        </span>
+      </span>
+    </span>
   );
 }
 

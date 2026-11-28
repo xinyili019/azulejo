@@ -68,11 +68,9 @@ describe("flashcard tile gestures", () => {
     swipe(shell, [300, 200], [160, 205]);
     expect(onKnown).not.toHaveBeenCalled();
     finishTransition(shell, "transform");
-    expect(shell.style.opacity).toBe("0");
-    expect(shell).toHaveClass("is-entering");
-    expect(shell.style.transform).toContain("translateY(14px)");
-    swipe(shell, [300, 200], [160, 205]);
-    expect(shell.style.transform).toContain("translateY(14px)");
+    expect(shell.style.transform).toBe("");
+    expect(shell.style.opacity).toBe("");
+    expect(shell).not.toHaveAttribute("data-show-next-card");
     finishTransition(shell, "transform");
     fireEvent.click(tile);
     expect(onKnown).toHaveBeenCalledTimes(1);
@@ -118,7 +116,7 @@ describe("flashcard tile gestures", () => {
     expect(shell.style.transition).toBe("opacity 220ms ease-out, background-color 220ms ease-out");
     expect(shell.style.transform).toBe("translateX(-150px)");
     finishTransition(shell, "opacity");
-    expect(shell).not.toHaveClass("is-entering");
+    expect(shell.style.opacity).toBe("");
     expect(onKnown).toHaveBeenCalledTimes(1);
   });
 });

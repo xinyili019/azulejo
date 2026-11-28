@@ -847,8 +847,7 @@ export default function App() {
       return;
     }
 
-    if (!currentSession) return;
-    if (nextIndex >= currentSession.entries.length) {
+    if (nextIndex >= visibleEntries.length) {
       setPhase("sessionMilestone");
       setCardIndex(0);
       return;
@@ -1608,19 +1607,20 @@ export default function App() {
       <>
         {renderResumePrompt()}
         <div className="situacao-session-touch-area">
-              <Flashcard
+          <Flashcard
             key={`${activeSituacaoEntry.id}:${direction}`}
             entry={activeSituacaoEntry}
+            nextEntry={selectedSituacaoQueueEntries[situacaoCardIndex + 1]}
             direction={direction}
             revealed={situacaoRevealed}
             autoPlayPronunciation={autoPlayPronunciation}
             ui={ui}
-          onToggleReveal={() => setSituacaoRevealed((current) => !current)}
-          onPrevious={movePreviousSituacaoCard}
-          canSwipePrevious={situacaoCardIndex > 0}
-          onAgain={() => handleSituacaoReview("again")}
-          onKnown={() => handleSituacaoReview("known")}
-        />
+            onToggleReveal={() => setSituacaoRevealed((current) => !current)}
+            onPrevious={movePreviousSituacaoCard}
+            canSwipePrevious={situacaoCardIndex > 0}
+            onAgain={() => handleSituacaoReview("again")}
+            onKnown={() => handleSituacaoReview("known")}
+          />
         </div>
       </>
     ) : (
@@ -1922,6 +1922,7 @@ export default function App() {
             <Flashcard
               key={`${activeEntry.id}:${direction}`}
               entry={activeEntry}
+              nextEntry={visibleEntries[cardIndex + 1]}
               direction={direction}
               revealed={revealed}
               autoPlayPronunciation={autoPlayPronunciation}
@@ -1937,6 +1938,7 @@ export default function App() {
           <Flashcard
             key={`${activeEntry.id}:${direction}`}
             entry={activeEntry}
+            nextEntry={visibleEntries[cardIndex + 1]}
             direction={direction}
             revealed={revealed}
             autoPlayPronunciation={autoPlayPronunciation && phase === "study"}

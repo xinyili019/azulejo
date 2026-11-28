@@ -77,6 +77,7 @@ test("renders every study surface on the shared navy ground", async ({ page }) =
 
   await page.locator(".study-entry-back").click();
   await page.getByRole("button", { name: /^Situation/ }).click();
+  await page.getByRole("button", { name: "Skip tour" }).click();
   await expect(page.locator(".study-selector-pill").locator("option[value='banco']")).toHaveText("Bank · Banco");
   await page.locator(".study-selector-pill").selectOption("cabeleireiro_barbeiro");
   await expect(page.locator(".study-selector-pill")).toHaveValue("cabeleireiro_barbeiro");

@@ -3,20 +3,16 @@ import { expect, test } from "@playwright/test";
 type SwipeFrame = {
   word: string;
   opacity: number;
-  contentOpacity: number;
-  slotVisible: boolean;
-  imprintOpacity: number;
-  scale: number;
-  time: number;
+  previewWord: string | null;
   right: number;
   scrollWidth: number;
 };
 
 type SwipeWindow = Window & { swipeSamples: SwipeFrame[] };
 
-test.use({ viewport: { width: 390, height: 844 } });
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-test("drags the whole tile and grades a completed left swipe as Known", async ({ page }, testInfo) => {
+test("reveals the next word under a left drag and grades only a completed swipe", async ({ page }, testInfo) => {
   await page.goto("/");
   await page.evaluate(async () => {
     localStorage.clear();
@@ -31,7 +27,14 @@ test("drags the whole tile and grades a completed left swipe as Known", async ({
 
   const shell = page.locator(".tile-shell");
   const tile = page.locator(".flip-tile");
-  const firstWord = await page.locator(".tile-front .prompt").textContent();
+  const prompt = tile.locator(".tile-front .prompt");
+  const preview = page.locator(".tile-preview");
+  const previewPrompt = preview.locator(".prompt");
+  const firstWord = await prompt.textContent();
+  const nextWord = await previewPrompt.textContent();
+  expect(nextWord).not.toBe(firstWord);
+  await expect(preview).toBeHidden();
+  await expect(preview).toHaveAttribute("aria-hidden", "true");
   const bounds = await shell.boundingBox();
   expect(bounds).not.toBeNull();
   const startX = bounds!.x + bounds!.width * 0.7;
@@ -61,26 +64,30 @@ test("drags the whole tile and grades a completed left swipe as Known", async ({
   for (const delta of [slot.widthDelta, slot.heightDelta, slot.topDelta, slot.leftDelta]) {
     expect(Math.abs(delta)).toBeLessThan(1);
   }
+
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX - 25, startY);
+  await expect(preview).toBeVisible();
+  await page.mouse.up();
+  await expect(preview).toBeHidden();
+  await expect(prompt).toHaveText(firstWord!);
+  await expect(tile).toHaveAttribute("aria-pressed", "false");
+
   await page.evaluate(() => {
     const samples: SwipeFrame[] = [];
-    const record = (time: number) => {
+    const record = () => {
       const shell = document.querySelector<HTMLElement>(".tile-shell");
       if (!shell) return;
-      const slot = getComputedStyle(shell.parentElement!, "::before");
-      const imprint = getComputedStyle(shell.parentElement!, "::after");
-      const motion = getComputedStyle(shell);
+      const preview = shell.parentElement!.querySelector(".tile-preview");
       samples.push({
         word: shell.querySelector(".tile-front .prompt")?.textContent ?? "",
-        opacity: Number(motion.opacity),
-        contentOpacity: Number(getComputedStyle(shell.firstElementChild!).opacity),
-        slotVisible: slot.content === '""' && slot.backgroundImage.includes("at 50% 45%") && slot.borderTopWidth === "1px",
-        imprintOpacity: Number(imprint.opacity),
-        scale: new DOMMatrixReadOnly(motion.transform === "none" ? undefined : motion.transform).m11,
-        time,
+        opacity: Number(getComputedStyle(shell).opacity),
+        previewWord: preview && getComputedStyle(preview).visibility === "visible" ? preview.textContent : null,
         right: shell.getBoundingClientRect().right,
         scrollWidth: document.documentElement.scrollWidth
       });
-      if (samples.length < 120) requestAnimationFrame(record);
+      if (samples.length < 120 && samples.at(-1)?.word === samples[0].word) requestAnimationFrame(record);
     };
     (window as SwipeWindow).swipeSamples = samples;
     requestAnimationFrame(record);
@@ -88,48 +95,46 @@ test("drags the whole tile and grades a completed left swipe as Known", async ({
 
   await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await page.mouse.move(startX - 140, startY + 4);
-  expect(await shell.evaluate((element) => element.style.transform)).toContain("translateX(-140px)");
+  await page.mouse.move(startX - 210, startY + 4);
+  expect(await shell.evaluate((element) => element.style.transform)).toContain("translateX(-210px)");
   expect(await shell.evaluate((element) => element.style.transform)).toContain("rotateY(-");
   expect(await tile.evaluate((element) => element.style.transform)).toBe("");
   expect(await shell.evaluate((element) => Number(getComputedStyle(element.parentElement!, "::after").opacity))).toBeGreaterThan(0.55);
-  await page.screenshot({ path: testInfo.outputPath("swipe-3d-drag.png") });
-  const releaseTime = await page.evaluate(() => performance.now());
+  await expect(preview).toBeVisible();
+  await expect(prompt).toHaveText(firstWord!);
+  expect(await preview.boundingBox()).toEqual(bounds);
+  const previewPosition = await previewPrompt.boundingBox();
+  const dragPosition = await shell.boundingBox();
+  expect(dragPosition!.x + dragPosition!.width).toBeLessThan(previewPosition!.x + previewPosition!.width);
+  await page.screenshot({ path: testInfo.outputPath("swipe-next-word.png") });
   await page.mouse.up();
 
-  await expect.poll(() => page.locator(".tile-front .prompt").textContent()).not.toBe(firstWord);
+  await expect(prompt).toHaveText(nextWord!);
   await expect(tile).toHaveAttribute("aria-pressed", "false");
-  await expect(shell).toHaveCSS("opacity", "1");
-  await expect.poll(() => shell.evaluate((element) => element.style.transition)).toBe("");
+  await expect(preview).toBeHidden();
+  expect(await prompt.boundingBox()).toEqual(previewPosition);
+  await expect.poll(() => page.evaluate(() => (window as SwipeWindow).swipeSamples.at(-1)?.word)).toBe(nextWord);
   const samples = await page.evaluate(() => (window as SwipeWindow).swipeSamples);
-  const incomingIndex = samples.findIndex((sample) => sample.word !== firstWord);
-  expect(incomingIndex).toBeGreaterThan(0);
-  const firstIncoming = samples[incomingIndex];
-  expect(firstIncoming.opacity).toBeLessThan(0.1);
-  expect(firstIncoming.contentOpacity).toBe(0);
-  expect(firstIncoming.imprintOpacity).toBe(1);
-  expect(firstIncoming!.time - releaseTime).toBeGreaterThan(300);
-  expect(samples[incomingIndex - 1].right).toBeLessThanOrEqual(0);
-  const gapFrames = samples.filter((sample) => sample.right <= 0 || sample.opacity < 0.01);
-  expect(gapFrames.length).toBeGreaterThan(0);
-  expect(gapFrames.every((sample) => sample.slotVisible)).toBe(true);
-  const incomingTextFrames = samples.slice(incomingIndex).filter((sample) => sample.contentOpacity > 0);
-  expect(incomingTextFrames.length).toBeGreaterThan(0);
-  expect(Math.min(...incomingTextFrames.map((sample) => sample.opacity))).toBeGreaterThan(0.6);
-  expect(Math.max(...incomingTextFrames.map((sample) => sample.scale))).toBeGreaterThan(1.003);
+  expect(samples.at(-1)?.opacity).toBe(1);
+  const exitFrames = samples.filter((sample) => sample.right <= 0 || sample.opacity < 0.01);
+  expect(exitFrames.length).toBeGreaterThan(0);
+  expect(exitFrames.every((sample) => sample.previewWord === nextWord)).toBe(true);
   await expect.poll(() => shell.evaluate((element) => getComputedStyle(element.parentElement!, "::after").opacity)).toBe("0.55");
   expect(Math.max(...samples.map((sample) => sample.scrollWidth))).toBeLessThanOrEqual(391);
   await expect.poll(() => shell.evaluate((element) => element.style.transform)).toBe("");
   await expect.poll(() => shell.evaluate((element) => element.style.willChange)).toBe("");
   await expect(shell).toHaveCSS("filter", "none");
 
-  const secondWord = await page.locator(".tile-front .prompt").textContent();
+  const thirdWord = await previewPrompt.textContent();
   const nextBounds = await shell.boundingBox();
-  await page.mouse.move(nextBounds!.x + nextBounds!.width * 0.7, nextBounds!.y + nextBounds!.height * 0.5);
-  await page.mouse.down();
-  await page.mouse.move(nextBounds!.x + nextBounds!.width * 0.7 - 140, nextBounds!.y + nextBounds!.height * 0.5);
-  await page.mouse.up();
-  await expect.poll(() => page.locator(".tile-front .prompt").textContent()).not.toBe(secondWord);
+  const x = nextBounds!.x + nextBounds!.width * 0.7;
+  const y = nextBounds!.y + nextBounds!.height * 0.5;
+  const touch = await page.context().newCDPSession(page);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x - 140, y }] });
+  await expect(preview).toBeVisible();
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(prompt).toHaveText(thirdWord!);
   await expect.poll(() => shell.evaluate((element) => element.style.transform)).toBe("");
   await tile.click();
   await expect(tile).toHaveAttribute("aria-pressed", "true");

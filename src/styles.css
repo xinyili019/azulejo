@@ -1751,15 +1751,14 @@ input[type="search"] {
   color: var(--surface-cream);
 }
 
-.tile-shell {
-  --tile-far: #c9cfe0;
+.tile-shell,
+.tile-preview {
   width: var(--flashcard-tile-width);
   max-width: 100%;
   aspect-ratio: 1 / 1;
   height: auto;
   min-height: 0;
   margin-inline: auto;
-  position: relative;
   box-sizing: border-box;
   border: 0;
   border-radius: var(--flashcard-tile-radius);
@@ -1768,6 +1767,12 @@ input[type="search"] {
   outline: 0;
   background: var(--surface-cream);
   box-shadow: none;
+}
+
+.tile-shell {
+  --tile-far: #c9cfe0;
+  position: relative;
+  z-index: 1;
   perspective: 1600px;
   -webkit-perspective: 1600px;
   touch-action: pan-y;
@@ -1802,24 +1807,20 @@ input[type="search"] {
   will-change: transform;
 }
 
-.tile-shell[data-swipe-entering] > .flip-tile {
-  transition: transform 360ms ease, opacity 180ms ease-out;
+.tile-preview {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.tile-shell.is-entering > * {
-  opacity: 0;
+.tile-shell[data-show-next-card] + .tile-preview {
+  visibility: visible;
 }
 
-@keyframes flashcard-land {
-  0% {
-    transform: translateY(14px) translateZ(-90px) scale(0.94) rotateX(6deg);
-  }
-  85% {
-    transform: translateY(0) translateZ(0) scale(1.006) rotateX(0);
-  }
-  100% {
-    transform: translateY(0) translateZ(0) scale(1) rotateX(0);
-  }
+.tile-preview > .tile-face {
+  inset: 8px;
+  height: auto;
 }
 
 .flip-tile:focus-visible,

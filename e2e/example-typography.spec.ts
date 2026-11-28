@@ -28,7 +28,7 @@ for (const viewport of [
 
     await expect(page.locator(".flip-tile")).toContainText("empregador");
     if (viewport.name !== "desktop") {
-      const frontWord = await page.locator(".tile-front .prompt").evaluate((element) => {
+      const frontWord = await page.locator(".flip-tile .tile-front .prompt").evaluate((element) => {
         const word = element as HTMLElement;
         const tile = word.closest(".tile-front")!.getBoundingClientRect();
         const rect = word.getBoundingClientRect();
