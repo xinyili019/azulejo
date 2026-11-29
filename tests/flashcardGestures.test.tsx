@@ -30,9 +30,10 @@ function renderCard(canSwipePrevious = true) {
   return { tile: screen.getByRole("button", { name: "Reveal" }), onKnown, onPrevious, onToggleReveal };
 }
 
-function pointer(tile: HTMLElement, phase: "Down" | "Move" | "Up", x: number, y: number) {
+function pointer(tile: HTMLElement, phase: "Down" | "Move" | "Up", x: number, y: number, timeStamp?: number) {
   const event = new MouseEvent(`pointer${phase.toLowerCase()}`, { bubbles: true, clientX: x, clientY: y });
   Object.defineProperties(event, { pointerId: { value: 1 }, pointerType: { value: "touch" } });
+  if (timeStamp !== undefined) Object.defineProperty(event, "timeStamp", { value: timeStamp });
   fireEvent(tile, event);
 }
 
@@ -83,6 +84,16 @@ describe("flashcard tile gestures", () => {
     const shell = tile.closest(".tile-shell") as HTMLDivElement;
     swipe(shell, [100, 200], [210, 205]);
     swipe(shell, [280, 200], [175, 250]);
+    expect(onPrevious).toHaveBeenCalledTimes(1);
+    expect(onKnown).not.toHaveBeenCalled();
+  });
+
+  it("uses a short, quick right swipe to go back", () => {
+    const { tile, onKnown, onPrevious } = renderCard();
+    const shell = tile.closest(".tile-shell") as HTMLDivElement;
+    pointer(shell, "Down", 100, 200, 1000);
+    pointer(shell, "Move", 155, 212, 1020);
+    pointer(shell, "Up", 155, 212, 1040);
     expect(onPrevious).toHaveBeenCalledTimes(1);
     expect(onKnown).not.toHaveBeenCalled();
   });

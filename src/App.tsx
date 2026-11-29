@@ -858,9 +858,8 @@ export default function App() {
 
   function movePrevious() {
     setRevealed(false);
-    const entries = phase === "sessionAgainFlashcards" ? reviewQueue : currentSession?.entries;
-    if (!entries?.length) return;
-    const previousIndex = (cardIndex - 1 + entries.length) % entries.length;
+    if (!visibleEntries.length) return;
+    const previousIndex = (cardIndex - 1 + visibleEntries.length) % visibleEntries.length;
     setCardIndex(previousIndex);
   }
 

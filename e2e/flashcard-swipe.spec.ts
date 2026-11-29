@@ -141,3 +141,31 @@ test("reveals the next word under a left drag and grades only a completed swipe"
   await page.locator(".tile-back .tile-audio-icon").first().click();
   await expect(tile).toHaveAttribute("aria-pressed", "true");
 });
+
+test("a diagonal right swipe on the revealed card returns to the previous word", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Manual/ }).tap();
+  await page.getByRole("button", { name: "Skip tour" }).tap();
+
+  const tile = page.locator(".flip-tile");
+  const prompt = tile.locator(".tile-front .prompt");
+  const firstWord = await prompt.textContent();
+  await tile.tap();
+  await page.locator(".review-known").tap();
+  await expect(prompt).not.toHaveText(firstWord!);
+  await tile.tap();
+  await expect(tile).toHaveAttribute("aria-pressed", "true");
+
+  const shell = page.locator(".tile-shell");
+  const bounds = (await shell.boundingBox())!;
+  const x = bounds.x + bounds.width * 0.35;
+  const y = bounds.y + bounds.height * 0.5;
+  const touch = await page.context().newCDPSession(page);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + 110, y: y + 48 }] });
+  await expect.poll(() => shell.evaluate((element) => element.style.transform)).toMatch(/translateX\(1\d\d/);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+  await expect(prompt).toHaveText(firstWord!);
+  await expect(tile).toHaveAttribute("aria-pressed", "false");
+});

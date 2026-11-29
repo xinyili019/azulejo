@@ -22,7 +22,8 @@ import { FlashcardScreenshot } from "./FlashcardScreenshot";
 
 const AUTO_PLAY_DELAY_MS = 250;
 const TILE_SWIPE_DISTANCE_PX = 80;
-const MAX_SWIPE_VERTICAL_DRIFT_PX = 40;
+const SWIPE_FLICK_DISTANCE_PX = 40;
+const SWIPE_FLICK_VELOCITY_PX_PER_MS = 0.5;
 const HORIZONTAL_SWIPE_RATIO = 1.5;
 const DRAG_LOCK_DISTANCE_PX = 8;
 const FIRST_WORD_IDS = new Set(["az-0077", "m1-casa"]);
@@ -267,13 +268,15 @@ export function Flashcard({
     const averageVelocity = dx / Math.max(1, event.timeStamp - gesture.startTime);
     const leftVelocity = Math.min(gesture.velocityX, averageVelocity);
     const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width;
-    if (dx < -tileWidth * 0.3 || (dx < -40 && leftVelocity < -0.5)) {
+    if (dx < -tileWidth * 0.3 || (dx < -SWIPE_FLICK_DISTANCE_PX && leftVelocity < -SWIPE_FLICK_VELOCITY_PX_PER_MS)) {
       commitKnownSwipe(tile);
-    } else if (
-      canSwipePrevious && dx >= TILE_SWIPE_DISTANCE_PX &&
-      Math.abs(dy) < MAX_SWIPE_VERTICAL_DRIFT_PX &&
-      dx > Math.abs(dy) * HORIZONTAL_SWIPE_RATIO
-    ) {
+      return;
+    }
+
+    const rightVelocity = Math.min(gesture.velocityX, averageVelocity);
+    const isRightSwipe = dx > Math.abs(dy) * HORIZONTAL_SWIPE_RATIO &&
+      (dx >= TILE_SWIPE_DISTANCE_PX || (dx > SWIPE_FLICK_DISTANCE_PX && rightVelocity > SWIPE_FLICK_VELOCITY_PX_PER_MS));
+    if (canSwipePrevious && isRightSwipe) {
       resetTileMotion(tile);
       onPrevious();
     } else {
