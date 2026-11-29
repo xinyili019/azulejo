@@ -1814,7 +1814,7 @@ input[type="search"] {
   pointer-events: none;
 }
 
-.tile-shell[data-show-next-card] + .tile-preview {
+.tile-shell[data-swipe-preview] + .tile-preview {
   visibility: visible;
 }
 
@@ -1826,6 +1826,12 @@ input[type="search"] {
 .tile-preview > .tile-face {
   inset: 8px;
   height: auto;
+  visibility: hidden;
+}
+
+.tile-shell[data-swipe-preview="next"] + .tile-preview > [data-preview-face="next"],
+.tile-shell[data-swipe-preview="previous"] + .tile-preview > [data-preview-face="previous"] {
+  visibility: visible;
 }
 
 .flip-tile:focus-visible,

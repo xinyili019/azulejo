@@ -765,6 +765,9 @@ describe("App", () => {
         Object.defineProperties(event, { pointerId: { value: 1 }, pointerType: { value: "touch" } });
         fireEvent(shell, event);
       }
+      const transition = new Event("transitionend", { bubbles: true });
+      Object.defineProperty(transition, "propertyName", { value: "transform" });
+      fireEvent(shell, transition);
     };
 
     swipe({ x: 20, y: 200 }, { x: 120, y: 215 });

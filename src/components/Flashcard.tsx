@@ -28,10 +28,17 @@ const SWIPE_FLICK_VELOCITY_PX_PER_MS = 0.5;
 const HORIZONTAL_SWIPE_RATIO = 1.5;
 const DRAG_LOCK_DISTANCE_PX = 8;
 
+type SwipeTarget = "next" | "previous";
+
 function setSlotReveal(tile: HTMLDivElement, value: number, timing = "0ms") {
   const style = tile.parentElement?.style;
   style?.setProperty("--slot-reveal-transition", timing);
   style?.setProperty("--slot-reveal", String(value));
+}
+
+function showSwipePreview(tile: HTMLDivElement, target?: SwipeTarget) {
+  if (target) tile.dataset.swipePreview = target;
+  else delete tile.dataset.swipePreview;
 }
 
 interface TilePointerGesture {
@@ -49,6 +56,7 @@ interface TilePointerGesture {
 interface FlashcardProps {
   entry: VocabularyEntry;
   nextEntry?: VocabularyEntry;
+  previousEntry?: VocabularyEntry;
   direction: Direction;
   revealed: boolean;
   autoPlayPronunciation: boolean;
@@ -56,7 +64,6 @@ interface FlashcardProps {
   studyAction?: ReactNode;
   onToggleReveal: () => void;
   onPrevious: () => void;
-  canGoPrevious: boolean;
   onAgain: () => void;
   onKnown: () => void;
 }
@@ -64,6 +71,7 @@ interface FlashcardProps {
 export function Flashcard({
   entry,
   nextEntry,
+  previousEntry,
   direction,
   revealed,
   autoPlayPronunciation,
@@ -71,7 +79,6 @@ export function Flashcard({
   studyAction,
   onToggleReveal,
   onPrevious,
-  canGoPrevious,
   onAgain,
   onKnown
 }: FlashcardProps) {
@@ -86,7 +93,7 @@ export function Flashcard({
   const suppressTileClickUntilRef = useRef(0);
   const translationId = `translation-${entry.id}`;
   const prompt = getPrompt(entry, direction);
-  const nextPrompt = nextEntry ? getPrompt(nextEntry, direction) : "";
+  const canGoPrevious = Boolean(previousEntry);
   const answer = getAnswer(entry, direction);
   const exampleTranslation = getExampleTranslation(entry, direction);
   const hasExample = Boolean(entry.examplePt);
@@ -146,7 +153,7 @@ export function Flashcard({
     tile.style.boxShadow = "";
     tile.style.scale = "";
     tile.style.backgroundColor = "";
-    delete tile.dataset.showNextCard;
+    showSwipePreview(tile);
     delete tile.dataset.swipeExiting;
     tile.parentElement?.style.removeProperty("--slot-reveal-transition");
     tile.parentElement?.style.removeProperty("--slot-reveal");
@@ -172,7 +179,9 @@ export function Flashcard({
     }, 390);
   }
 
-  function commitKnownSwipe(tile: HTMLDivElement) {
+  function completeSwipe(tile: HTMLDivElement, target: SwipeTarget) {
+    const goingNext = target === "next";
+    const exitSide = goingNext ? -1 : 1;
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const transitionProperty = reducedMotion ? "opacity" : "transform";
     const finishExit = () => {
@@ -182,11 +191,11 @@ export function Flashcard({
       motionTimerRef.current = null;
       // Replace the preview with the interactive card in the same frame.
       resetTileMotion(tile);
-      flushSync(onKnown);
+      flushSync(goingNext ? onKnown : onPrevious);
     };
     pendingExitRef.current = { property: transitionProperty, finish: finishExit };
     tile.dataset.swipeExiting = "true";
-    tile.toggleAttribute("data-show-next-card", Boolean(nextEntry));
+    showSwipePreview(tile, (goingNext ? nextEntry : previousEntry) ? target : undefined);
     tile.style.backgroundColor = "var(--tile-surface)";
     // Establish the light surface before starting the tint transition.
     void tile.offsetWidth;
@@ -196,7 +205,7 @@ export function Flashcard({
       const timing = "380ms cubic-bezier(0.25, 0.8, 0.3, 1)";
       setSlotReveal(tile, 1, timing);
       tile.style.transition = `transform ${timing}, opacity 210ms ease-out 170ms, background-color ${timing}, scale ${timing}`;
-      tile.style.transform = "translateX(-115vw) translateZ(-140px) rotateY(-38deg) rotateZ(-6deg) scale(0.96)";
+      tile.style.transform = `translateX(${exitSide * 115}vw) translateZ(-140px) rotateY(${exitSide * 38}deg) rotateZ(${exitSide * 6}deg) scale(0.96)`;
     }
     tile.style.opacity = "0";
     tile.style.backgroundColor = "var(--tile-far)";
@@ -211,7 +220,7 @@ export function Flashcard({
     if (!tile.contains(target) && !(pendingExit && previewRef.current?.contains(target))) return;
 
     if (pendingExit) {
-      // The next word is already visible. Transfer the new touch before the outgoing animation ends.
+      // The incoming word is already visible. Transfer the new touch before the outgoing animation ends.
       pendingExit.finish();
       tile = tileRef.current;
       if (!tile) return;
@@ -253,10 +262,11 @@ export function Flashcard({
     gesture.lastX = event.clientX;
     gesture.lastTime = event.timeStamp;
     const dragX = dx > 0 && !canGoPrevious ? Math.min(dx * 0.25, 40) : dx;
-    tile.toggleAttribute("data-show-next-card", Boolean(nextEntry) && dragX < 0);
+    const preview = dragX < 0 && nextEntry ? "next" : dragX > 0 && previousEntry ? "previous" : undefined;
+    showSwipePreview(tile, preview);
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width || 1;
-    const p = Math.max(-1, Math.min(0.3, dragX / tileWidth));
+    const p = Math.max(-1, Math.min(1, dragX / tileWidth));
     if (gesture.pickedUpAt === null) {
       gesture.pickedUpAt = event.timeStamp;
       tile.style.transition = "none";
@@ -294,7 +304,7 @@ export function Flashcard({
     const leftVelocity = Math.min(gesture.velocityX, averageVelocity);
     const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width;
     if (dx < -tileWidth * 0.3 || (dx < -SWIPE_FLICK_DISTANCE_PX && leftVelocity < -SWIPE_FLICK_VELOCITY_PX_PER_MS)) {
-      commitKnownSwipe(tile);
+      completeSwipe(tile, "next");
       return;
     }
 
@@ -302,8 +312,7 @@ export function Flashcard({
     const isRightSwipe = dx > Math.abs(dy) * HORIZONTAL_SWIPE_RATIO &&
       (dx >= TILE_SWIPE_DISTANCE_PX || (dx > SWIPE_FLICK_DISTANCE_PX && rightVelocity > SWIPE_FLICK_VELOCITY_PX_PER_MS));
     if (canGoPrevious && isRightSwipe) {
-      resetTileMotion(tile);
-      onPrevious();
+      completeSwipe(tile, "previous");
     } else {
       springBack(tile);
     }
@@ -468,9 +477,14 @@ export function Flashcard({
             </span>
         </div>
       </div>
-      {nextEntry && (
-        <div className="tile-preview" ref={previewRef} aria-hidden="true" style={{ "--card-term-size-adjustment": getCardTermSize(nextPrompt) } as CSSProperties}>
-          <TileFront entry={nextEntry} prompt={nextPrompt} isPortuguese={portugueseIsFront} />
+      {(nextEntry || previousEntry) && (
+        <div className="tile-preview" ref={previewRef} aria-hidden="true">
+          {nextEntry && (
+            <TileFront entry={nextEntry} prompt={getPrompt(nextEntry, direction)} isPortuguese={portugueseIsFront} preview="next" />
+          )}
+          {previousEntry && (
+            <TileFront entry={previousEntry} prompt={getPrompt(previousEntry, direction)} isPortuguese={portugueseIsFront} preview="previous" />
+          )}
         </div>
       )}
       <div className={`flashcard-controls ${revealed ? "is-revealed" : ""}`}>
@@ -505,14 +519,20 @@ export function Flashcard({
   );
 }
 
-function TileFront({ entry, prompt, isPortuguese, hidden }: {
+function TileFront({ entry, prompt, isPortuguese, hidden, preview }: {
   entry: VocabularyEntry;
   prompt: string;
   isPortuguese: boolean;
   hidden?: boolean;
+  preview?: SwipeTarget;
 }) {
   return (
-    <span className="tile-face tile-front" aria-hidden={hidden}>
+    <span
+      className="tile-face tile-front"
+      aria-hidden={hidden}
+      data-preview-face={preview}
+      style={preview ? { "--card-term-size-adjustment": getCardTermSize(prompt) } as CSSProperties : undefined}
+    >
       <span className="tile-content" dir="ltr">
         <span className="prompt" lang={isPortuguese ? "pt-PT" : undefined}>
           {renderTerm(prompt, isPortuguese, entry)}

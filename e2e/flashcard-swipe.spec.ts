@@ -29,7 +29,7 @@ test("reveals the next word under a left drag and grades only a completed swipe"
   const tile = page.locator(".flip-tile");
   const prompt = tile.locator(".tile-front .prompt");
   const preview = page.locator(".tile-preview");
-  const previewPrompt = preview.locator(".prompt");
+  const previewPrompt = preview.locator('[data-preview-face="next"] .prompt');
   const firstWord = await prompt.textContent();
   const nextWord = await previewPrompt.textContent();
   expect(nextWord).not.toBe(firstWord);
@@ -79,7 +79,7 @@ test("reveals the next word under a left drag and grades only a completed swipe"
     const record = () => {
       const shell = document.querySelector<HTMLElement>(".tile-shell");
       if (!shell) return;
-      const preview = shell.parentElement!.querySelector(".tile-preview");
+      const preview = shell.parentElement!.querySelector('[data-preview-face="next"]');
       samples.push({
         word: shell.querySelector(".tile-front .prompt")?.textContent ?? "",
         opacity: Number(getComputedStyle(shell).opacity),
@@ -142,7 +142,7 @@ test("reveals the next word under a left drag and grades only a completed swipe"
   await expect(tile).toHaveAttribute("aria-pressed", "true");
 });
 
-test("a diagonal right swipe on the revealed card returns to the previous word", async ({ page }) => {
+test("reveals the previous tile under a diagonal right drag and exits with mirrored motion", async ({ page }, testInfo) => {
   await page.goto("/");
   await page.getByRole("button", { name: /^Manual/ }).tap();
   await page.getByRole("button", { name: "Skip tour" }).tap();
@@ -155,19 +155,33 @@ test("a diagonal right swipe on the revealed card returns to the previous word",
   await expect(prompt).not.toHaveText(firstWord!);
   await tile.tap();
   await expect(tile).toHaveAttribute("aria-pressed", "true");
+  await tile.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
 
   const shell = page.locator(".tile-shell");
   const bounds = (await shell.boundingBox())!;
-  const x = bounds.x + bounds.width * 0.35;
+  const x = bounds.x + bounds.width * 0.25;
   const y = bounds.y + bounds.height * 0.5;
   const touch = await page.context().newCDPSession(page);
   await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
-  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + 110, y: y + 48 }] });
-  await expect.poll(() => shell.evaluate((element) => element.style.transform)).toMatch(/translateX\(1\d\d/);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + 245, y: y + 48 }] });
+  await expect.poll(() => shell.evaluate((element) => element.style.transform)).toContain("translateX(245px)");
+  const motion = await shell.evaluate((element) => element.style.transform);
+  expect(motion).toMatch(/rotateY\([\d.]+deg\)/);
+  const previousPrompt = page.locator('[data-preview-face="previous"] .prompt');
+  await expect(previousPrompt).toBeVisible();
+  await expect(previousPrompt).toHaveText(firstWord!);
+  await expect(prompt).not.toHaveText(firstWord!);
+  const previewPosition = await previousPrompt.boundingBox();
+  const dragPosition = await shell.boundingBox();
+  expect(dragPosition!.x).toBeGreaterThan(previewPosition!.x + previewPosition!.width * 0.75);
+  await page.screenshot({ path: testInfo.outputPath("swipe-previous-word.png") });
   await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
 
+  expect(await shell.evaluate((element) => element.style.transform)).toContain("translateX(115vw) translateZ(-140px) rotateY(38deg)");
   await expect(prompt).toHaveText(firstWord!);
   await expect(tile).toHaveAttribute("aria-pressed", "false");
+  expect(await prompt.boundingBox()).toEqual(previewPosition);
+  await expect(page.locator(".dashboard .stats-row strong").first()).toHaveText("1");
 });
 
 test("accepts a right swipe as soon as the next card is visible", async ({ page }) => {
@@ -195,6 +209,7 @@ test("accepts a right swipe as soon as the next card is visible", async ({ page 
   await touchStart(x);
   await touchMove(x + 110);
   await expect.poll(() => shell.evaluate((element) => element.style.transform)).toContain("translateX(110px)");
+  await expect(page.locator('[data-preview-face="previous"] .prompt')).toBeVisible();
   await touchEnd();
   await expect(prompt).toHaveText(firstWord!);
   await expect(shell.locator(".flip-tile")).toHaveAttribute("aria-pressed", "false");
@@ -240,7 +255,7 @@ test("right swipe crosses a session boundary but stops at the first word of the 
 
   await swipeRight();
   await expect(prompt).toHaveText(lastWordOfSession!);
-  await expect(page.locator(".tile-preview .prompt")).toHaveText(firstWordOfNextSession!);
+  await expect(page.locator('[data-preview-face="next"] .prompt')).toHaveText(firstWordOfNextSession!);
 
   await tile.tap();
   await page.locator(".review-known").tap();

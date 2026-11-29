@@ -1626,13 +1626,13 @@ export default function App() {
             key={`${situacaoId}:${direction}`}
             entry={activeSituacaoEntry}
             nextEntry={selectedSituacaoQueueEntries[situacaoCardIndex + 1]}
+            previousEntry={selectedSituacaoQueueEntries[situacaoCardIndex - 1]}
             direction={direction}
             revealed={situacaoRevealed}
             autoPlayPronunciation={autoPlayPronunciation}
             ui={ui}
             onToggleReveal={() => setSituacaoRevealed((current) => !current)}
             onPrevious={movePreviousSituacaoCard}
-            canGoPrevious={situacaoCardIndex > 0}
             onAgain={() => handleSituacaoReview("again")}
             onKnown={() => handleSituacaoReview("known")}
           />
@@ -1938,13 +1938,13 @@ export default function App() {
               key={`${modulo}:${direction}`}
               entry={activeEntry}
               nextEntry={nextEntry}
+              previousEntry={canGoPrevious ? previousEntry : undefined}
               direction={direction}
               revealed={revealed}
               autoPlayPronunciation={autoPlayPronunciation}
               ui={ui}
               onToggleReveal={() => setRevealed((current) => !current)}
               onPrevious={movePrevious}
-              canGoPrevious={canGoPrevious}
               onAgain={() => handleReview("again")}
               onKnown={() => handleReview("known")}
             />
@@ -1954,6 +1954,7 @@ export default function App() {
             key={`${modulo}:${direction}`}
             entry={activeEntry}
             nextEntry={nextEntry}
+            previousEntry={canGoPrevious ? previousEntry : undefined}
             direction={direction}
             revealed={revealed}
             autoPlayPronunciation={autoPlayPronunciation && phase === "study"}
@@ -1966,7 +1967,6 @@ export default function App() {
             )}
             onToggleReveal={() => setRevealed((current) => !current)}
             onPrevious={movePrevious}
-            canGoPrevious={canGoPrevious}
             onAgain={() => handleReview("again")}
             onKnown={() => handleReview("known")}
           />

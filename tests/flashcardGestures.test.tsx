@@ -22,7 +22,7 @@ function renderCard(canGoPrevious = true) {
       ui={getUiCopy("pt-en")}
       onToggleReveal={onToggleReveal}
       onPrevious={onPrevious}
-      canGoPrevious={canGoPrevious}
+      previousEntry={canGoPrevious ? vocabulary[1] : undefined}
       onAgain={vi.fn()}
       onKnown={onKnown}
     />
@@ -69,7 +69,7 @@ describe("flashcard tile gestures", () => {
     finishTransition(shell, "transform");
     expect(shell.style.transform).toBe("");
     expect(shell.style.opacity).toBe("");
-    expect(shell).not.toHaveAttribute("data-show-next-card");
+    expect(shell).not.toHaveAttribute("data-swipe-preview");
     finishTransition(shell, "transform");
     fireEvent.click(tile);
     expect(onKnown).toHaveBeenCalledTimes(1);
@@ -81,6 +81,10 @@ describe("flashcard tile gestures", () => {
     const { tile, onKnown, onPrevious } = renderCard();
     const shell = tile.closest(".tile-shell") as HTMLDivElement;
     swipe(shell, [100, 200], [210, 205]);
+    expect(shell).toHaveAttribute("data-swipe-preview", "previous");
+    expect(shell.style.transform).toContain("translateX(115vw)");
+    expect(onPrevious).not.toHaveBeenCalled();
+    finishTransition(shell, "transform");
     swipe(shell, [280, 200], [175, 250]);
     expect(onPrevious).toHaveBeenCalledTimes(1);
     expect(onKnown).not.toHaveBeenCalled();
@@ -92,6 +96,7 @@ describe("flashcard tile gestures", () => {
     pointer(shell, "Down", 100, 200, 1000);
     pointer(shell, "Move", 155, 212, 1020);
     pointer(shell, "Up", 155, 212, 1040);
+    finishTransition(shell, "transform");
     expect(onPrevious).toHaveBeenCalledTimes(1);
     expect(onKnown).not.toHaveBeenCalled();
   });
