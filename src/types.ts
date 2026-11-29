@@ -110,6 +110,7 @@ export interface ActiveSessionState {
   moduleOrScenarioId: string;
   direction: Direction;
   queue: string[];
+  precedingQueue?: string[];
   position: number;
   againQueue: string[];
   phase?: "study" | "sessionAgainFlashcards";

@@ -167,6 +167,42 @@ describe("App", () => {
     });
   });
 
+  it("follows the saved order when going back from a resumed shuffled session", async () => {
+    const now = new Date().toISOString();
+    const [first, second, , current, next] = vocabulary;
+    const queue = [current.id, next.id];
+    const precedingQueue = [second.id, first.id];
+    await importAll({
+      app: "azulejo",
+      progress: {},
+      settings: { guidedTour: { completed: true, step: 6 } },
+      activeSession: {
+        mode: "manual",
+        moduleOrScenarioId: "all",
+        direction: "pt-en",
+        queue,
+        precedingQueue,
+        position: 0,
+        againQueue: [],
+        phase: "study",
+        sessionIndex: 1,
+        startedAt: now,
+        updatedAt: now
+      }
+    });
+
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /^continue session$/i }));
+    expect(screen.getByRole("button", { name: "Reveal" })).toHaveTextContent(current.portuguese);
+
+    fireEvent.click(screen.getByRole("button", { name: "Previous word" }));
+    expect(screen.getByRole("button", { name: "Reveal" })).toHaveTextContent(first.portuguese);
+    fireEvent.click(screen.getByRole("button", { name: "Previous word" }));
+    expect(screen.getByRole("button", { name: "Reveal" })).toHaveTextContent(second.portuguese);
+    expect(screen.getByRole("button", { name: "Previous word" })).toBeDisabled();
+    expect(await getActiveSession()).toMatchObject({ queue, precedingQueue, position: 0 });
+  });
+
   it("clears the active session when the restored queue completes", async () => {
     const now = new Date().toISOString();
     const queue = [vocabulary[0].id];

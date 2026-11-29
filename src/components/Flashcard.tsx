@@ -26,7 +26,6 @@ const SWIPE_FLICK_DISTANCE_PX = 40;
 const SWIPE_FLICK_VELOCITY_PX_PER_MS = 0.5;
 const HORIZONTAL_SWIPE_RATIO = 1.5;
 const DRAG_LOCK_DISTANCE_PX = 8;
-const FIRST_WORD_IDS = new Set(["az-0077", "m1-casa"]);
 
 function setSlotReveal(tile: HTMLDivElement, value: number, timing = "0ms") {
   const style = tile.parentElement?.style;
@@ -56,7 +55,7 @@ interface FlashcardProps {
   studyAction?: ReactNode;
   onToggleReveal: () => void;
   onPrevious: () => void;
-  canSwipePrevious: boolean;
+  canGoPrevious: boolean;
   onAgain: () => void;
   onKnown: () => void;
 }
@@ -71,7 +70,7 @@ export function Flashcard({
   studyAction,
   onToggleReveal,
   onPrevious,
-  canSwipePrevious,
+  canGoPrevious,
   onAgain,
   onKnown
 }: FlashcardProps) {
@@ -90,7 +89,6 @@ export function Flashcard({
   const exampleTranslation = getExampleTranslation(entry, direction);
   const hasExample = Boolean(entry.examplePt);
   const hasTranslation = Boolean(exampleTranslation);
-  const isFirstWord = FIRST_WORD_IDS.has(entry.id);
   const cardTermSize = getCardTermSize(prompt);
   const cardAnswerSize = getCardTermSize(answer);
   const portugueseIsFront = isPortugueseFrontDirection(direction);
@@ -227,7 +225,7 @@ export function Flashcard({
     gesture.lastX = event.clientX;
     gesture.lastTime = event.timeStamp;
     const tile = event.currentTarget;
-    const dragX = dx > 0 && !canSwipePrevious ? Math.min(dx * 0.25, 40) : dx;
+    const dragX = dx > 0 && !canGoPrevious ? Math.min(dx * 0.25, 40) : dx;
     tile.toggleAttribute("data-show-next-card", Boolean(nextEntry) && dragX < 0);
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const tileWidth = tile.offsetWidth || tile.getBoundingClientRect().width || 1;
@@ -276,7 +274,7 @@ export function Flashcard({
     const rightVelocity = Math.min(gesture.velocityX, averageVelocity);
     const isRightSwipe = dx > Math.abs(dy) * HORIZONTAL_SWIPE_RATIO &&
       (dx >= TILE_SWIPE_DISTANCE_PX || (dx > SWIPE_FLICK_DISTANCE_PX && rightVelocity > SWIPE_FLICK_VELOCITY_PX_PER_MS));
-    if (canSwipePrevious && isRightSwipe) {
+    if (canGoPrevious && isRightSwipe) {
       resetTileMotion(tile);
       onPrevious();
     } else {
@@ -461,17 +459,15 @@ export function Flashcard({
             </button>
           </div>
         )}
-        {isFirstWord ? (
-          <button className="secondary card-previous is-unavailable" type="button" disabled>
-            <ChevronLeft size={14} aria-hidden="true" />
-            {ui.previousWord}
-          </button>
-        ) : (
-          <button className="secondary card-previous" type="button" onClick={onPrevious}>
-            <ChevronLeft size={14} aria-hidden="true" />
-            {ui.previousWord}
-          </button>
-        )}
+        <button
+          className={`secondary card-previous${canGoPrevious ? "" : " is-unavailable"}`}
+          type="button"
+          disabled={!canGoPrevious}
+          onClick={onPrevious}
+        >
+          <ChevronLeft size={14} aria-hidden="true" />
+          {ui.previousWord}
+        </button>
       </div>
       <div className="study-toggles flashcard-tools">
         {studyAction}

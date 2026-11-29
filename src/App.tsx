@@ -295,7 +295,7 @@ export default function App() {
   const [progressFileMessage, setProgressFileMessage] = useState("");
   const [importCandidate, setImportCandidate] = useState<unknown | null>(null);
   const [resumeSession, setResumeSession] = useState<ActiveSessionState | null>(null);
-  const [manualQueueOverrideIds, setManualQueueOverrideIds] = useState<string[] | null>(null);
+  const [manualQueueOverride, setManualQueueOverride] = useState<Pick<ActiveSessionState, "queue" | "precedingQueue"> | null>(null);
   const [situacaoQueueOverrideIds, setSituacaoQueueOverrideIds] = useState<string[] | null>(null);
   const progressFileInputRef = useRef<HTMLInputElement | null>(null);
   const activeSessionRef = useRef<ActiveSessionState | null>(null);
@@ -534,10 +534,25 @@ export default function App() {
   const instructionLang = ui.instructionLocale ?? ui.locale;
   const t = (text: string) => translateInstruction(text, instructionLang);
 
-  const currentStudyEntries = manualQueueOverrideIds ? entriesFromIds(manualQueueOverrideIds, wordById) : currentSession?.entries;
+  const currentStudyEntries = manualQueueOverride ? entriesFromIds(manualQueueOverride.queue, wordById) : currentSession?.entries;
   const visibleEntries =
     phase === "sessionAgainFlashcards" ? reviewQueue : currentStudyEntries ?? selectedEntries;
-  const activeEntry = visibleEntries[cardIndex];
+  const firstStudyEntry = visibleEntries[0];
+  const studyModuleEntries = sessionPlan.modules.find((module) => module.modulo === firstStudyEntry?.modulo)?.entries ?? [];
+  const studyStartIndex = studyModuleEntries.findIndex((entry) => entry.id === firstStudyEntry?.id);
+  const restoredPrecedingQueue = manualQueueOverride?.precedingQueue;
+  // Older shuffled sessions saved only the current queue, so their earlier order is unknown.
+  const earlierModuleEntries = modulo === "all" && manualQueueOverride
+    ? []
+    : studyModuleEntries.slice(0, Math.max(0, studyStartIndex));
+  const precedingStudyEntries = phase === "study"
+    ? (restoredPrecedingQueue ? entriesFromIds(restoredPrecedingQueue, wordById) : earlierModuleEntries)
+    : [];
+  // Negative indices revisit earlier words without moving the current session boundary.
+  const activeEntry = cardIndex < 0 ? precedingStudyEntries.at(cardIndex) : visibleEntries[cardIndex];
+  const previousEntry = cardIndex <= 0 ? precedingStudyEntries.at(cardIndex - 1) : visibleEntries[cardIndex - 1];
+  const nextEntry = cardIndex < -1 ? precedingStudyEntries.at(cardIndex + 1) : visibleEntries[cardIndex + 1];
+  const canGoPrevious = Boolean(previousEntry && previousEntry.modulo === activeEntry?.modulo);
   const activeSituacaoEntry = selectedSituacaoQueueEntries[situacaoCardIndex];
   const recognizedCount = new Set(
     selectedEntries.filter((entry) => getCardProgress(progress, entry.id).status === "known").map((entry) => entry.id)
@@ -594,7 +609,7 @@ export default function App() {
   }, [situacaoId, direction]);
 
   function resetFlow() {
-    setManualQueueOverrideIds(null);
+    setManualQueueOverride(null);
     setSessionIndex(0);
     setCardIndex(0);
     setRevealed(false);
@@ -645,11 +660,10 @@ export default function App() {
   }
 
   function movePreviousSituacaoCard() {
-    if (selectedSituacaoQueueEntries.length === 0) return;
+    if (situacaoCardIndex === 0) return;
     setSituacaoRevealed(false);
     setSituacaoVocabularyComplete(false);
-    const previousIndex = (situacaoCardIndex - 1 + selectedSituacaoQueueEntries.length) % selectedSituacaoQueueEntries.length;
-    setSituacaoCardIndex(previousIndex);
+    setSituacaoCardIndex(situacaoCardIndex - 1);
   }
 
   function handleSituacaoReview(status: Exclude<CardStatus, "new">) {
@@ -857,16 +871,15 @@ export default function App() {
   }
 
   function movePrevious() {
+    if (!canGoPrevious) return;
     setRevealed(false);
-    if (!visibleEntries.length) return;
-    const previousIndex = (cardIndex - 1 + visibleEntries.length) % visibleEntries.length;
-    setCardIndex(previousIndex);
+    setCardIndex(cardIndex - 1);
   }
 
   function handleReview(status: Exclude<CardStatus, "new">) {
     if (!activeEntry) return;
 
-    const isFirstPass = phase === "study";
+    const isFirstPass = phase === "study" && cardIndex >= 0;
     const isSessionReview = phase === "sessionAgainFlashcards";
     const queue = visibleEntries.map((entry) => entry.id);
     const nextPosition = cardIndex + 1;
@@ -897,10 +910,12 @@ export default function App() {
       setSessionAgainIds(nextAgainQueue);
     }
 
-    if (nextPosition >= queue.length) {
-      clearPersistedActiveSession();
-    } else {
-      persistActiveSession(createManualActiveSession(queue, nextPosition, nextAgainQueue, isSessionReview ? "sessionAgainFlashcards" : "study"));
+    if (cardIndex >= 0) {
+      if (nextPosition >= queue.length) {
+        clearPersistedActiveSession();
+      } else {
+        persistActiveSession(createManualActiveSession(queue, nextPosition, nextAgainQueue, isSessionReview ? "sessionAgainFlashcards" : "study"));
+      }
     }
 
     moveNext();
@@ -1077,6 +1092,7 @@ export default function App() {
       moduleOrScenarioId: modulo,
       direction,
       queue,
+      ...(sessionPhase === "study" && { precedingQueue: precedingStudyEntries.map((entry) => entry.id) }),
       position,
       againQueue,
       phase: sessionPhase,
@@ -1120,11 +1136,11 @@ export default function App() {
       setRevealed(false);
 
       if (resumeSession.phase === "sessionAgainFlashcards") {
-        setManualQueueOverrideIds(null);
+        setManualQueueOverride(null);
         setReviewQueue(entriesFromIds(resumeSession.queue, wordById));
         setPhase("sessionAgainFlashcards");
       } else {
-        setManualQueueOverrideIds(resumeSession.queue);
+        setManualQueueOverride({ queue: resumeSession.queue, precedingQueue: resumeSession.precedingQueue });
         setReviewQueue([]);
         setPhase("study");
       }
@@ -1145,7 +1161,7 @@ export default function App() {
   }
 
   function restartActiveSession() {
-    setManualQueueOverrideIds(null);
+    setManualQueueOverride(null);
     setSituacaoQueueOverrideIds(null);
     clearPersistedActiveSession();
     if (appMode === "situacoes") {
@@ -1213,7 +1229,7 @@ export default function App() {
     setReviewQueue([]);
     setCardIndex(0);
     setRevealed(false);
-    setManualQueueOverrideIds(null);
+    setManualQueueOverride(null);
     clearPersistedActiveSession();
 
     if (!skipBoundaryQuiz && pendingQuizScope && !moduleQuizResults[pendingQuizScope.id]) {
@@ -1616,7 +1632,7 @@ export default function App() {
             ui={ui}
             onToggleReveal={() => setSituacaoRevealed((current) => !current)}
             onPrevious={movePreviousSituacaoCard}
-            canSwipePrevious={situacaoCardIndex > 0}
+            canGoPrevious={situacaoCardIndex > 0}
             onAgain={() => handleSituacaoReview("again")}
             onKnown={() => handleSituacaoReview("known")}
           />
@@ -1921,14 +1937,14 @@ export default function App() {
             <Flashcard
               key={`${activeEntry.id}:${direction}`}
               entry={activeEntry}
-              nextEntry={visibleEntries[cardIndex + 1]}
+              nextEntry={nextEntry}
               direction={direction}
               revealed={revealed}
               autoPlayPronunciation={autoPlayPronunciation}
               ui={ui}
               onToggleReveal={() => setRevealed((current) => !current)}
               onPrevious={movePrevious}
-              canSwipePrevious={cardIndex > 0}
+              canGoPrevious={canGoPrevious}
               onAgain={() => handleReview("again")}
               onKnown={() => handleReview("known")}
             />
@@ -1937,7 +1953,7 @@ export default function App() {
           <Flashcard
             key={`${activeEntry.id}:${direction}`}
             entry={activeEntry}
-            nextEntry={visibleEntries[cardIndex + 1]}
+            nextEntry={nextEntry}
             direction={direction}
             revealed={revealed}
             autoPlayPronunciation={autoPlayPronunciation && phase === "study"}
@@ -1950,7 +1966,7 @@ export default function App() {
             )}
             onToggleReveal={() => setRevealed((current) => !current)}
             onPrevious={movePrevious}
-            canSwipePrevious={cardIndex > 0}
+            canGoPrevious={canGoPrevious}
             onAgain={() => handleReview("again")}
             onKnown={() => handleReview("known")}
           />

@@ -9,7 +9,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function renderCard(canSwipePrevious = true) {
+function renderCard(canGoPrevious = true) {
   const onKnown = vi.fn();
   const onPrevious = vi.fn();
   const onToggleReveal = vi.fn();
@@ -22,7 +22,7 @@ function renderCard(canSwipePrevious = true) {
       ui={getUiCopy("pt-en")}
       onToggleReveal={onToggleReveal}
       onPrevious={onPrevious}
-      canSwipePrevious={canSwipePrevious}
+      canGoPrevious={canGoPrevious}
       onAgain={vi.fn()}
       onKnown={onKnown}
     />

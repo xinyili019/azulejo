@@ -169,3 +169,49 @@ test("a diagonal right swipe on the revealed card returns to the previous word",
   await expect(prompt).toHaveText(firstWord!);
   await expect(tile).toHaveAttribute("aria-pressed", "false");
 });
+
+test("right swipe crosses a session boundary but stops at the first word of the module", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Manual/ }).tap();
+  await page.getByRole("button", { name: "Skip tour" }).tap();
+  await page.getByRole("combobox", { name: "Module" }).selectOption("Módulo 2");
+
+  const tile = page.locator(".flip-tile");
+  const prompt = tile.locator(".tile-front .prompt");
+  const shell = page.locator(".tile-shell");
+  const touch = await page.context().newCDPSession(page);
+  async function swipeRight() {
+    const bounds = (await shell.boundingBox())!;
+    const x = bounds.x + bounds.width * 0.35;
+    const y = bounds.y + bounds.height * 0.5;
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + 110, y: y + 8 }] });
+    await expect.poll(() => shell.evaluate((element) => element.style.transform)).toContain("translateX(");
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  }
+
+  const firstWord = await prompt.textContent();
+  await swipeRight();
+  await expect.poll(() => shell.evaluate((element) => element.style.transform)).toBe("");
+  await expect(prompt).toHaveText(firstWord!);
+  await expect(page.getByRole("button", { name: "Previous word" })).toBeDisabled();
+
+  for (let index = 0; index < 19; index += 1) {
+    await tile.tap();
+    await page.locator(".review-known").tap();
+  }
+  const lastWordOfSession = await prompt.textContent();
+  await tile.tap();
+  await page.locator(".review-known").tap();
+  await page.getByRole("button", { name: "Start next session" }).tap();
+  const firstWordOfNextSession = await prompt.textContent();
+  expect(firstWordOfNextSession).not.toBe(lastWordOfSession);
+
+  await swipeRight();
+  await expect(prompt).toHaveText(lastWordOfSession!);
+  await expect(page.locator(".tile-preview .prompt")).toHaveText(firstWordOfNextSession!);
+
+  await tile.tap();
+  await page.locator(".review-known").tap();
+  await expect(prompt).toHaveText(firstWordOfNextSession!);
+});

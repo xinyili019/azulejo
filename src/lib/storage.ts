@@ -282,6 +282,8 @@ function isActiveSession(value: unknown): value is ActiveSessionState {
       typeof session.direction === "string" &&
       Array.isArray(session.queue) &&
       session.queue.every((id) => typeof id === "string") &&
+      (session.precedingQueue === undefined ||
+        (Array.isArray(session.precedingQueue) && session.precedingQueue.every((id) => typeof id === "string"))) &&
       Number.isInteger(session.position) &&
       Array.isArray(session.againQueue) &&
       session.againQueue.every((id) => typeof id === "string") &&
