@@ -2,6 +2,7 @@ import { translateLearningText } from "../lib/learningTranslations";
 import { ChevronLeft, ChevronRight, RotateCcw, ThumbsUp, Volume2 } from "lucide-react";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -78,6 +79,7 @@ export function Flashcard({
   const [activeAudioTarget, setActiveAudioTarget] = useState<"word" | "example" | null>(null);
   const audioRequestRef = useRef(0);
   const tileRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const tilePointerRef = useRef<TilePointerGesture | null>(null);
   const pendingExitRef = useRef<{ property: "transform" | "opacity"; finish: () => void } | null>(null);
   const motionTimerRef = useRef<number | null>(null);
@@ -100,9 +102,20 @@ export function Flashcard({
     setTranslationOpen(false);
   }, [entry.id, direction, revealed]);
 
-  useEffect(() => () => {
-    if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
-  }, []);
+  useEffect(() => {
+    audioRequestRef.current += 1;
+    setActiveAudioTarget(null);
+  }, [entry.id, direction]);
+
+  useLayoutEffect(() => {
+    if (tileRef.current) resetTileMotion(tileRef.current);
+    return () => {
+      if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
+      motionTimerRef.current = null;
+      pendingExitRef.current = null;
+      tilePointerRef.current = null;
+    };
+  }, [entry.id, direction]);
 
   function handleTileKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return;
@@ -134,6 +147,7 @@ export function Flashcard({
     tile.style.scale = "";
     tile.style.backgroundColor = "";
     delete tile.dataset.showNextCard;
+    delete tile.dataset.swipeExiting;
     tile.parentElement?.style.removeProperty("--slot-reveal-transition");
     tile.parentElement?.style.removeProperty("--slot-reveal");
   }
@@ -167,10 +181,11 @@ export function Flashcard({
       if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
       motionTimerRef.current = null;
       // Replace the preview with the interactive card in the same frame.
+      resetTileMotion(tile);
       flushSync(onKnown);
-      if (tile.isConnected) resetTileMotion(tile);
     };
     pendingExitRef.current = { property: transitionProperty, finish: finishExit };
+    tile.dataset.swipeExiting = "true";
     tile.toggleAttribute("data-show-next-card", Boolean(nextEntry));
     tile.style.backgroundColor = "var(--tile-surface)";
     // Establish the light surface before starting the tint transition.
@@ -188,12 +203,24 @@ export function Flashcard({
     motionTimerRef.current = window.setTimeout(finishExit, 450);
   }
 
-  function handleTilePointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (pendingExitRef.current || tilePointerRef.current || (event.pointerType === "mouse" && event.button !== 0)) return;
+  function handleTilePointerDown(event: PointerEvent<HTMLElement>) {
+    let tile = tileRef.current;
+    if (!tile || tilePointerRef.current || (event.pointerType === "mouse" && event.button !== 0)) return;
+    const pendingExit = pendingExitRef.current;
+    const target = event.target as Node;
+    if (!tile.contains(target) && !(pendingExit && previewRef.current?.contains(target))) return;
+
+    if (pendingExit) {
+      // The next word is already visible. Transfer the new touch before the outgoing animation ends.
+      pendingExit.finish();
+      tile = tileRef.current;
+      if (!tile) return;
+      tile.firstElementChild?.setPointerCapture?.(event.pointerId);
+    }
     suppressTileClickUntilRef.current = 0;
     if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
     motionTimerRef.current = null;
-    resetTileMotion(event.currentTarget);
+    resetTileMotion(tile);
     const now = event.timeStamp;
     tilePointerRef.current = {
       pointerId: event.pointerId,
@@ -208,15 +235,16 @@ export function Flashcard({
     };
   }
 
-  function handleTilePointerMove(event: PointerEvent<HTMLDivElement>) {
+  function handleTilePointerMove(event: PointerEvent<HTMLElement>) {
     const gesture = tilePointerRef.current;
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    const tile = tileRef.current;
+    if (!tile || !gesture || gesture.pointerId !== event.pointerId) return;
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
     if (!gesture.direction && Math.hypot(dx, dy) >= DRAG_LOCK_DISTANCE_PX) {
       gesture.direction = Math.abs(dx) > Math.abs(dy) ? "horizontal" : "vertical";
       suppressTileClickUntilRef.current = Date.now() + 500;
-      if (gesture.direction === "horizontal") event.currentTarget.setPointerCapture?.(event.pointerId);
+      if (gesture.direction === "horizontal") tile.setPointerCapture?.(event.pointerId);
     }
     if (gesture.direction !== "horizontal") return;
     event.preventDefault();
@@ -224,7 +252,6 @@ export function Flashcard({
     if (elapsed > 0) gesture.velocityX = (event.clientX - gesture.lastX) / elapsed;
     gesture.lastX = event.clientX;
     gesture.lastTime = event.timeStamp;
-    const tile = event.currentTarget;
     const dragX = dx > 0 && !canGoPrevious ? Math.min(dx * 0.25, 40) : dx;
     tile.toggleAttribute("data-show-next-card", Boolean(nextEntry) && dragX < 0);
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -250,11 +277,11 @@ export function Flashcard({
     tile.style.boxShadow = `0 ${18 + depth * 8}px ${40 + depth * 18}px rgba(30, 43, 107, ${0.22 + depth * 0.04})`;
   }
 
-  function endTilePointer(event: PointerEvent<HTMLDivElement>, cancelled: boolean) {
+  function endTilePointer(event: PointerEvent<HTMLElement>, cancelled: boolean) {
     const gesture = tilePointerRef.current;
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    const tile = tileRef.current;
+    if (!tile || !gesture || gesture.pointerId !== event.pointerId) return;
     tilePointerRef.current = null;
-    const tile = event.currentTarget;
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
     if (Math.hypot(dx, dy) >= DRAG_LOCK_DISTANCE_PX) suppressTileClickUntilRef.current = Date.now() + 500;
@@ -356,6 +383,13 @@ export function Flashcard({
       <section
         className="flashcard"
         aria-label={ui.flashcard}
+        onPointerDown={handleTilePointerDown}
+        onPointerMove={handleTilePointerMove}
+        onPointerUp={(event) => endTilePointer(event, false)}
+        onPointerCancel={(event) => endTilePointer(event, true)}
+        onLostPointerCapture={(event) => {
+          if (event.target === tileRef.current) endTilePointer(event, true);
+        }}
         style={{
           "--card-term-size-adjustment": cardTermSize,
           "--card-answer-size-adjustment": cardAnswerSize,
@@ -363,16 +397,10 @@ export function Flashcard({
         } as CSSProperties}
       >
       <div
+        key={`${entry.id}:${direction}`}
         className="tile-shell"
         ref={tileRef}
         onClickCapture={handleTileClickCapture}
-        onPointerDown={handleTilePointerDown}
-        onPointerMove={handleTilePointerMove}
-        onPointerUp={(event) => endTilePointer(event, false)}
-        onPointerCancel={(event) => endTilePointer(event, true)}
-        onLostPointerCapture={(event) => {
-          if (event.target === event.currentTarget) endTilePointer(event, true);
-        }}
         onTransitionEnd={handleTileTransitionEnd}
       >
         <div
@@ -441,7 +469,7 @@ export function Flashcard({
         </div>
       </div>
       {nextEntry && (
-        <div className="tile-preview" aria-hidden="true" style={{ "--card-term-size-adjustment": getCardTermSize(nextPrompt) } as CSSProperties}>
+        <div className="tile-preview" ref={previewRef} aria-hidden="true" style={{ "--card-term-size-adjustment": getCardTermSize(nextPrompt) } as CSSProperties}>
           <TileFront entry={nextEntry} prompt={nextPrompt} isPortuguese={portugueseIsFront} />
         </div>
       )}

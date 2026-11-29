@@ -170,6 +170,37 @@ test("a diagonal right swipe on the revealed card returns to the previous word",
   await expect(tile).toHaveAttribute("aria-pressed", "false");
 });
 
+test("accepts a right swipe as soon as the next card is visible", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Manual/ }).tap();
+  await page.getByRole("button", { name: "Skip tour" }).tap();
+
+  const shell = page.locator(".tile-shell");
+  const prompt = shell.locator(".tile-front .prompt");
+  const firstWord = await prompt.textContent();
+  const bounds = (await shell.boundingBox())!;
+  const x = bounds.x + bounds.width * 0.66;
+  const y = bounds.y + bounds.height * 0.5;
+  const touch = await page.context().newCDPSession(page);
+  const touchStart = (x: number) => touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  const touchMove = (x: number) => touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
+  const touchEnd = () => touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+  await touchStart(x);
+  await touchMove(x - 165);
+  await expect(page.locator(".tile-preview")).toBeVisible();
+  await touchEnd();
+  expect(await shell.evaluate((element) => element.style.opacity)).toBe("0");
+
+  await touchStart(x);
+  await touchMove(x + 110);
+  await expect.poll(() => shell.evaluate((element) => element.style.transform)).toContain("translateX(110px)");
+  await touchEnd();
+  await expect(prompt).toHaveText(firstWord!);
+  await expect(shell.locator(".flip-tile")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".dashboard .stats-row strong").first()).toHaveText("1");
+});
+
 test("right swipe crosses a session boundary but stops at the first word of the module", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /^Manual/ }).tap();

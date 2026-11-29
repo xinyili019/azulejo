@@ -1818,6 +1818,11 @@ input[type="search"] {
   visibility: visible;
 }
 
+.tile-shell[data-swipe-exiting] + .tile-preview {
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
 .tile-preview > .tile-face {
   inset: 8px;
   height: auto;

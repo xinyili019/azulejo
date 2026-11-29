@@ -1623,7 +1623,7 @@ export default function App() {
         {renderResumePrompt()}
         <div className="situacao-session-touch-area">
           <Flashcard
-            key={`${activeSituacaoEntry.id}:${direction}`}
+            key={`${situacaoId}:${direction}`}
             entry={activeSituacaoEntry}
             nextEntry={selectedSituacaoQueueEntries[situacaoCardIndex + 1]}
             direction={direction}
@@ -1935,7 +1935,7 @@ export default function App() {
               {ui.goBack}
             </button>
             <Flashcard
-              key={`${activeEntry.id}:${direction}`}
+              key={`${modulo}:${direction}`}
               entry={activeEntry}
               nextEntry={nextEntry}
               direction={direction}
@@ -1951,7 +1951,7 @@ export default function App() {
           </div>
         ) : (
           <Flashcard
-            key={`${activeEntry.id}:${direction}`}
+            key={`${modulo}:${direction}`}
             entry={activeEntry}
             nextEntry={nextEntry}
             direction={direction}

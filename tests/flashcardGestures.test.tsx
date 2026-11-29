@@ -66,8 +66,6 @@ describe("flashcard tile gestures", () => {
     expect(shell.style.transition).toContain("opacity 210ms ease-out 170ms");
     expect(shell.parentElement!.style.getPropertyValue("--slot-reveal")).toBe("1");
     expect(onKnown).not.toHaveBeenCalled();
-    swipe(shell, [300, 200], [160, 205]);
-    expect(onKnown).not.toHaveBeenCalled();
     finishTransition(shell, "transform");
     expect(shell.style.transform).toBe("");
     expect(shell.style.opacity).toBe("");
