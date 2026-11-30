@@ -30,6 +30,8 @@ npm run merge:vocab
 npm run validate:data
 ```
 
+The [800-entry expansion notes](docs/vocabulary-expansion.md) list the 200 additions by module and reference page.
+
 PDF files and raw extraction drafts are intentionally ignored because the reviewed vocabulary has already been extracted into the repository.
 
 ## Translations

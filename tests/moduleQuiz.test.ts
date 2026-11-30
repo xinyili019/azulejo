@@ -16,27 +16,31 @@ describe("module quiz", () => {
     return vocabulary.find((entry) => entry.legacyIds?.includes(legacyId));
   }
 
-  it("creates per-module scopes and uses custom split points for modules 1 and 6", () => {
-    const scopes = buildModuleQuizScopes(vocabulary);
-    const moduleOneScopes = scopes.filter((scope) => scope.modulo === "Módulo 1");
-    const moduleSixScopes = scopes.filter((scope) => scope.modulo === "Módulo 6");
-    const moduleTwoScopes = scopes.filter((scope) => scope.modulo === "Módulo 2");
+  it.each([
+    { modulo: "Módulo 1", count: 96, sizes: [40, 56], labels: ["Módulo 1 1-40", "Módulo 1 41-96"] },
+    { modulo: "Módulo 6", count: 81, sizes: [40, 41], labels: ["Módulo 6 1-40", "Módulo 6 41-81"] },
+    { modulo: "Módulo 2", count: 39, sizes: [39], labels: ["Módulo 2"] },
+    { modulo: "Módulo 5", count: 65, sizes: [40, 25], labels: ["Módulo 5 1-40", "Módulo 5 41-65"] },
+    { modulo: "Módulo 1", count: 124, sizes: [40, 60, 24], labels: ["Módulo 1 1-40", "Módulo 1 41-100", "Módulo 1 101-124"] }
+  ])("partitions $count entries in $modulo into complete quiz scopes", ({ modulo, count, sizes, labels }) => {
+    const entries = Array.from({ length: count }, (_, index) => ({ ...vocabulary[0], modulo, id: `test-${index}` }));
+    const scopes = buildModuleQuizScopes(entries);
 
-    expect(moduleOneScopes).toHaveLength(2);
-    expect(moduleOneScopes.map((scope) => scope.entries.length)).toEqual([40, 56]);
-    expect(moduleOneScopes.map((scope) => scope.label)).toEqual(["Módulo 1 1-40", "Módulo 1 41-96"]);
-
-    expect(moduleSixScopes).toHaveLength(2);
-    expect(moduleSixScopes.map((scope) => scope.entries.length)).toEqual([40, 41]);
-    expect(moduleSixScopes.map((scope) => scope.label)).toEqual(["Módulo 6 1-40", "Módulo 6 41-81"]);
-
-    expect(moduleTwoScopes).toHaveLength(1);
-    expect(moduleTwoScopes[0].entries.length).toBe(39);
-    expect(moduleTwoScopes[0].label).toBe("Módulo 2");
+    expect(scopes.map((scope) => scope.entries.length)).toEqual(sizes);
+    expect(scopes.map((scope) => scope.label)).toEqual(labels);
+    expect(scopes.flatMap((scope) => scope.entries)).toEqual(entries);
   });
 
   it("blanks the target word in the Portuguese example sentence", () => {
-    expect(buildClozeSentence(vocabulary[0])).toBe("A minha ____ fica perto.");
+    expect(buildClozeSentence(findByLegacyId("m1-casa")!)).toBe("A minha ____ fica perto.");
+  });
+
+  it.each([
+    ["enfermeiro(a)", "A enfermeira trabalha no hospital.", "enfermeira"],
+    ["professor(a)", "A professora explica o exercício.", "professora"],
+    ["empregado(a) doméstico(a)", "A empregada doméstica chegou cedo.", "empregada doméstica"]
+  ])("uses feminine example forms of %s as the cloze answer", (portuguese, examplePt, answer) => {
+    expect(buildClozeAnswer({ ...vocabulary[0], portuguese, examplePt })).toBe(answer);
   });
 
   it("uses the actual sentence form as the cloze answer", () => {

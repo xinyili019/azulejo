@@ -6,6 +6,7 @@ import App from "../src/App";
 import { situacaoDialogueLines } from "../src/data/situacoes";
 import { vocabulary } from "../src/data/vocabulary";
 import { wordBank } from "../src/data/wordBank";
+import { buildClozeAnswer, buildClozeSentence } from "../src/lib/moduleQuiz";
 import { getActiveSession, getProgress, getSetting, importAll } from "../src/lib/storage";
 
 const STUDY_TOUR_COPY = [
@@ -28,7 +29,7 @@ function completeVisibleModuleQuiz() {
     if (correctChoice && correctChoice !== choices[0].textContent) {
       missedAnswerTexts.push(correctChoice);
     }
-    fireEvent.click(screen.getByRole("button", { name: question === 19 ? /finish/i : /next/i }));
+    fireEvent.click(screen.getByRole("button", { name: question === 19 ? "Finish" : "Next" }));
   }
 
   while (screen.queryByRole("button", { name: /retry missed/i })) {
@@ -46,7 +47,7 @@ function completeVisibleModuleQuiz() {
         nextMissedAnswerTexts.push(correctChoice);
       }
 
-      fireEvent.click(screen.getByRole("button", { name: question === missedAnswerTexts.length - 1 ? /finish/i : /next/i }));
+      fireEvent.click(screen.getByRole("button", { name: question === missedAnswerTexts.length - 1 ? "Finish" : "Next" }));
     }
 
     missedAnswerTexts = nextMissedAnswerTexts;
@@ -136,9 +137,10 @@ describe("App", () => {
     });
   });
 
-  it("boots into a fresh active session and resumes at the saved queue position", async () => {
+  it("resumes at the saved card when its study session index has changed", async () => {
     const now = new Date().toISOString();
-    const queue = vocabulary.slice(0, 20).map((entry) => entry.id);
+    const cards = vocabulary.filter((entry) => entry.modulo === "Módulo 2").slice(0, 20);
+    const queue = cards.map((entry) => entry.id);
     await importAll({
       app: "azulejo",
       progress: {},
@@ -162,8 +164,9 @@ describe("App", () => {
     expect(await screen.findByText("Continue session (9/20)")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^continue session$/i }));
 
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: /reveal/i })).toHaveTextContent(vocabulary[8].portuguese);
+    await waitFor(async () => {
+      expect(screen.getByRole("button", { name: /reveal/i })).toHaveTextContent(cards[8].portuguese);
+      expect((await getActiveSession())?.sessionIndex).toBeGreaterThan(0);
     });
   });
 
@@ -843,6 +846,40 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Exit quiz" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /fresh 20/i })).not.toBeInTheDocument();
   }, 10_000);
+
+  it("starts the quiz for the active flashcard's scope when reviewing a later session", async () => {
+    const now = new Date().toISOString();
+    const moduleEntries = vocabulary.filter((entry) => entry.modulo === "Módulo 1");
+    const queue = moduleEntries.slice(40, 60).map((entry) => entry.id);
+    await importAll({
+      app: "azulejo",
+      progress: {},
+      settings: { guidedTour: { completed: true, step: 6 } },
+      activeSession: {
+        mode: "manual",
+        moduleOrScenarioId: "Módulo 1",
+        direction: "pt-en",
+        queue,
+        position: 0,
+        againQueue: [],
+        phase: "study",
+        sessionIndex: 2,
+        startedAt: now,
+        updatedAt: now
+      }
+    });
+
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /^continue session$/i }));
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.9999);
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Start quiz" }));
+      const firstQuestionEntry = moduleEntries.slice(40).find((entry) => buildClozeAnswer(entry))!;
+      expect(screen.getByText(buildClozeSentence(firstQuestionEntry))).toBeInTheDocument();
+    } finally {
+      random.mockRestore();
+    }
+  });
 
   it("starts the next 20-word session after flashcard again review instead of replaying the reviewed word", () => {
     render(<App />);

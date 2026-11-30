@@ -112,6 +112,8 @@ for (const entry of entries) {
 
 for (const entry of situacaoWordEntries.values()) {
   if (onlyIds && !onlyIds.has(entry.id)) continue;
+  // Module entries already have recordings. Distinct situation examples are handled below.
+  if (manualEntryIds.has(entry.id)) continue;
   const outputPath = join(outputDir, `${entry.audioId}.m4a`);
   if (examplesOnly) {
     // Keep the word recording when only example sentences changed.

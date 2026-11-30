@@ -1125,12 +1125,19 @@ export default function App() {
   function continueActiveSession() {
     if (!resumeSession) return;
     const position = clampIndex(resumeSession.position, resumeSession.queue.length);
+    let restoredSessionIndex = resumeSession.sessionIndex;
 
     if (resumeSession.mode === "manual") {
       setAppMode("manual");
       setDirection(normalizeSupportedDirection(resumeSession.direction));
       setModulo(resumeSession.moduleOrScenarioId || DEFAULT_MODULO);
-      setSessionIndex(resumeSession.sessionIndex ?? findSessionIndexForQueue(resumeSession.queue));
+      const savedCards = new Set(resumeSession.queue);
+      // Vocabulary additions can move saved cards to a later study session.
+      const matchingSession = sessionPlan.sessions
+        .filter((session) => session.entries.some((entry) => savedCards.has(entry.id)))
+        .at(-1);
+      restoredSessionIndex = matchingSession?.globalSessionIndex ?? restoredSessionIndex ?? 0;
+      setSessionIndex(restoredSessionIndex);
       setSessionAgainIds(resumeSession.againQueue);
       setCardIndex(position);
       setRevealed(false);
@@ -1155,7 +1162,7 @@ export default function App() {
       setSituacaoVocabularyComplete(false);
     }
 
-    const refreshed = { ...resumeSession, position, updatedAt: new Date().toISOString() };
+    const refreshed = { ...resumeSession, position, sessionIndex: restoredSessionIndex, updatedAt: new Date().toISOString() };
     setResumeSession(null);
     persistActiveSession(refreshed);
   }
@@ -1169,12 +1176,6 @@ export default function App() {
       return;
     }
     resetFlow();
-  }
-
-  function findSessionIndexForQueue(queue: string[]) {
-    const firstId = queue[0];
-    const matchingSession = sessionPlan.sessions.find((session) => session.entries.some((entry) => entry.id === firstId));
-    return matchingSession?.globalSessionIndex ?? 0;
   }
 
   function renderResumePrompt() {
@@ -1403,10 +1404,8 @@ export default function App() {
   }
 
   function getCurrentQuizScope() {
-    const moduleEntries = getCurrentModuleEntries();
-    const firstEntry = moduleEntries[0];
-    if (!firstEntry) return quizScopes[0];
-    return quizScopes.find((scope) => scope.modulo === firstEntry.modulo);
+    return quizScopes.find((scope) => scope.entries.some((entry) => entry.id === activeEntry?.id))
+      ?? quizScopes.find((scope) => scope.modulo === currentSession?.modulo);
   }
 
   function getModuleCompletionQuizScope() {

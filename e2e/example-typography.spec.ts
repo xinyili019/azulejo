@@ -1,4 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { vocabulary } from "../src/data/vocabulary";
+import { buildSessionPlan } from "../src/lib/sessionPlan";
+
+const moduleName = "Módulo 12";
+const moduleEntries = vocabulary.filter((entry) => entry.modulo === moduleName);
+const typographyCardIndex = moduleEntries.findIndex((entry) => entry.legacyIds?.includes("m12-empregador"));
+const studySessionEnds = new Set(buildSessionPlan(moduleEntries).sessions.map((session) => session.endIndex));
 
 for (const viewport of [
   { name: "small phone", width: 360, height: 640 },
@@ -19,11 +26,14 @@ for (const viewport of [
 
     await page.getByRole("button", { name: /^Manual/ }).click();
     await page.getByRole("button", { name: "Skip tour" }).click();
-    await page.locator(".study-selector-pill").selectOption("Módulo 12");
+    await page.locator(".study-selector-pill").selectOption(moduleName);
 
-    for (let index = 0; index < 19; index += 1) {
+    for (let index = 0; index < typographyCardIndex; index += 1) {
       await page.locator(".flip-tile").click();
       await page.locator(".review-known").click();
+      if (studySessionEnds.has(index + 1)) {
+        await page.getByRole("button", { name: "Start next session", exact: true }).click();
+      }
     }
 
     await expect(page.locator(".flip-tile")).toContainText("empregador");

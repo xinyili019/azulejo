@@ -1,6 +1,7 @@
 import { translateLearningText } from "./learningTranslations";
 import type { Direction, ModuleQuizQuestion, ModuleQuizScope, VocabularyEntry } from "../types";
 import { createSeededRng, shuffleWithRng, type RandomSource } from "./retrievalReview";
+import { DEFAULT_SESSION_SIZE } from "./sessionPlan";
 
 export const MODULE_QUIZ_CHUNK_SIZE = 60;
 export const MODULE_QUIZ_SIZE = 20;
@@ -135,20 +136,22 @@ export function getMeaningAnswer(entry: VocabularyEntry, direction: Direction): 
 }
 
 function getModuleQuizRanges(modulo: string, entryCount: number, chunkSize: number): Array<[number, number]> {
-  const customSplits = MODULE_QUIZ_CUSTOM_SPLITS[modulo];
-  if (customSplits) {
-    const boundaries = [0, ...customSplits.filter((split) => split > 0 && split < entryCount), entryCount];
-    return boundaries.slice(0, -1).map((startIndex, index) => [startIndex, boundaries[index + 1]]);
+  const customSplits = MODULE_QUIZ_CUSTOM_SPLITS[modulo] ?? [];
+  const boundaries = [0, ...customSplits.filter((split) => split > 0 && split < entryCount)];
+  const shorterScopeSize = chunkSize - DEFAULT_SESSION_SIZE;
+  let startIndex = boundaries[boundaries.length - 1];
+  while (entryCount - startIndex > chunkSize) {
+    const tailSize = entryCount - startIndex - chunkSize;
+    // Move one study session into a short tail so it can still provide a full quiz.
+    const scopeSize = tailSize < MODULE_QUIZ_SIZE && shorterScopeSize >= MODULE_QUIZ_SIZE
+      ? shorterScopeSize
+      : chunkSize;
+    startIndex += scopeSize;
+    boundaries.push(startIndex);
   }
 
-  if (entryCount <= chunkSize) return [[0, entryCount]];
-
-  const ranges: Array<[number, number]> = [];
-  for (let startIndex = 0; startIndex < entryCount; startIndex += chunkSize) {
-    ranges.push([startIndex, Math.min(startIndex + chunkSize, entryCount)]);
-  }
-
-  return ranges;
+  boundaries.push(entryCount);
+  return boundaries.slice(0, -1).map((startIndex, index) => [startIndex, boundaries[index + 1]]);
 }
 
 function buildChoices(
@@ -234,11 +237,14 @@ function getTargetVariants(portuguese: string): string[] {
 }
 
 function expandParentheticalForms(value: string): string[] {
-  const match = value.match(/^(.*?)([A-Za-zÀ-ÿ]+)\(([^)]+)\)(.*)$/u);
-  if (!match) return [value];
+  if (!value.includes("(")) return [value];
 
-  const [, before, stem, suffix, after] = match;
-  return [`${before}${stem}${after}`, `${before}${stem}${suffix}${after}`];
+  const shortForm = value.replace(/\([^)]+\)/gu, "");
+  const longForm = value.replace(/([\p{L}]+)\(([^)]+)\)/gu, (_, stem: string, suffix: string) => {
+    const inflectedStem = suffix === "a" && /o$/iu.test(stem) ? stem.slice(0, -1) : stem;
+    return `${inflectedStem}${suffix}`;
+  });
+  return [shortForm, longForm];
 }
 
 function stripLeadingArticle(value: string): string {
