@@ -2,6 +2,7 @@ import type { VocabularyEntry } from "../types";
 
 export const DEFAULT_SESSION_SIZE = 20;
 export const DEFAULT_MIN_FINAL_SESSION_SIZE = 10;
+export const REQUIRED_QUIZ_WORD_COUNT = 40;
 
 export interface SessionPlanOptions {
   targetSessionSize?: number;
@@ -70,7 +71,12 @@ function splitSessionRanges(
   }
 
   const finalRange = ranges.at(-1);
-  if (ranges.length > 1 && finalRange && finalRange.endIndex - finalRange.startIndex < minFinalSessionSize) {
+  if (
+    ranges.length > 1 &&
+    finalRange &&
+    finalRange.startIndex !== REQUIRED_QUIZ_WORD_COUNT &&
+    finalRange.endIndex - finalRange.startIndex < minFinalSessionSize
+  ) {
     const previousRange = ranges[ranges.length - 2];
     previousRange.endIndex = finalRange.endIndex;
     ranges.pop();

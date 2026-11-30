@@ -40,8 +40,12 @@ describe("sessionPlan", () => {
     expect(sessionSizes(30)).toEqual([20, 10]);
   });
 
-  it("merges a 1-word final session into the previous session", () => {
-    expect(sessionSizes(41)).toEqual([20, 21]);
+  it("merges a short final session when it does not cross the quiz checkpoint", () => {
+    expect(sessionSizes(61)).toEqual([20, 20, 21]);
+  });
+
+  it("keeps the session boundary after the first 40 words even with a short final set", () => {
+    expect(sessionSizes(46)).toEqual([20, 20, 6]);
   });
 
   it("keeps entries grouped by module with cumulative milestone counts", () => {

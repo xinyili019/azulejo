@@ -115,11 +115,12 @@ export function ModuleQuiz({
   }
 
   function selectChoice(choice: string) {
-    if (answered) return;
+    if (answered || !activeQuestion) return;
     setSelectedChoice(choice);
     setSegmentStates((current) =>
-      current.map((state, index) => (index === segmentCursor ? (choice === activeQuestion?.answer ? "correct" : "wrong") : state))
+      current.map((state, index) => (index === segmentCursor ? (choice === activeQuestion.answer ? "correct" : "wrong") : state))
     );
+    if (activeQuestion.format === "cloze") playQuestionAudio(activeQuestion);
   }
 
   function continueQuiz() {

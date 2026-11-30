@@ -23,6 +23,7 @@ test("keeps each Manual walkthrough target and popup visible on a phone", async 
     ".review-again",
     ".review-known",
     ".card-previous",
+    ".flashcard-screenshot-trigger",
     ".module-quiz-start",
   ];
 
@@ -30,9 +31,16 @@ test("keeps each Manual walkthrough target and popup visible on a phone", async 
     const popup = page.locator(".tour-popup");
     const target = page.locator(selectors[index]);
     await expect(popup).toBeVisible();
-    await expect(popup.locator(".tour-step-counter")).toHaveText(`${index + 1} / 7`);
+    await expect(popup.locator(".tour-step-counter")).toHaveText(`${index + 1} / ${selectors.length}`);
     await expect(target).toBeInViewport();
     await expect(popup).toBeInViewport();
+    if (selectors[index] === ".flashcard-screenshot-trigger") {
+      await expect(target).toHaveClass(/tour-spotlight-target/);
+      await target.click();
+      const screenshot = page.getByRole("dialog", { name: "Save or share flashcard" });
+      await expect(screenshot).toBeVisible();
+      await screenshot.getByRole("button", { name: "Close" }).click();
+    }
     await popup.getByRole("button", { name: "Got it" }).click();
   }
 

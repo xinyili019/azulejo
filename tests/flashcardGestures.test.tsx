@@ -63,7 +63,7 @@ describe("flashcard tile gestures", () => {
     pointer(shell, "Up", 160, 205);
     expect(shell.style.transform).toContain("translateX(-115vw)");
     expect(shell.style.transition).toContain("380ms cubic-bezier(0.25, 0.8, 0.3, 1)");
-    expect(shell.style.transition).toContain("opacity 210ms ease-out 170ms");
+    expect(shell.style.transition).toContain("opacity 180ms ease-out 105ms");
     expect(shell.parentElement!.style.getPropertyValue("--slot-reveal")).toBe("1");
     expect(onKnown).not.toHaveBeenCalled();
     finishTransition(shell, "transform");

@@ -21,82 +21,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-0080",
-    "legacyIds": [
-      "m1-casa-banho"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Casa",
-    "portuguese": "a casa de banho",
-    "english": "bathroom",
-    "zhHans": "浴室",
-    "zhHant": "浴室",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A casa de banho fica perto do quarto.",
-    "exampleEn": "The bathroom is near the bedroom.",
-    "exampleZhHans": "浴室在卧室附近。",
-    "exampleZhHant": "浴室在臥室附近。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0081",
-    "legacyIds": [
-      "m1-cozinha"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Casa",
-    "portuguese": "a cozinha",
-    "english": "kitchen",
-    "zhHans": "厨房",
-    "zhHant": "廚房",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Tomo o pequeno-almoço na cozinha.",
-    "exampleEn": "I have breakfast in the kitchen.",
-    "exampleZhHans": "我在厨房吃早餐。",
-    "exampleZhHant": "我在廚房吃早餐。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0078",
-    "legacyIds": [
-      "m1-andar"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Casa",
-    "portuguese": "o andar",
-    "english": "floor",
-    "zhHans": "楼层",
-    "zhHant": "樓層",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "Moro no segundo andar.",
-    "exampleEn": "I live on the second floor.",
-    "exampleZhHans": "我住在二楼。",
-    "exampleZhHant": "我住在二樓。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0079",
-    "legacyIds": [
-      "m1-quarto"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Casa",
-    "portuguese": "o quarto",
-    "english": "bedroom; room",
-    "zhHans": "房间/卧室",
-    "zhHant": "房間/臥室",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "A cozinha fica entre a sala e o quarto.",
-    "exampleEn": "The kitchen is between the living room and the bedroom.",
-    "exampleZhHans": "厨房在客厅和卧室之间。",
-    "exampleZhHant": "廚房在客廳和臥室之間。",
-    "source": "pdf"
-  },
-  {
     "id": "az-0017",
     "legacyIds": [
       "m1-telefone"
@@ -116,25 +40,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-0018",
-    "legacyIds": [
-      "m1-telemovel"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Contactos",
-    "portuguese": "o telemóvel",
-    "english": "mobile phone",
-    "zhHans": "手机/移动电话",
-    "zhHant": "手機/行動電話",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O meu telemóvel é novo.",
-    "exampleEn": "My mobile phone is new.",
-    "exampleZhHans": "我的手机是新的。",
-    "exampleZhHant": "我的手機是新的。",
-    "source": "pdf"
-  },
-  {
     "id": "az-1341",
     "modulo": "Módulo 1",
     "theme": "Divisões da casa",
@@ -148,38 +53,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "The living room is large and has two windows.",
     "exampleZhHans": "客厅很大，有两扇窗户。",
     "exampleZhHant": "客廳很大，有兩扇窗戶。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1342",
-    "modulo": "Módulo 1",
-    "theme": "Divisões da casa",
-    "portuguese": "a varanda",
-    "english": "balcony",
-    "zhHans": "阳台",
-    "zhHant": "陽台",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A varanda fica ao lado da cozinha.",
-    "exampleEn": "The balcony is next to the kitchen.",
-    "exampleZhHans": "阳台在厨房旁边。",
-    "exampleZhHant": "陽台在廚房旁邊。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1343",
-    "modulo": "Módulo 1",
-    "theme": "Divisões da casa",
-    "portuguese": "o corredor",
-    "english": "hallway",
-    "zhHans": "走廊",
-    "zhHant": "走廊",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O corredor liga a sala aos quartos.",
-    "exampleEn": "The hallway connects the living room to the bedrooms.",
-    "exampleZhHans": "走廊连接客厅和卧室。",
-    "exampleZhHant": "走廊連接客廳和臥室。",
     "source": "pdf"
   },
   {
@@ -200,57 +73,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-0013",
-    "legacyIds": [
-      "m1-divorciado"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Estado civil",
-    "portuguese": "divorciado(a)",
-    "english": "divorced",
-    "zhHans": "离婚的",
-    "zhHant": "離婚的",
-    "examplePt": "Ele é divorciado. Ela é divorciada.",
-    "exampleEn": "He is divorced. She is divorced.",
-    "exampleZhHans": "他离婚了。她离婚了。",
-    "exampleZhHant": "他離婚了。她離婚了。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0011",
-    "legacyIds": [
-      "m1-solteiro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Estado civil",
-    "portuguese": "solteiro(a)",
-    "english": "single",
-    "zhHans": "单身的",
-    "zhHant": "單身的",
-    "examplePt": "O Ahmed é solteiro. A Olga é solteira.",
-    "exampleEn": "Ahmed is single. Olga is single.",
-    "exampleZhHans": "Ahmed 是单身。Olga 是单身。",
-    "exampleZhHant": "Ahmed 是單身。Olga 是單身。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0014",
-    "legacyIds": [
-      "m1-viuvo"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Estado civil",
-    "portuguese": "viúvo(a)",
-    "english": "widowed",
-    "zhHans": "鳏寡/丧偶",
-    "zhHant": "鰥寡/喪偶",
-    "examplePt": "Ele é viúvo. Ela é viúva.",
-    "exampleEn": "He is a widower. She is a widow.",
-    "exampleZhHans": "他是鳏夫。她是寡妇。",
-    "exampleZhHant": "他是鰥夫。她是寡婦。",
-    "source": "pdf"
-  },
-  {
     "id": "az-1454",
     "modulo": "Módulo 1",
     "theme": "Família",
@@ -267,201 +89,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-1511",
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "a criança",
-    "english": "child",
-    "zhHans": "儿童",
-    "zhHant": "兒童",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A criança está a brincar no jardim.",
-    "exampleEn": "The child is playing in the garden.",
-    "exampleZhHans": "孩子正在花园里玩。",
-    "exampleZhHant": "孩子正在花園裡玩。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0060",
-    "legacyIds": [
-      "m1-familia"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "a família",
-    "english": "family",
-    "zhHans": "家庭",
-    "zhHant": "家庭",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A minha família mora em Portugal.",
-    "exampleEn": "My family lives in Portugal.",
-    "exampleZhHans": "我的家人住在葡萄牙。",
-    "exampleZhHant": "我的家人住在葡萄牙。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1452",
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "a irmã",
-    "english": "sister",
-    "zhHans": "姐妹；姐姐或妹妹",
-    "zhHant": "姊妹；姊姊或妹妹",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A minha irmã mais velha trabalha no Porto.",
-    "exampleEn": "My older sister works in Porto.",
-    "exampleZhHans": "我姐姐在波尔图工作。",
-    "exampleZhHant": "我姊姊在波多工作。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0064",
-    "legacyIds": [
-      "m1-mae"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "a mãe",
-    "english": "mother",
-    "zhHans": "母亲",
-    "zhHant": "母親",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A minha mãe está bem.",
-    "exampleEn": "My mother is well.",
-    "exampleZhHans": "我的母亲很好。",
-    "exampleZhHant": "我的母親很好。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0063",
-    "legacyIds": [
-      "m1-mulher"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "a mulher",
-    "english": "wife or woman",
-    "zhHans": "妻子或女人",
-    "zhHant": "妻子或女人",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A minha mulher mora em Portugal.",
-    "exampleEn": "My wife lives in Portugal.",
-    "exampleZhHans": "我的妻子住在葡萄牙。",
-    "exampleZhHant": "我的妻子住在葡萄牙。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0062",
-    "legacyIds": [
-      "m1-filho"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "filho(a)",
-    "english": "child; son or daughter",
-    "zhHans": "孩子/子女",
-    "zhHant": "孩子/子女",
-    "examplePt": "O meu filho estuda. A minha filha estuda.",
-    "exampleEn": "My son studies. My daughter studies.",
-    "exampleZhHans": "我的儿子在学习。我的女儿在学习。",
-    "exampleZhHant": "我的兒子在學習。我的女兒在學習。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1453",
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "o avô",
-    "english": "grandfather",
-    "zhHans": "祖父；外祖父",
-    "zhHant": "祖父；外祖父",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O avô paterno da Ana mora perto da escola.",
-    "exampleEn": "Ana’s paternal grandfather lives near the school.",
-    "exampleZhHans": "安娜的爷爷住在学校附近。",
-    "exampleZhHant": "安娜的爺爺住在學校附近。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1512",
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "o bebé",
-    "english": "baby",
-    "zhHans": "婴儿",
-    "zhHant": "嬰兒",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O bebé está a dormir no quarto.",
-    "exampleEn": "The baby is sleeping in the bedroom.",
-    "exampleZhHans": "婴儿正在卧室里睡觉。",
-    "exampleZhHant": "嬰兒正在臥室裡睡覺。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0061",
-    "legacyIds": [
-      "m1-irmao"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "o irmão",
-    "english": "brother",
-    "zhHans": "兄弟",
-    "zhHant": "兄弟",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O meu irmão chama-se José.",
-    "exampleEn": "My brother is called José.",
-    "exampleZhHans": "我的兄弟叫 José。",
-    "exampleZhHant": "我的兄弟叫 José。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0065",
-    "legacyIds": [
-      "m1-marido"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "o marido",
-    "english": "husband",
-    "zhHans": "丈夫",
-    "zhHant": "丈夫",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O meu marido trabalha hoje.",
-    "exampleEn": "My husband works today.",
-    "exampleZhHans": "我的丈夫今天工作。",
-    "exampleZhHant": "我的丈夫今天工作。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0066",
-    "legacyIds": [
-      "m1-pai"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Família",
-    "portuguese": "o pai",
-    "english": "father",
-    "zhHans": "父亲",
-    "zhHant": "父親",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O meu pai chama-se António.",
-    "exampleEn": "My father is called António.",
-    "exampleZhHans": "我的父亲叫 António。",
-    "exampleZhHant": "我的父親叫 António。",
-    "source": "pdf"
-  },
-  {
     "id": "az-1434",
     "modulo": "Módulo 1",
     "theme": "Gramática",
@@ -474,283 +101,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "Their daughter is going to be called Inês.",
     "exampleZhHans": "他们的女儿将取名伊内丝。",
     "exampleZhHant": "他們的女兒將取名伊內絲。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0094",
-    "legacyIds": [
-      "m1-como"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "como",
-    "english": "how",
-    "zhHans": "如何",
-    "zhHant": "如何",
-    "examplePt": "Como está?",
-    "exampleEn": "How are you?",
-    "exampleZhHans": "您好吗？",
-    "exampleZhHant": "您好嗎？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0087",
-    "legacyIds": [
-      "m1-estar"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "estar",
-    "english": "to be; to be located",
-    "zhHans": "是/在",
-    "zhHant": "是/在",
-    "examplePt": "Eu estou em Lisboa.",
-    "exampleEn": "I am in Lisbon.",
-    "exampleZhHans": "我在里斯本。",
-    "exampleZhHant": "我在里斯本。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1436",
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "estudar",
-    "english": "to study",
-    "zhHans": "学习；读书",
-    "zhHant": "學習；讀書",
-    "pos": "verb",
-    "examplePt": "Gosto de estudar na biblioteca.",
-    "exampleEn": "I like to study in the library.",
-    "exampleZhHans": "我喜欢在图书馆学习。",
-    "exampleZhHant": "我喜歡在圖書館讀書。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1435",
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "falar",
-    "english": "to speak",
-    "zhHans": "说；讲",
-    "zhHant": "說；講",
-    "pos": "verb",
-    "examplePt": "Já consigo falar um pouco de português.",
-    "exampleEn": "I can already speak a little Portuguese.",
-    "exampleZhHans": "我已经会说一点葡萄牙语了。",
-    "exampleZhHant": "我已經會說一點葡萄牙語了。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1516",
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "mas",
-    "english": "but",
-    "zhHans": "但是",
-    "zhHant": "但是",
-    "pos": "other",
-    "examplePt": "Moro em Lisboa, mas trabalho em Almada.",
-    "exampleEn": "I live in Lisbon, but I work in Almada.",
-    "exampleZhHans": "我住在里斯本，但在阿尔马达工作。",
-    "exampleZhHant": "我住在里斯本，但在阿爾馬達工作。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0089",
-    "legacyIds": [
-      "m1-morar"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "morar",
-    "english": "to live",
-    "zhHans": "居住",
-    "zhHant": "居住",
-    "examplePt": "Moro em Odivelas.",
-    "exampleEn": "I live in Odivelas.",
-    "exampleZhHans": "我住在 Odivelas。",
-    "exampleZhHant": "我住在 Odivelas。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0093",
-    "legacyIds": [
-      "m1-onde"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "onde",
-    "english": "where",
-    "zhHans": "在哪里",
-    "zhHant": "在哪裡",
-    "examplePt": "Onde mora?",
-    "exampleEn": "Where do you live?",
-    "exampleZhHans": "您住在哪里？",
-    "exampleZhHant": "您住在哪裡？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1515",
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "porque",
-    "english": "because",
-    "zhHans": "因为",
-    "zhHant": "因為",
-    "pos": "other",
-    "examplePt": "Estou em casa porque está a chover.",
-    "exampleEn": "I'm at home because it's raining.",
-    "exampleZhHans": "因为下雨，我待在家里。",
-    "exampleZhHant": "因為下雨，我待在家裡。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0092",
-    "legacyIds": [
-      "m1-qual"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "qual",
-    "english": "which; what",
-    "zhHans": "哪一个/什么",
-    "zhHant": "哪一個/什麼",
-    "examplePt": "Qual é a sua morada?",
-    "exampleEn": "What is your address?",
-    "exampleZhHans": "您的住址是什么？",
-    "exampleZhHant": "您的住址是什麼？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1514",
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "quando",
-    "english": "when",
-    "zhHans": "什么时候",
-    "zhHant": "什麼時候",
-    "pos": "adv",
-    "examplePt": "Quando é o teu aniversário?",
-    "exampleEn": "When is your birthday?",
-    "exampleZhHans": "你的生日是什么时候？",
-    "exampleZhHant": "你的生日是什麼時候？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0096",
-    "legacyIds": [
-      "m1-quantos"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "quantos",
-    "english": "how many",
-    "zhHans": "多少",
-    "zhHant": "多少",
-    "examplePt": "Quantos filhos tem?",
-    "exampleEn": "How many children do you have?",
-    "exampleZhHans": "您有几个孩子？",
-    "exampleZhHant": "您有幾個孩子？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0095",
-    "legacyIds": [
-      "m1-que"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "que",
-    "english": "what",
-    "zhHans": "什么/哪一个",
-    "zhHant": "什麼/哪一個",
-    "examplePt": "Que trabalho faz?",
-    "exampleEn": "What work do you do?",
-    "exampleZhHans": "您做什么工作？",
-    "exampleZhHant": "您做什麼工作？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0091",
-    "legacyIds": [
-      "m1-quem"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "quem",
-    "english": "who",
-    "zhHans": "谁",
-    "zhHant": "誰",
-    "examplePt": "Quem é o Ahmed?",
-    "exampleEn": "Who is Ahmed?",
-    "exampleZhHans": "Ahmed 是谁？",
-    "exampleZhHant": "Ahmed 是誰？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0086",
-    "legacyIds": [
-      "m1-ser"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "ser",
-    "english": "to be",
-    "zhHans": "是",
-    "zhHant": "是",
-    "examplePt": "Eu sou o Ahmed.",
-    "exampleEn": "I am Ahmed.",
-    "exampleZhHans": "我是 Ahmed。",
-    "exampleZhHant": "我是 Ahmed。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1437",
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "soletrar",
-    "english": "to spell out (letter by letter)",
-    "zhHans": "逐个字母拼读",
-    "zhHant": "逐一拼讀字母",
-    "pos": "verb",
-    "examplePt": "Pode soletrar o seu apelido?",
-    "exampleEn": "Could you spell out your surname?",
-    "exampleZhHans": "您能逐个字母拼出您的姓氏吗？",
-    "exampleZhHant": "您能逐一拼出您姓氏的字母嗎？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0088",
-    "legacyIds": [
-      "m1-ter"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "ter",
-    "english": "to have",
-    "zhHans": "拥有",
-    "zhHant": "擁有",
-    "examplePt": "Tenho 32 anos.",
-    "exampleEn": "I am 32 years old.",
-    "exampleZhHans": "我32岁。",
-    "exampleZhHant": "我32歲。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0090",
-    "legacyIds": [
-      "m1-trabalhar"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Gramática",
-    "portuguese": "trabalhar",
-    "english": "to work",
-    "zhHans": "工作",
-    "zhHant": "工作",
-    "examplePt": "Ela trabalha no supermercado.",
-    "exampleEn": "She works at the supermarket.",
-    "exampleZhHans": "她在超市工作。",
-    "exampleZhHant": "她在超市工作。",
     "source": "pdf"
   },
   {
@@ -773,236 +123,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-1455",
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "a idade",
-    "english": "age (how old someone is)",
-    "zhHans": "年龄",
-    "zhHant": "年齡",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Qual é a idade da tua filha?",
-    "exampleEn": "How old is your daughter?",
-    "exampleZhHans": "你女儿多大了？",
-    "exampleZhHant": "你女兒多大了？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0004",
-    "legacyIds": [
-      "m1-nacionalidade"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "a nacionalidade",
-    "english": "nationality",
-    "zhHans": "国籍",
-    "zhHant": "國籍",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Qual é a sua nacionalidade?",
-    "exampleEn": "What is your nationality?",
-    "exampleZhHans": "您的国籍是什么？",
-    "exampleZhHant": "您的國籍是什麼？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1510",
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "a pessoa",
-    "english": "person",
-    "zhHans": "人",
-    "zhHant": "人",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A pessoa à minha frente é a minha irmã mais velha.",
-    "exampleEn": "The person in front of me is my older sister.",
-    "exampleZhHans": "我前面那个人是我姐姐。",
-    "exampleZhHant": "我前面那個人是我姊姊。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1456",
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "a profissão",
-    "english": "occupation; profession",
-    "zhHans": "职业",
-    "zhHant": "職業",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Escreva aqui a profissão, por favor.",
-    "exampleEn": "Please write your occupation here.",
-    "exampleZhHans": "请在这里写下您的职业。",
-    "exampleZhHant": "請在這裡填寫您的職業。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1457",
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "colega",
-    "english": "colleague; classmate",
-    "zhHans": "同事；同学",
-    "zhHant": "同事；同學",
-    "pos": "noun",
-    "examplePt": "Ela é minha colega na aula de português.",
-    "exampleEn": "She is my classmate in Portuguese class.",
-    "exampleZhHans": "她是我葡萄牙语课上的同学。",
-    "exampleZhHant": "她是我葡萄牙語課上的同學。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0010",
-    "legacyIds": [
-      "m1-feminino"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "feminino",
-    "english": "female",
-    "zhHans": "女性",
-    "zhHant": "女性",
-    "examplePt": "A Olga é do sexo feminino.",
-    "exampleEn": "Olga is female.",
-    "exampleZhHans": "Olga 是女性。",
-    "exampleZhHant": "Olga 是女性。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0009",
-    "legacyIds": [
-      "m1-masculino"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "masculino",
-    "english": "male",
-    "zhHans": "男性",
-    "zhHant": "男性",
-    "examplePt": "O Ahmed é do sexo masculino.",
-    "exampleEn": "Ahmed is male.",
-    "exampleZhHans": "Ahmed 是男性。",
-    "exampleZhHant": "Ahmed 是男性。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0002",
-    "legacyIds": [
-      "m1-apelido"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "o apelido",
-    "english": "surname",
-    "zhHans": "姓",
-    "zhHant": "姓",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "Qual é o seu apelido?",
-    "exampleEn": "What is your surname?",
-    "exampleZhHans": "您的姓是什么？",
-    "exampleZhHant": "您的姓是什麼？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0008",
-    "legacyIds": [
-      "m1-estado-civil"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "o estado civil",
-    "english": "marital status",
-    "zhHans": "婚姻状况",
-    "zhHant": "婚姻狀況",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "Qual é o seu estado civil?",
-    "exampleEn": "What is your marital status?",
-    "exampleZhHans": "您的婚姻状况是什么？",
-    "exampleZhHant": "您的婚姻狀況是什麼？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0005",
-    "legacyIds": [
-      "m1-local-nascimento"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "o local de nascimento",
-    "english": "place of birth",
-    "zhHans": "出生地",
-    "zhHant": "出生地",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O local de nascimento é Islamabad.",
-    "exampleEn": "The place of birth is Islamabad.",
-    "exampleZhHans": "出生地是 Islamabad。",
-    "exampleZhHant": "出生地是 Islamabad。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0003",
-    "legacyIds": [
-      "m1-nome-completo"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "o nome completo",
-    "english": "full name",
-    "zhHans": "姓名",
-    "zhHant": "姓名",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "Escreva o seu nome completo.",
-    "exampleEn": "Write your full name.",
-    "exampleZhHans": "请写下您的全名。",
-    "exampleZhHant": "請寫下您的全名。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0001",
-    "legacyIds": [
-      "m1-primeiro-nome"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "o primeiro nome",
-    "english": "first name",
-    "zhHans": "名",
-    "zhHant": "名",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O meu primeiro nome é Ahmed.",
-    "exampleEn": "My first name is Ahmed.",
-    "exampleZhHans": "我的名是 Ahmed。",
-    "exampleZhHant": "我的名是 Ahmed。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0007",
-    "legacyIds": [
-      "m1-sexo"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Identificação pessoal",
-    "portuguese": "o sexo",
-    "english": "sex",
-    "zhHans": "性别",
-    "zhHant": "性別",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O sexo é masculino.",
-    "exampleEn": "The sex is male.",
-    "exampleZhHans": "性别为男性。",
-    "exampleZhHant": "性別為男性。",
-    "source": "pdf"
-  },
-  {
     "id": "az-1363",
     "modulo": "Módulo 1",
     "theme": "Localização",
@@ -1015,96 +135,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "I live next to a supermarket.",
     "exampleZhHans": "我住在一家超市旁边。",
     "exampleZhHant": "我住在一家超市旁邊。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1365",
-    "modulo": "Módulo 1",
-    "theme": "Localização",
-    "portuguese": "atrás de",
-    "english": "behind",
-    "zhHans": "在……后面",
-    "zhHant": "在……後面",
-    "pos": "prep",
-    "examplePt": "A bola está atrás de uma caixa.",
-    "exampleEn": "The ball is behind a box.",
-    "exampleZhHans": "球在一个箱子后面。",
-    "exampleZhHant": "球在一個箱子後面。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1362",
-    "modulo": "Módulo 1",
-    "theme": "Localização",
-    "portuguese": "debaixo de",
-    "english": "under",
-    "zhHans": "在……下面",
-    "zhHant": "在……下面",
-    "pos": "prep",
-    "examplePt": "O gato dorme debaixo de uma cadeira.",
-    "exampleEn": "The cat sleeps under a chair.",
-    "exampleZhHans": "猫在一把椅子下面睡觉。",
-    "exampleZhHant": "貓在一把椅子下面睡覺。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1366",
-    "modulo": "Módulo 1",
-    "theme": "Localização",
-    "portuguese": "dentro de",
-    "english": "inside",
-    "zhHans": "在……里面",
-    "zhHant": "在……裡面",
-    "pos": "prep",
-    "examplePt": "As chaves estão dentro de uma caixa.",
-    "exampleEn": "The keys are inside a box.",
-    "exampleZhHans": "钥匙在一个盒子里。",
-    "exampleZhHant": "鑰匙在一個盒子裡。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1361",
-    "modulo": "Módulo 1",
-    "theme": "Localização",
-    "portuguese": "em cima de",
-    "english": "on top of",
-    "zhHans": "在……上面",
-    "zhHant": "在……上面",
-    "pos": "prep",
-    "examplePt": "Pus os livros em cima de uma cadeira.",
-    "exampleEn": "I put the books on a chair.",
-    "exampleZhHans": "我把书放在一把椅子上。",
-    "exampleZhHant": "我把書放在一把椅子上。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1364",
-    "modulo": "Módulo 1",
-    "theme": "Localização",
-    "portuguese": "em frente de",
-    "english": "in front of",
-    "zhHans": "在……前面",
-    "zhHant": "在……前面",
-    "pos": "prep",
-    "examplePt": "O táxi parou em frente de uma loja.",
-    "exampleEn": "The taxi stopped in front of a shop.",
-    "exampleZhHans": "出租车停在一家商店前面。",
-    "exampleZhHant": "計程車停在一家店前面。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1367",
-    "modulo": "Módulo 1",
-    "theme": "Localização",
-    "portuguese": "entre",
-    "english": "between",
-    "zhHans": "在……之间",
-    "zhHant": "在……之間",
-    "pos": "prep",
-    "examplePt": "A cadeira está entre a mesa e a janela.",
-    "exampleEn": "The chair is between the table and the window.",
-    "exampleZhHans": "椅子在桌子和窗户之间。",
-    "exampleZhHant": "椅子在桌子和窗戶之間。",
     "source": "pdf"
   },
   {
@@ -1121,86 +151,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "The chair is next to the door.",
     "exampleZhHans": "椅子在门旁边。",
     "exampleZhHant": "椅子在門旁邊。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1344",
-    "modulo": "Módulo 1",
-    "theme": "Mobiliário",
-    "portuguese": "a cama",
-    "english": "bed",
-    "zhHans": "床",
-    "zhHant": "床",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A cama fica junto à janela.",
-    "exampleEn": "The bed is by the window.",
-    "exampleZhHans": "床在窗边。",
-    "exampleZhHant": "床在窗邊。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1348",
-    "modulo": "Módulo 1",
-    "theme": "Mobiliário",
-    "portuguese": "a mesa",
-    "english": "table",
-    "zhHans": "桌子",
-    "zhHant": "桌子",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A mesa fica no centro da sala.",
-    "exampleEn": "The table is in the middle of the room.",
-    "exampleZhHans": "桌子在房间中央。",
-    "exampleZhHant": "桌子在房間中央。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1345",
-    "modulo": "Módulo 1",
-    "theme": "Mobiliário",
-    "portuguese": "o armário",
-    "english": "cupboard",
-    "zhHans": "柜子",
-    "zhHant": "櫃子",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O armário da cozinha está cheio.",
-    "exampleEn": "The kitchen cupboard is full.",
-    "exampleZhHans": "厨房的柜子装满了。",
-    "exampleZhHant": "廚房的櫃子裝滿了。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1346",
-    "modulo": "Módulo 1",
-    "theme": "Mobiliário",
-    "portuguese": "o candeeiro",
-    "english": "lamp",
-    "zhHans": "灯具",
-    "zhHant": "燈具",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O candeeiro está em cima da mesa.",
-    "exampleEn": "The lamp is on the table.",
-    "exampleZhHans": "灯放在桌子上。",
-    "exampleZhHant": "燈放在桌子上。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1347",
-    "modulo": "Módulo 1",
-    "theme": "Mobiliário",
-    "portuguese": "o sofá",
-    "english": "sofa",
-    "zhHans": "沙发",
-    "zhHant": "沙發",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O sofá fica em frente da televisão.",
-    "exampleEn": "The sofa is in front of the TV.",
-    "exampleZhHans": "沙发在电视机前面。",
-    "exampleZhHant": "沙發在電視機前面。",
     "source": "pdf"
   },
   {
@@ -1223,63 +173,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-0015",
-    "legacyIds": [
-      "m1-morada"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Morada",
-    "portuguese": "a morada",
-    "english": "address",
-    "zhHans": "地址/住址",
-    "zhHant": "地址/住址",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Qual é a sua morada?",
-    "exampleEn": "What is your address?",
-    "exampleZhHans": "您的住址是什么？",
-    "exampleZhHant": "您的住址是什麼？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0020",
-    "legacyIds": [
-      "m1-rua"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Morada",
-    "portuguese": "a rua",
-    "english": "street",
-    "zhHans": "街道",
-    "zhHant": "街道",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "A rua tem um supermercado.",
-    "exampleEn": "The street has a supermarket.",
-    "exampleZhHans": "这条街有一家超市。",
-    "exampleZhHant": "這條街有一家超市。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0016",
-    "legacyIds": [
-      "m1-codigo-postal"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Morada",
-    "portuguese": "o código postal",
-    "english": "postal code",
-    "zhHans": "邮政编码",
-    "zhHant": "郵遞區號",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "Qual é o seu código postal?",
-    "exampleEn": "What is your postal code?",
-    "exampleZhHans": "您的邮政编码是什么？",
-    "exampleZhHant": "您的郵遞區號是什麼？",
-    "source": "pdf"
-  },
-  {
     "id": "az-1442",
     "modulo": "Módulo 1",
     "theme": "Números",
@@ -1292,473 +185,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "The appointment is on the fourteenth.",
     "exampleZhHans": "看诊安排在十四号。",
     "exampleZhHant": "看診安排在十四號。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0039",
-    "legacyIds": [
-      "m1-cem"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "cem",
-    "english": "one hundred",
-    "zhHans": "一百",
-    "zhHant": "一百",
-    "examplePt": "Cem pessoas estiveram no evento.",
-    "exampleEn": "A hundred people attended the event.",
-    "exampleZhHans": "一百人参加了活动。",
-    "exampleZhHant": "一百人參加了活動。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0029",
-    "legacyIds": [
-      "m1-cinco"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "cinco",
-    "english": "five",
-    "zhHans": "五",
-    "zhHant": "五",
-    "examplePt": "O bilhete custa cinco euros.",
-    "exampleEn": "The ticket costs five euros.",
-    "exampleZhHans": "票价是五欧元。",
-    "exampleZhHant": "票價是五歐元。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0038",
-    "legacyIds": [
-      "m1-cinquenta"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "cinquenta",
-    "english": "fifty",
-    "zhHans": "五十",
-    "zhHant": "五十",
-    "examplePt": "Pagámos cinquenta euros pelo jantar.",
-    "exampleEn": "We paid fifty euros for dinner.",
-    "exampleZhHans": "我们晚餐花了五十欧元。",
-    "exampleZhHant": "我們晚餐花了五十歐元。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0034",
-    "legacyIds": [
-      "m1-dez"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "dez",
-    "english": "ten",
-    "zhHans": "十",
-    "zhHant": "十",
-    "examplePt": "Comprei dez maçãs.",
-    "exampleEn": "I bought ten apples.",
-    "exampleZhHans": "我买了十个苹果。",
-    "exampleZhHant": "我買了十個蘋果。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1447",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "dezanove",
-    "english": "nineteen",
-    "zhHans": "十九",
-    "zhHant": "十九",
-    "pos": "num",
-    "examplePt": "Temos dezanove dias de férias.",
-    "exampleEn": "We have nineteen days of holiday.",
-    "exampleZhHans": "我们有十九天假期。",
-    "exampleZhHant": "我們有十九天假期。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1444",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "dezasseis",
-    "english": "sixteen",
-    "zhHans": "十六",
-    "zhHant": "十六",
-    "pos": "num",
-    "examplePt": "Há dezasseis alunos na turma.",
-    "exampleEn": "There are sixteen students in the class.",
-    "exampleZhHans": "班里有十六名学生。",
-    "exampleZhHant": "班上有十六名學生。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1445",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "dezassete",
-    "english": "seventeen",
-    "zhHans": "十七",
-    "zhHant": "十七",
-    "pos": "num",
-    "examplePt": "O Pedro tem dezassete anos.",
-    "exampleEn": "Pedro is seventeen years old.",
-    "exampleZhHans": "佩德罗十七岁。",
-    "exampleZhHant": "佩德羅十七歲。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1446",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "dezoito",
-    "english": "eighteen",
-    "zhHans": "十八",
-    "zhHant": "十八",
-    "pos": "num",
-    "examplePt": "Comprei dezoito maçãs para a festa.",
-    "exampleEn": "I bought eighteen apples for the party.",
-    "exampleZhHans": "我为聚会买了十八个苹果。",
-    "exampleZhHant": "我為聚會買了十八顆蘋果。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0026",
-    "legacyIds": [
-      "m1-dois"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "dois",
-    "english": "two",
-    "zhHans": "二",
-    "zhHant": "二",
-    "examplePt": "Há dois bancos nesta rua.",
-    "exampleEn": "There are two banks on this street.",
-    "exampleZhHans": "这条街上有两家银行。",
-    "exampleZhHant": "這條街上有兩家銀行。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1440",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "doze",
-    "english": "twelve",
-    "zhHans": "十二",
-    "zhHant": "十二",
-    "pos": "num",
-    "examplePt": "A caixa tem doze lápis.",
-    "exampleEn": "There are twelve pencils in the box.",
-    "exampleZhHans": "盒子里有十二支铅笔。",
-    "exampleZhHant": "盒子裡有十二支鉛筆。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0040",
-    "legacyIds": [
-      "m1-mil"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "mil",
-    "english": "one thousand",
-    "zhHans": "一千",
-    "zhHant": "一千",
-    "examplePt": "Mil pessoas vivem nesta vila.",
-    "exampleEn": "A thousand people live in this town.",
-    "exampleZhHans": "这座小镇住着一千人。",
-    "exampleZhHant": "這座小鎮住著一千人。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0033",
-    "legacyIds": [
-      "m1-nove"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "nove",
-    "english": "nine",
-    "zhHans": "九",
-    "zhHant": "九",
-    "examplePt": "A aula começa às nove.",
-    "exampleEn": "The class starts at nine.",
-    "exampleZhHans": "课程九点开始。",
-    "exampleZhHant": "課程九點開始。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1451",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "noventa",
-    "english": "ninety",
-    "zhHans": "九十",
-    "zhHant": "九十",
-    "pos": "num",
-    "examplePt": "O filme dura noventa minutos.",
-    "exampleEn": "The film lasts ninety minutes.",
-    "exampleZhHans": "这部电影时长九十分钟。",
-    "exampleZhHant": "這部電影片長九十分鐘。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1450",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "oitenta",
-    "english": "eighty",
-    "zhHans": "八十",
-    "zhHant": "八十",
-    "pos": "num",
-    "examplePt": "O meu pai tem oitenta anos.",
-    "exampleEn": "My father is eighty years old.",
-    "exampleZhHans": "我父亲八十岁了。",
-    "exampleZhHant": "我父親八十歲了。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0032",
-    "legacyIds": [
-      "m1-oito"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "oito",
-    "english": "eight",
-    "zhHans": "八",
-    "zhHant": "八",
-    "examplePt": "A loja abre às oito.",
-    "exampleEn": "The shop opens at eight.",
-    "exampleZhHans": "商店八点开门。",
-    "exampleZhHant": "商店八點開門。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1439",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "onze",
-    "english": "eleven",
-    "zhHans": "十一",
-    "zhHant": "十一",
-    "pos": "num",
-    "examplePt": "O autocarro chega às onze da manhã.",
-    "exampleEn": "The bus arrives at eleven in the morning.",
-    "exampleZhHans": "公交车上午十一点到。",
-    "exampleZhHant": "公車上午十一點到。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0037",
-    "legacyIds": [
-      "m1-quarenta"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "quarenta",
-    "english": "forty",
-    "zhHans": "四十",
-    "zhHant": "四十",
-    "examplePt": "A minha mãe tem quarenta anos.",
-    "exampleEn": "My mother is forty years old.",
-    "exampleZhHans": "我母亲四十岁。",
-    "exampleZhHant": "我母親四十歲。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0028",
-    "legacyIds": [
-      "m1-quatro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "quatro",
-    "english": "four",
-    "zhHans": "四",
-    "zhHant": "四",
-    "examplePt": "Há quatro cadeiras à mesa.",
-    "exampleEn": "There are four chairs at the table.",
-    "exampleZhHans": "桌边有四把椅子。",
-    "exampleZhHant": "桌邊有四把椅子。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1443",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "quinze",
-    "english": "fifteen",
-    "zhHans": "十五",
-    "zhHant": "十五",
-    "pos": "num",
-    "examplePt": "O bilhete custa quinze euros.",
-    "exampleEn": "The ticket costs fifteen euros.",
-    "exampleZhHans": "票价是十五欧元。",
-    "exampleZhHant": "票價是十五歐元。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0030",
-    "legacyIds": [
-      "m1-seis"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "seis",
-    "english": "six",
-    "zhHans": "六",
-    "zhHant": "六",
-    "examplePt": "Acordo às seis.",
-    "exampleEn": "I wake up at six.",
-    "exampleZhHans": "我六点醒来。",
-    "exampleZhHant": "我六點醒來。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1448",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "sessenta",
-    "english": "sixty",
-    "zhHans": "六十",
-    "zhHant": "六十",
-    "pos": "num",
-    "examplePt": "Uma hora tem sessenta minutos.",
-    "exampleEn": "An hour has sixty minutes.",
-    "exampleZhHans": "一小时有六十分钟。",
-    "exampleZhHant": "一小時有六十分鐘。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0031",
-    "legacyIds": [
-      "m1-sete"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "sete",
-    "english": "seven",
-    "zhHans": "七",
-    "zhHant": "七",
-    "examplePt": "O autocarro chega às sete.",
-    "exampleEn": "The bus arrives at seven.",
-    "exampleZhHans": "公交车七点到。",
-    "exampleZhHant": "巴士七點到。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1449",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "setenta",
-    "english": "seventy",
-    "zhHans": "七十",
-    "zhHant": "七十",
-    "pos": "num",
-    "examplePt": "O saco custa setenta cêntimos.",
-    "exampleEn": "The bag costs seventy cents.",
-    "exampleZhHans": "袋子要七十欧分。",
-    "exampleZhHant": "袋子要七十歐分。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0027",
-    "legacyIds": [
-      "m1-tres"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "três",
-    "english": "three",
-    "zhHans": "三",
-    "zhHant": "三",
-    "examplePt": "Tenho três gatos.",
-    "exampleEn": "I have three cats.",
-    "exampleZhHans": "我有三只猫。",
-    "exampleZhHant": "我有三隻貓。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1441",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "treze",
-    "english": "thirteen",
-    "zhHans": "十三",
-    "zhHant": "十三",
-    "pos": "num",
-    "examplePt": "A Marta faz treze anos em maio.",
-    "exampleEn": "Marta turns thirteen in May.",
-    "exampleZhHans": "玛尔塔五月满十三岁。",
-    "exampleZhHant": "瑪爾塔五月滿十三歲。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0036",
-    "legacyIds": [
-      "m1-trinta"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "trinta",
-    "english": "thirty",
-    "zhHans": "三十",
-    "zhHant": "三十",
-    "examplePt": "Tenho trinta anos.",
-    "exampleEn": "I am thirty years old.",
-    "exampleZhHans": "我三十岁。",
-    "exampleZhHant": "我三十歲。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0025",
-    "legacyIds": [
-      "m1-um"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "um",
-    "english": "one",
-    "zhHans": "一",
-    "zhHant": "一",
-    "examplePt": "O meu irmão tem um cão.",
-    "exampleEn": "My brother has one dog.",
-    "exampleZhHans": "我哥哥有一只狗。",
-    "exampleZhHant": "我哥哥有一隻狗。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0035",
-    "legacyIds": [
-      "m1-vinte"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "vinte",
-    "english": "twenty",
-    "zhHans": "二十",
-    "zhHant": "二十",
-    "examplePt": "O livro tem vinte páginas.",
-    "exampleEn": "The book has twenty pages.",
-    "exampleZhHans": "这本书有二十页。",
-    "exampleZhHant": "這本書有二十頁。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1438",
-    "modulo": "Módulo 1",
-    "theme": "Números",
-    "portuguese": "zero",
-    "english": "zero",
-    "zhHans": "零",
-    "zhHant": "零",
-    "pos": "num",
-    "examplePt": "Hoje estão zero graus.",
-    "exampleEn": "It is zero degrees today.",
-    "exampleZhHans": "今天是零度。",
-    "exampleZhHant": "今天是零度。",
     "source": "pdf"
   },
   {
@@ -1800,76 +226,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-1350",
-    "modulo": "Módulo 1",
-    "theme": "Partes da casa",
-    "portuguese": "a janela",
-    "english": "window",
-    "zhHans": "窗户",
-    "zhHant": "窗戶",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Abro a janela todas as manhãs.",
-    "exampleEn": "I open the window every morning.",
-    "exampleZhHans": "我每天早上都开窗。",
-    "exampleZhHant": "我每天早上都開窗。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1353",
-    "modulo": "Módulo 1",
-    "theme": "Partes da casa",
-    "portuguese": "a porta",
-    "english": "door",
-    "zhHans": "门",
-    "zhHant": "門",
-    "pos": "noun",
-    "gender": "f",
-    "examplePt": "Fecha a porta, por favor.",
-    "exampleEn": "Please close the door.",
-    "exampleZhHans": "请关门。",
-    "exampleZhHant": "請關門。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1192",
-    "legacyIds": [
-      "situacao-as-escadas"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Partes da casa",
-    "portuguese": "as escadas",
-    "english": "stairs",
-    "zhHans": "楼梯",
-    "zhHant": "樓梯",
-    "pos": "noun",
-    "gender": "f-pl",
-    "examplePt": "As escadas ficam ao lado do elevador.",
-    "exampleEn": "The stairs are next to the elevator.",
-    "exampleZhHans": "楼梯在电梯旁边。",
-    "exampleZhHant": "樓梯在電梯旁邊。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1191",
-    "legacyIds": [
-      "situacao-o-elevador"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Partes da casa",
-    "portuguese": "o elevador",
-    "english": "elevator",
-    "zhHans": "电梯",
-    "zhHant": "電梯",
-    "pos": "noun",
-    "gender": "m",
-    "examplePt": "O elevador está avariado.",
-    "exampleEn": "The elevator is out of order.",
-    "exampleZhHans": "电梯坏了。",
-    "exampleZhHant": "電梯故障了。",
-    "source": "pdf"
-  },
-  {
     "id": "az-0024",
     "legacyIds": [
       "m1-medico"
@@ -1884,40 +240,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "The male doctor works at the health center. The female doctor does too.",
     "exampleZhHans": "男医生在卫生中心工作。女医生也是。",
     "exampleZhHant": "男醫生在衛生中心工作。女醫生也是。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0022",
-    "legacyIds": [
-      "m1-motorista"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Profissões",
-    "portuguese": "motorista",
-    "english": "driver",
-    "zhHans": "司机",
-    "zhHant": "司機",
-    "examplePt": "O motorista conduz o autocarro.",
-    "exampleEn": "The driver drives the bus.",
-    "exampleZhHans": "司机驾驶公共汽车。",
-    "exampleZhHant": "司機駕駛巴士。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0023",
-    "legacyIds": [
-      "m1-professor"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Profissões",
-    "portuguese": "professor(a)",
-    "english": "teacher",
-    "zhHans": "老师",
-    "zhHant": "老師",
-    "examplePt": "O professor ensina Português. A professora ensina Português.",
-    "exampleEn": "The male teacher teaches Portuguese. The female teacher teaches Portuguese.",
-    "exampleZhHans": "男老师教葡萄牙语。女老师教葡萄牙语。",
-    "exampleZhHant": "男老師教葡萄牙語。女老師教葡萄牙語。",
     "source": "pdf"
   },
   {
@@ -1938,219 +260,6 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-0074",
-    "legacyIds": [
-      "m1-ate-amanha"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "até amanhã",
-    "english": "see you tomorrow",
-    "zhHans": "明天见",
-    "zhHant": "明天見",
-    "examplePt": "Até amanhã, João.",
-    "exampleEn": "See you tomorrow, João.",
-    "exampleZhHans": "明天见，João。",
-    "exampleZhHant": "明天見，João。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0073",
-    "legacyIds": [
-      "m1-ate-logo"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "até logo",
-    "english": "see you later",
-    "zhHans": "稍后见",
-    "zhHant": "稍後見",
-    "examplePt": "Até logo, Maria.",
-    "exampleEn": "See you later, Maria.",
-    "exampleZhHans": "待会儿见，Maria。",
-    "exampleZhHant": "待會兒見，Maria。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0070",
-    "legacyIds": [
-      "m1-boa-noite"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "boa noite",
-    "english": "good evening; good night",
-    "zhHans": "晚上好/晚安",
-    "zhHant": "晚上好/晚安",
-    "examplePt": "Boa noite, Sr. Costa.",
-    "exampleEn": "Good evening, Mr. Costa.",
-    "exampleZhHans": "晚上好，Costa 先生。",
-    "exampleZhHant": "晚上好，Costa 先生。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0069",
-    "legacyIds": [
-      "m1-boa-tarde"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "boa tarde",
-    "english": "good afternoon",
-    "zhHans": "下午好",
-    "zhHant": "午安",
-    "examplePt": "Boa tarde, D. Ana.",
-    "exampleEn": "Good afternoon, Ms. Ana.",
-    "exampleZhHans": "下午好，Ana 女士。",
-    "exampleZhHant": "午安，Ana 女士。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0068",
-    "legacyIds": [
-      "m1-bom-dia"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "bom dia",
-    "english": "good morning",
-    "zhHans": "早上好",
-    "zhHant": "早安",
-    "examplePt": "Bom dia, Sr. Santos.",
-    "exampleEn": "Good morning, Mr. Santos.",
-    "exampleZhHans": "早上好，Santos 先生。",
-    "exampleZhHant": "早安，Santos 先生。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0072",
-    "legacyIds": [
-      "m1-como-esta"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "como está?",
-    "english": "how are you?",
-    "zhHans": "你好吗？",
-    "zhHant": "你好嗎？",
-    "examplePt": "Como está, D. Marina?",
-    "exampleEn": "How are you, Ms. Marina?",
-    "exampleZhHans": "您好吗，Marina 女士？",
-    "exampleZhHant": "您好嗎，Marina 女士？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1432",
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "de nada",
-    "english": "you're welcome",
-    "zhHans": "不客气",
-    "zhHant": "不客氣",
-    "pos": "expr",
-    "examplePt": "De nada, Ana. Até amanhã!",
-    "exampleEn": "You're welcome, Ana. See you tomorrow!",
-    "exampleZhHans": "不客气，安娜。明天见！",
-    "exampleZhHant": "不客氣，安娜。明天見！",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1433",
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "desculpe",
-    "english": "excuse me; sorry",
-    "zhHans": "打扰一下；对不起",
-    "zhHant": "打擾一下；對不起",
-    "pos": "expr",
-    "examplePt": "Desculpe, onde fica a farmácia?",
-    "exampleEn": "Excuse me, where is the pharmacy?",
-    "exampleZhHans": "打扰一下，请问药店在哪里？",
-    "exampleZhHant": "打擾一下，請問藥局在哪裡？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0076",
-    "legacyIds": [
-      "m1-muito-prazer"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "muito prazer",
-    "english": "pleased to meet you",
-    "zhHans": "幸会",
-    "zhHant": "幸會",
-    "examplePt": "Olá Iona, muito prazer.",
-    "exampleEn": "Hello Iona, pleased to meet you.",
-    "exampleZhHans": "你好，Iona，很高兴认识你。",
-    "exampleZhHant": "你好，Iona，很高興認識你。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1430",
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "obrigado(a)",
-    "english": "thank you",
-    "zhHans": "谢谢",
-    "zhHant": "謝謝",
-    "pos": "expr",
-    "examplePt": "Muito obrigado pela ajuda!",
-    "exampleEn": "Thank you very much for your help!",
-    "exampleZhHans": "非常感谢你的帮助！",
-    "exampleZhHant": "非常感謝你的幫忙！",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0067",
-    "legacyIds": [
-      "m1-ola"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "olá",
-    "english": "hello",
-    "zhHans": "你好",
-    "zhHant": "你好",
-    "examplePt": "Olá, Joana!",
-    "exampleEn": "Hello, Joana!",
-    "exampleZhHans": "你好，Joana！",
-    "exampleZhHant": "你好，Joana！",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1431",
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "por favor",
-    "english": "please",
-    "zhHans": "请",
-    "zhHant": "請",
-    "pos": "expr",
-    "examplePt": "Pode falar mais devagar, por favor?",
-    "exampleEn": "Could you speak more slowly, please?",
-    "exampleZhHans": "请您说慢一点，好吗？",
-    "exampleZhHant": "請您說慢一點，好嗎？",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0071",
-    "legacyIds": [
-      "m1-tudo-bem"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Saudações",
-    "portuguese": "tudo bem?",
-    "english": "all good?",
-    "zhHans": "都好吗？",
-    "zhHant": "都好嗎？",
-    "examplePt": "Olá, tudo bem?",
-    "exampleEn": "Hello, is everything all right?",
-    "exampleZhHans": "你好，一切都好吗？",
-    "exampleZhHant": "你好，一切都好嗎？",
-    "source": "pdf"
-  },
-  {
     "id": "az-0051",
     "legacyIds": [
       "m1-abril"
@@ -2165,327 +274,6 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "We got married in April.",
     "exampleZhHans": "我们在四月结婚了。",
     "exampleZhHant": "我們在四月結婚了。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0055",
-    "legacyIds": [
-      "m1-agosto"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "agosto",
-    "english": "August",
-    "zhHans": "八月",
-    "zhHant": "八月",
-    "examplePt": "A loja está fechada em agosto.",
-    "exampleEn": "The shop is closed in August.",
-    "exampleZhHans": "商店在八月不营业。",
-    "exampleZhHant": "商店在八月不營業。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0059",
-    "legacyIds": [
-      "m1-dezembro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "dezembro",
-    "english": "December",
-    "zhHans": "十二月",
-    "zhHant": "十二月",
-    "examplePt": "Visitamos a família em dezembro.",
-    "exampleEn": "We visit the family in December.",
-    "exampleZhHans": "我们在十二月探望家人。",
-    "exampleZhHant": "我們在十二月探望家人。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0047",
-    "legacyIds": [
-      "m1-domingo"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "domingo",
-    "english": "Sunday",
-    "zhHans": "星期日",
-    "zhHant": "星期日",
-    "examplePt": "Descanso ao domingo.",
-    "exampleEn": "I rest on Sundays.",
-    "exampleZhHans": "我每周日休息。",
-    "exampleZhHant": "我每週日休息。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0049",
-    "legacyIds": [
-      "m1-fevereiro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "fevereiro",
-    "english": "February",
-    "zhHans": "二月",
-    "zhHant": "二月",
-    "examplePt": "Cheguei a Portugal em fevereiro.",
-    "exampleEn": "I arrived in Portugal in February.",
-    "exampleZhHans": "我在二月来到葡萄牙。",
-    "exampleZhHant": "我在二月來到葡萄牙。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-1513",
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "hoje",
-    "english": "today",
-    "zhHans": "今天",
-    "zhHant": "今天",
-    "pos": "adv",
-    "examplePt": "Hoje é segunda-feira.",
-    "exampleEn": "Today is Monday.",
-    "exampleZhHans": "今天是星期一。",
-    "exampleZhHant": "今天是星期一。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0048",
-    "legacyIds": [
-      "m1-janeiro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "janeiro",
-    "english": "January",
-    "zhHans": "一月",
-    "zhHant": "一月",
-    "examplePt": "Nasci em janeiro.",
-    "exampleEn": "I was born in January.",
-    "exampleZhHans": "我出生于一月。",
-    "exampleZhHant": "我出生於一月。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0054",
-    "legacyIds": [
-      "m1-julho"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "julho",
-    "english": "July",
-    "zhHans": "七月",
-    "zhHant": "七月",
-    "examplePt": "Vamos de férias em julho.",
-    "exampleEn": "We go on holiday in July.",
-    "exampleZhHans": "我们在七月去度假。",
-    "exampleZhHant": "我們在七月去度假。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0053",
-    "legacyIds": [
-      "m1-junho"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "junho",
-    "english": "June",
-    "zhHans": "六月",
-    "zhHant": "六月",
-    "examplePt": "As aulas acabam em junho.",
-    "exampleEn": "Classes end in June.",
-    "exampleZhHans": "课程在六月结束。",
-    "exampleZhHant": "課程在六月結束。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0052",
-    "legacyIds": [
-      "m1-maio"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "maio",
-    "english": "May",
-    "zhHans": "五月",
-    "zhHant": "五月",
-    "examplePt": "A nossa filha nasceu em maio.",
-    "exampleEn": "Our daughter was born in May.",
-    "exampleZhHans": "我们的女儿在五月出生。",
-    "exampleZhHant": "我們的女兒在五月出生。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0050",
-    "legacyIds": [
-      "m1-marco"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "março",
-    "english": "March",
-    "zhHans": "三月",
-    "zhHant": "三月",
-    "examplePt": "O nosso aniversário é em março.",
-    "exampleEn": "Our anniversary is in March.",
-    "exampleZhHans": "我们的纪念日在三月。",
-    "exampleZhHant": "我們的紀念日在三月。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0058",
-    "legacyIds": [
-      "m1-novembro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "novembro",
-    "english": "November",
-    "zhHans": "十一月",
-    "zhHant": "十一月",
-    "examplePt": "Tenho uma consulta em novembro.",
-    "exampleEn": "I have an appointment in November.",
-    "exampleZhHans": "我在十一月有个预约。",
-    "exampleZhHant": "我在十一月有個預約。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0057",
-    "legacyIds": [
-      "m1-outubro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "outubro",
-    "english": "October",
-    "zhHans": "十月",
-    "zhHant": "十月",
-    "examplePt": "O meu filho faz anos em outubro.",
-    "exampleEn": "My son's birthday is in October.",
-    "exampleZhHans": "我儿子的生日在十月。",
-    "exampleZhHant": "我兒子的生日在十月。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0043",
-    "legacyIds": [
-      "m1-quarta-feira"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "quarta-feira",
-    "english": "Wednesday",
-    "zhHans": "周三",
-    "zhHant": "週三",
-    "examplePt": "A consulta é na quarta-feira.",
-    "exampleEn": "The appointment is on Wednesday.",
-    "exampleZhHans": "预约在星期三。",
-    "exampleZhHant": "預約在星期三。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0044",
-    "legacyIds": [
-      "m1-quinta-feira"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "quinta-feira",
-    "english": "Thursday",
-    "zhHans": "周四",
-    "zhHant": "週四",
-    "examplePt": "Trabalho em casa à quinta-feira.",
-    "exampleEn": "I work from home on Thursdays.",
-    "exampleZhHans": "我每周四在家工作。",
-    "exampleZhHant": "我每週四在家工作。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0046",
-    "legacyIds": [
-      "m1-sabado"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "sábado",
-    "english": "Saturday",
-    "zhHans": "周六",
-    "zhHant": "週六",
-    "examplePt": "Vamos ao mercado no sábado.",
-    "exampleEn": "We go to the market on Saturday.",
-    "exampleZhHans": "我们星期六去市场。",
-    "exampleZhHant": "我們星期六去市場。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0041",
-    "legacyIds": [
-      "m1-segunda-feira"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "segunda-feira",
-    "english": "Monday",
-    "zhHans": "周一",
-    "zhHant": "週一",
-    "examplePt": "A semana começa na segunda-feira.",
-    "exampleEn": "The week starts on Monday.",
-    "exampleZhHans": "一周从星期一开始。",
-    "exampleZhHant": "一週從星期一開始。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0056",
-    "legacyIds": [
-      "m1-setembro"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "setembro",
-    "english": "September",
-    "zhHans": "九月",
-    "zhHant": "九月",
-    "examplePt": "A escola começa em setembro.",
-    "exampleEn": "School starts in September.",
-    "exampleZhHans": "学校在九月开学。",
-    "exampleZhHant": "學校在九月開學。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0045",
-    "legacyIds": [
-      "m1-sexta-feira"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "sexta-feira",
-    "english": "Friday",
-    "zhHans": "星期五",
-    "zhHant": "星期五",
-    "examplePt": "O meu filho joga futebol à sexta-feira.",
-    "exampleEn": "My son plays football on Fridays.",
-    "exampleZhHans": "我儿子每周五踢足球。",
-    "exampleZhHant": "我兒子每週五踢足球。",
-    "source": "pdf"
-  },
-  {
-    "id": "az-0042",
-    "legacyIds": [
-      "m1-terca-feira"
-    ],
-    "modulo": "Módulo 1",
-    "theme": "Tempo",
-    "portuguese": "terça-feira",
-    "english": "Tuesday",
-    "zhHans": "周二",
-    "zhHant": "週二",
-    "examplePt": "Tenho aulas de português à terça-feira.",
-    "exampleEn": "I have Portuguese classes on Tuesdays.",
-    "exampleZhHans": "我每周二有葡萄牙语课。",
-    "exampleZhHant": "我每週二有葡萄牙語課。",
     "source": "pdf"
   },
   {
@@ -2508,6 +296,537 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
+    "id": "az-1340",
+    "modulo": "Módulo 1",
+    "theme": "Tipos de habitação",
+    "portuguese": "a moradia",
+    "english": "single-family house",
+    "zhHans": "独户住宅",
+    "zhHant": "獨戶住宅",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A moradia tem um jardim.",
+    "exampleEn": "The single-family house has a garden.",
+    "exampleZhHans": "这栋独户住宅有一个花园。",
+    "exampleZhHant": "這棟獨戶住宅有一座花園。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0039",
+    "legacyIds": [
+      "m1-cem"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "cem",
+    "english": "one hundred",
+    "zhHans": "一百",
+    "zhHant": "一百",
+    "examplePt": "Cem pessoas estiveram no evento.",
+    "exampleEn": "A hundred people attended the event.",
+    "exampleZhHans": "一百人参加了活动。",
+    "exampleZhHant": "一百人參加了活動。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0055",
+    "legacyIds": [
+      "m1-agosto"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "agosto",
+    "english": "August",
+    "zhHans": "八月",
+    "zhHant": "八月",
+    "examplePt": "A loja está fechada em agosto.",
+    "exampleEn": "The shop is closed in August.",
+    "exampleZhHans": "商店在八月不营业。",
+    "exampleZhHant": "商店在八月不營業。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0094",
+    "legacyIds": [
+      "m1-como"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "como",
+    "english": "how",
+    "zhHans": "如何",
+    "zhHant": "如何",
+    "examplePt": "Como está?",
+    "exampleEn": "How are you?",
+    "exampleZhHans": "您好吗？",
+    "exampleZhHant": "您好嗎？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0029",
+    "legacyIds": [
+      "m1-cinco"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "cinco",
+    "english": "five",
+    "zhHans": "五",
+    "zhHant": "五",
+    "examplePt": "O bilhete custa cinco euros.",
+    "exampleEn": "The ticket costs five euros.",
+    "exampleZhHans": "票价是五欧元。",
+    "exampleZhHant": "票價是五歐元。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1455",
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "a idade",
+    "english": "age (how old someone is)",
+    "zhHans": "年龄",
+    "zhHant": "年齡",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Qual é a idade da tua filha?",
+    "exampleEn": "How old is your daughter?",
+    "exampleZhHans": "你女儿多大了？",
+    "exampleZhHant": "你女兒多大了？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0074",
+    "legacyIds": [
+      "m1-ate-amanha"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "até amanhã",
+    "english": "see you tomorrow",
+    "zhHans": "明天见",
+    "zhHant": "明天見",
+    "examplePt": "Até amanhã, João.",
+    "exampleEn": "See you tomorrow, João.",
+    "exampleZhHans": "明天见，João。",
+    "exampleZhHant": "明天見，João。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1511",
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "a criança",
+    "english": "child",
+    "zhHans": "儿童",
+    "zhHant": "兒童",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A criança está a brincar no jardim.",
+    "exampleEn": "The child is playing in the garden.",
+    "exampleZhHans": "孩子正在花园里玩。",
+    "exampleZhHant": "孩子正在花園裡玩。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0038",
+    "legacyIds": [
+      "m1-cinquenta"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "cinquenta",
+    "english": "fifty",
+    "zhHans": "五十",
+    "zhHant": "五十",
+    "examplePt": "Pagámos cinquenta euros pelo jantar.",
+    "exampleEn": "We paid fifty euros for dinner.",
+    "exampleZhHans": "我们晚餐花了五十欧元。",
+    "exampleZhHant": "我們晚餐花了五十歐元。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0059",
+    "legacyIds": [
+      "m1-dezembro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "dezembro",
+    "english": "December",
+    "zhHans": "十二月",
+    "zhHant": "十二月",
+    "examplePt": "Visitamos a família em dezembro.",
+    "exampleEn": "We visit the family in December.",
+    "exampleZhHans": "我们在十二月探望家人。",
+    "exampleZhHant": "我們在十二月探望家人。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0087",
+    "legacyIds": [
+      "m1-estar"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "estar",
+    "english": "to be; to be located",
+    "zhHans": "是/在",
+    "zhHant": "是/在",
+    "examplePt": "Eu estou em Lisboa.",
+    "exampleEn": "I am in Lisbon.",
+    "exampleZhHans": "我在里斯本。",
+    "exampleZhHant": "我在里斯本。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0034",
+    "legacyIds": [
+      "m1-dez"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "dez",
+    "english": "ten",
+    "zhHans": "十",
+    "zhHant": "十",
+    "examplePt": "Comprei dez maçãs.",
+    "exampleEn": "I bought ten apples.",
+    "exampleZhHans": "我买了十个苹果。",
+    "exampleZhHant": "我買了十個蘋果。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0004",
+    "legacyIds": [
+      "m1-nacionalidade"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "a nacionalidade",
+    "english": "nationality",
+    "zhHans": "国籍",
+    "zhHant": "國籍",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Qual é a sua nacionalidade?",
+    "exampleEn": "What is your nationality?",
+    "exampleZhHans": "您的国籍是什么？",
+    "exampleZhHant": "您的國籍是什麼？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1365",
+    "modulo": "Módulo 1",
+    "theme": "Localização",
+    "portuguese": "atrás de",
+    "english": "behind",
+    "zhHans": "在……后面",
+    "zhHant": "在……後面",
+    "pos": "prep",
+    "examplePt": "A bola está atrás de uma caixa.",
+    "exampleEn": "The ball is behind a box.",
+    "exampleZhHans": "球在一个箱子后面。",
+    "exampleZhHant": "球在一個箱子後面。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0073",
+    "legacyIds": [
+      "m1-ate-logo"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "até logo",
+    "english": "see you later",
+    "zhHans": "稍后见",
+    "zhHant": "稍後見",
+    "examplePt": "Até logo, Maria.",
+    "exampleEn": "See you later, Maria.",
+    "exampleZhHans": "待会儿见，Maria。",
+    "exampleZhHant": "待會兒見，Maria。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0047",
+    "legacyIds": [
+      "m1-domingo"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "domingo",
+    "english": "Sunday",
+    "zhHans": "星期日",
+    "zhHant": "星期日",
+    "examplePt": "Descanso ao domingo.",
+    "exampleEn": "I rest on Sundays.",
+    "exampleZhHans": "我每周日休息。",
+    "exampleZhHant": "我每週日休息。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0060",
+    "legacyIds": [
+      "m1-familia"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "a família",
+    "english": "family",
+    "zhHans": "家庭",
+    "zhHant": "家庭",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A minha família mora em Portugal.",
+    "exampleEn": "My family lives in Portugal.",
+    "exampleZhHans": "我的家人住在葡萄牙。",
+    "exampleZhHant": "我的家人住在葡萄牙。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1436",
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "estudar",
+    "english": "to study",
+    "zhHans": "学习；读书",
+    "zhHant": "學習；讀書",
+    "pos": "verb",
+    "examplePt": "Gosto de estudar na biblioteca.",
+    "exampleEn": "I like to study in the library.",
+    "exampleZhHans": "我喜欢在图书馆学习。",
+    "exampleZhHant": "我喜歡在圖書館讀書。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1344",
+    "modulo": "Módulo 1",
+    "theme": "Mobiliário",
+    "portuguese": "a cama",
+    "english": "bed",
+    "zhHans": "床",
+    "zhHant": "床",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A cama fica junto à janela.",
+    "exampleEn": "The bed is by the window.",
+    "exampleZhHans": "床在窗边。",
+    "exampleZhHant": "床在窗邊。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1447",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "dezanove",
+    "english": "nineteen",
+    "zhHans": "十九",
+    "zhHant": "十九",
+    "pos": "num",
+    "examplePt": "Temos dezanove dias de férias.",
+    "exampleEn": "We have nineteen days of holiday.",
+    "exampleZhHans": "我们有十九天假期。",
+    "exampleZhHant": "我們有十九天假期。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0080",
+    "legacyIds": [
+      "m1-casa-banho"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Casa",
+    "portuguese": "a casa de banho",
+    "english": "bathroom",
+    "zhHans": "浴室",
+    "zhHant": "浴室",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A casa de banho fica perto do quarto.",
+    "exampleEn": "The bathroom is near the bedroom.",
+    "exampleZhHans": "浴室在卧室附近。",
+    "exampleZhHant": "浴室在臥室附近。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1444",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "dezasseis",
+    "english": "sixteen",
+    "zhHans": "十六",
+    "zhHant": "十六",
+    "pos": "num",
+    "examplePt": "Há dezasseis alunos na turma.",
+    "exampleEn": "There are sixteen students in the class.",
+    "exampleZhHans": "班里有十六名学生。",
+    "exampleZhHant": "班上有十六名學生。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1350",
+    "modulo": "Módulo 1",
+    "theme": "Partes da casa",
+    "portuguese": "a janela",
+    "english": "window",
+    "zhHans": "窗户",
+    "zhHant": "窗戶",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Abro a janela todas as manhãs.",
+    "exampleEn": "I open the window every morning.",
+    "exampleZhHans": "我每天早上都开窗。",
+    "exampleZhHant": "我每天早上都開窗。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0049",
+    "legacyIds": [
+      "m1-fevereiro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "fevereiro",
+    "english": "February",
+    "zhHans": "二月",
+    "zhHant": "二月",
+    "examplePt": "Cheguei a Portugal em fevereiro.",
+    "exampleEn": "I arrived in Portugal in February.",
+    "exampleZhHans": "我在二月来到葡萄牙。",
+    "exampleZhHant": "我在二月來到葡萄牙。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1510",
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "a pessoa",
+    "english": "person",
+    "zhHans": "人",
+    "zhHant": "人",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A pessoa à minha frente é a minha irmã mais velha.",
+    "exampleEn": "The person in front of me is my older sister.",
+    "exampleZhHans": "我前面那个人是我姐姐。",
+    "exampleZhHant": "我前面那個人是我姊姊。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0070",
+    "legacyIds": [
+      "m1-boa-noite"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "boa noite",
+    "english": "good evening; good night",
+    "zhHans": "晚上好/晚安",
+    "zhHant": "晚上好/晚安",
+    "examplePt": "Boa noite, Sr. Costa.",
+    "exampleEn": "Good evening, Mr. Costa.",
+    "exampleZhHans": "晚上好，Costa 先生。",
+    "exampleZhHant": "晚上好，Costa 先生。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1435",
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "falar",
+    "english": "to speak",
+    "zhHans": "说；讲",
+    "zhHant": "說；講",
+    "pos": "verb",
+    "examplePt": "Já consigo falar um pouco de português.",
+    "exampleEn": "I can already speak a little Portuguese.",
+    "exampleZhHans": "我已经会说一点葡萄牙语了。",
+    "exampleZhHant": "我已經會說一點葡萄牙語了。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1445",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "dezassete",
+    "english": "seventeen",
+    "zhHans": "十七",
+    "zhHant": "十七",
+    "pos": "num",
+    "examplePt": "O Pedro tem dezassete anos.",
+    "exampleEn": "Pedro is seventeen years old.",
+    "exampleZhHans": "佩德罗十七岁。",
+    "exampleZhHant": "佩德羅十七歲。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0013",
+    "legacyIds": [
+      "m1-divorciado"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Estado civil",
+    "portuguese": "divorciado(a)",
+    "english": "divorced",
+    "zhHans": "离婚的",
+    "zhHant": "離婚的",
+    "examplePt": "Ele é divorciado. Ela é divorciada.",
+    "exampleEn": "He is divorced. She is divorced.",
+    "exampleZhHans": "他离婚了。她离婚了。",
+    "exampleZhHant": "他離婚了。她離婚了。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1452",
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "a irmã",
+    "english": "sister",
+    "zhHans": "姐妹；姐姐或妹妹",
+    "zhHant": "姊妹；姊姊或妹妹",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A minha irmã mais velha trabalha no Porto.",
+    "exampleEn": "My older sister works in Porto.",
+    "exampleZhHans": "我姐姐在波尔图工作。",
+    "exampleZhHant": "我姊姊在波多工作。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0015",
+    "legacyIds": [
+      "m1-morada"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Morada",
+    "portuguese": "a morada",
+    "english": "address",
+    "zhHans": "地址/住址",
+    "zhHant": "地址/住址",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Qual é a sua morada?",
+    "exampleEn": "What is your address?",
+    "exampleZhHans": "您的住址是什么？",
+    "exampleZhHant": "您的住址是什麼？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1513",
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "hoje",
+    "english": "today",
+    "zhHans": "今天",
+    "zhHant": "今天",
+    "pos": "adv",
+    "examplePt": "Hoje é segunda-feira.",
+    "exampleEn": "Today is Monday.",
+    "exampleZhHans": "今天是星期一。",
+    "exampleZhHant": "今天是星期一。",
+    "source": "pdf"
+  },
+  {
     "id": "az-0084",
     "legacyIds": [
       "m1-aluga-se"
@@ -2522,6 +841,671 @@ export const vocabulary: VocabularyEntry[] = [
     "exampleEn": "Apartment for rent.",
     "exampleZhHans": "公寓出租。",
     "exampleZhHant": "公寓出租。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1446",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "dezoito",
+    "english": "eighteen",
+    "zhHans": "十八",
+    "zhHant": "十八",
+    "pos": "num",
+    "examplePt": "Comprei dezoito maçãs para a festa.",
+    "exampleEn": "I bought eighteen apples for the party.",
+    "exampleZhHans": "我为聚会买了十八个苹果。",
+    "exampleZhHant": "我為聚會買了十八顆蘋果。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1516",
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "mas",
+    "english": "but",
+    "zhHans": "但是",
+    "zhHant": "但是",
+    "pos": "other",
+    "examplePt": "Moro em Lisboa, mas trabalho em Almada.",
+    "exampleEn": "I live in Lisbon, but I work in Almada.",
+    "exampleZhHans": "我住在里斯本，但在阿尔马达工作。",
+    "exampleZhHant": "我住在里斯本，但在阿爾馬達工作。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1456",
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "a profissão",
+    "english": "occupation; profession",
+    "zhHans": "职业",
+    "zhHant": "職業",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Escreva aqui a profissão, por favor.",
+    "exampleEn": "Please write your occupation here.",
+    "exampleZhHans": "请在这里写下您的职业。",
+    "exampleZhHant": "請在這裡填寫您的職業。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1362",
+    "modulo": "Módulo 1",
+    "theme": "Localização",
+    "portuguese": "debaixo de",
+    "english": "under",
+    "zhHans": "在……下面",
+    "zhHant": "在……下面",
+    "pos": "prep",
+    "examplePt": "O gato dorme debaixo de uma cadeira.",
+    "exampleEn": "The cat sleeps under a chair.",
+    "exampleZhHans": "猫在一把椅子下面睡觉。",
+    "exampleZhHant": "貓在一把椅子下面睡覺。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0069",
+    "legacyIds": [
+      "m1-boa-tarde"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "boa tarde",
+    "english": "good afternoon",
+    "zhHans": "下午好",
+    "zhHant": "午安",
+    "examplePt": "Boa tarde, D. Ana.",
+    "exampleEn": "Good afternoon, Ms. Ana.",
+    "exampleZhHans": "下午好，Ana 女士。",
+    "exampleZhHant": "午安，Ana 女士。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0026",
+    "legacyIds": [
+      "m1-dois"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "dois",
+    "english": "two",
+    "zhHans": "二",
+    "zhHant": "二",
+    "examplePt": "Há dois bancos nesta rua.",
+    "exampleEn": "There are two banks on this street.",
+    "exampleZhHans": "这条街上有两家银行。",
+    "exampleZhHant": "這條街上有兩家銀行。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0048",
+    "legacyIds": [
+      "m1-janeiro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "janeiro",
+    "english": "January",
+    "zhHans": "一月",
+    "zhHant": "一月",
+    "examplePt": "Nasci em janeiro.",
+    "exampleEn": "I was born in January.",
+    "exampleZhHans": "我出生于一月。",
+    "exampleZhHant": "我出生於一月。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1342",
+    "modulo": "Módulo 1",
+    "theme": "Divisões da casa",
+    "portuguese": "a varanda",
+    "english": "balcony",
+    "zhHans": "阳台",
+    "zhHant": "陽台",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A varanda fica ao lado da cozinha.",
+    "exampleEn": "The balcony is next to the kitchen.",
+    "exampleZhHans": "阳台在厨房旁边。",
+    "exampleZhHant": "陽台在廚房旁邊。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0064",
+    "legacyIds": [
+      "m1-mae"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "a mãe",
+    "english": "mother",
+    "zhHans": "母亲",
+    "zhHant": "母親",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A minha mãe está bem.",
+    "exampleEn": "My mother is well.",
+    "exampleZhHans": "我的母亲很好。",
+    "exampleZhHant": "我的母親很好。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0089",
+    "legacyIds": [
+      "m1-morar"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "morar",
+    "english": "to live",
+    "zhHans": "居住",
+    "zhHant": "居住",
+    "examplePt": "Moro em Odivelas.",
+    "exampleEn": "I live in Odivelas.",
+    "exampleZhHans": "我住在 Odivelas。",
+    "exampleZhHant": "我住在 Odivelas。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1348",
+    "modulo": "Módulo 1",
+    "theme": "Mobiliário",
+    "portuguese": "a mesa",
+    "english": "table",
+    "zhHans": "桌子",
+    "zhHant": "桌子",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A mesa fica no centro da sala.",
+    "exampleEn": "The table is in the middle of the room.",
+    "exampleZhHans": "桌子在房间中央。",
+    "exampleZhHant": "桌子在房間中央。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1440",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "doze",
+    "english": "twelve",
+    "zhHans": "十二",
+    "zhHant": "十二",
+    "pos": "num",
+    "examplePt": "A caixa tem doze lápis.",
+    "exampleEn": "There are twelve pencils in the box.",
+    "exampleZhHans": "盒子里有十二支铅笔。",
+    "exampleZhHant": "盒子裡有十二支鉛筆。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0022",
+    "legacyIds": [
+      "m1-motorista"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Profissões",
+    "portuguese": "motorista",
+    "english": "driver",
+    "zhHans": "司机",
+    "zhHant": "司機",
+    "examplePt": "O motorista conduz o autocarro.",
+    "exampleEn": "The driver drives the bus.",
+    "exampleZhHans": "司机驾驶公共汽车。",
+    "exampleZhHant": "司機駕駛巴士。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0054",
+    "legacyIds": [
+      "m1-julho"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "julho",
+    "english": "July",
+    "zhHans": "七月",
+    "zhHant": "七月",
+    "examplePt": "Vamos de férias em julho.",
+    "exampleEn": "We go on holiday in July.",
+    "exampleZhHans": "我们在七月去度假。",
+    "exampleZhHant": "我們在七月去度假。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1457",
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "colega",
+    "english": "colleague; classmate",
+    "zhHans": "同事；同学",
+    "zhHant": "同事；同學",
+    "pos": "noun",
+    "examplePt": "Ela é minha colega na aula de português.",
+    "exampleEn": "She is my classmate in Portuguese class.",
+    "exampleZhHans": "她是我葡萄牙语课上的同学。",
+    "exampleZhHant": "她是我葡萄牙語課上的同學。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0068",
+    "legacyIds": [
+      "m1-bom-dia"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "bom dia",
+    "english": "good morning",
+    "zhHans": "早上好",
+    "zhHant": "早安",
+    "examplePt": "Bom dia, Sr. Santos.",
+    "exampleEn": "Good morning, Mr. Santos.",
+    "exampleZhHans": "早上好，Santos 先生。",
+    "exampleZhHant": "早安，Santos 先生。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0040",
+    "legacyIds": [
+      "m1-mil"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "mil",
+    "english": "one thousand",
+    "zhHans": "一千",
+    "zhHant": "一千",
+    "examplePt": "Mil pessoas vivem nesta vila.",
+    "exampleEn": "A thousand people live in this town.",
+    "exampleZhHans": "这座小镇住着一千人。",
+    "exampleZhHant": "這座小鎮住著一千人。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0093",
+    "legacyIds": [
+      "m1-onde"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "onde",
+    "english": "where",
+    "zhHans": "在哪里",
+    "zhHant": "在哪裡",
+    "examplePt": "Onde mora?",
+    "exampleEn": "Where do you live?",
+    "exampleZhHans": "您住在哪里？",
+    "exampleZhHant": "您住在哪裡？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0081",
+    "legacyIds": [
+      "m1-cozinha"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Casa",
+    "portuguese": "a cozinha",
+    "english": "kitchen",
+    "zhHans": "厨房",
+    "zhHant": "廚房",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Tomo o pequeno-almoço na cozinha.",
+    "exampleEn": "I have breakfast in the kitchen.",
+    "exampleZhHans": "我在厨房吃早餐。",
+    "exampleZhHant": "我在廚房吃早餐。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0033",
+    "legacyIds": [
+      "m1-nove"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "nove",
+    "english": "nine",
+    "zhHans": "九",
+    "zhHant": "九",
+    "examplePt": "A aula começa às nove.",
+    "exampleEn": "The class starts at nine.",
+    "exampleZhHans": "课程九点开始。",
+    "exampleZhHant": "課程九點開始。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1353",
+    "modulo": "Módulo 1",
+    "theme": "Partes da casa",
+    "portuguese": "a porta",
+    "english": "door",
+    "zhHans": "门",
+    "zhHant": "門",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "Fecha a porta, por favor.",
+    "exampleEn": "Please close the door.",
+    "exampleZhHans": "请关门。",
+    "exampleZhHant": "請關門。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0053",
+    "legacyIds": [
+      "m1-junho"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "junho",
+    "english": "June",
+    "zhHans": "六月",
+    "zhHant": "六月",
+    "examplePt": "As aulas acabam em junho.",
+    "exampleEn": "Classes end in June.",
+    "exampleZhHans": "课程在六月结束。",
+    "exampleZhHant": "課程在六月結束。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0063",
+    "legacyIds": [
+      "m1-mulher"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "a mulher",
+    "english": "wife or woman",
+    "zhHans": "妻子或女人",
+    "zhHant": "妻子或女人",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A minha mulher mora em Portugal.",
+    "exampleEn": "My wife lives in Portugal.",
+    "exampleZhHans": "我的妻子住在葡萄牙。",
+    "exampleZhHant": "我的妻子住在葡萄牙。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0010",
+    "legacyIds": [
+      "m1-feminino"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "feminino",
+    "english": "female",
+    "zhHans": "女性",
+    "zhHant": "女性",
+    "examplePt": "A Olga é do sexo feminino.",
+    "exampleEn": "Olga is female.",
+    "exampleZhHans": "Olga 是女性。",
+    "exampleZhHant": "Olga 是女性。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1366",
+    "modulo": "Módulo 1",
+    "theme": "Localização",
+    "portuguese": "dentro de",
+    "english": "inside",
+    "zhHans": "在……里面",
+    "zhHant": "在……裡面",
+    "pos": "prep",
+    "examplePt": "As chaves estão dentro de uma caixa.",
+    "exampleEn": "The keys are inside a box.",
+    "exampleZhHans": "钥匙在一个盒子里。",
+    "exampleZhHant": "鑰匙在一個盒子裡。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0072",
+    "legacyIds": [
+      "m1-como-esta"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "como está?",
+    "english": "how are you?",
+    "zhHans": "你好吗？",
+    "zhHant": "你好嗎？",
+    "examplePt": "Como está, D. Marina?",
+    "exampleEn": "How are you, Ms. Marina?",
+    "exampleZhHans": "您好吗，Marina 女士？",
+    "exampleZhHant": "您好嗎，Marina 女士？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1451",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "noventa",
+    "english": "ninety",
+    "zhHans": "九十",
+    "zhHant": "九十",
+    "pos": "num",
+    "examplePt": "O filme dura noventa minutos.",
+    "exampleEn": "The film lasts ninety minutes.",
+    "exampleZhHans": "这部电影时长九十分钟。",
+    "exampleZhHant": "這部電影片長九十分鐘。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1515",
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "porque",
+    "english": "because",
+    "zhHans": "因为",
+    "zhHant": "因為",
+    "pos": "other",
+    "examplePt": "Estou em casa porque está a chover.",
+    "exampleEn": "I'm at home because it's raining.",
+    "exampleZhHans": "因为下雨，我待在家里。",
+    "exampleZhHant": "因為下雨，我待在家裡。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0052",
+    "legacyIds": [
+      "m1-maio"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "maio",
+    "english": "May",
+    "zhHans": "五月",
+    "zhHant": "五月",
+    "examplePt": "A nossa filha nasceu em maio.",
+    "exampleEn": "Our daughter was born in May.",
+    "exampleZhHans": "我们的女儿在五月出生。",
+    "exampleZhHant": "我們的女兒在五月出生。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1450",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "oitenta",
+    "english": "eighty",
+    "zhHans": "八十",
+    "zhHant": "八十",
+    "pos": "num",
+    "examplePt": "O meu pai tem oitenta anos.",
+    "exampleEn": "My father is eighty years old.",
+    "exampleZhHans": "我父亲八十岁了。",
+    "exampleZhHant": "我父親八十歲了。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0018",
+    "legacyIds": [
+      "m1-telemovel"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Contactos",
+    "portuguese": "o telemóvel",
+    "english": "mobile phone",
+    "zhHans": "手机/移动电话",
+    "zhHant": "手機/行動電話",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O meu telemóvel é novo.",
+    "exampleEn": "My mobile phone is new.",
+    "exampleZhHans": "我的手机是新的。",
+    "exampleZhHant": "我的手機是新的。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0011",
+    "legacyIds": [
+      "m1-solteiro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Estado civil",
+    "portuguese": "solteiro(a)",
+    "english": "single",
+    "zhHans": "单身的",
+    "zhHant": "單身的",
+    "examplePt": "O Ahmed é solteiro. A Olga é solteira.",
+    "exampleEn": "Ahmed is single. Olga is single.",
+    "exampleZhHans": "Ahmed 是单身。Olga 是单身。",
+    "exampleZhHant": "Ahmed 是單身。Olga 是單身。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0062",
+    "legacyIds": [
+      "m1-filho"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "filho(a)",
+    "english": "child; son or daughter",
+    "zhHans": "孩子/子女",
+    "zhHant": "孩子/子女",
+    "examplePt": "O meu filho estuda. A minha filha estuda.",
+    "exampleEn": "My son studies. My daughter studies.",
+    "exampleZhHans": "我的儿子在学习。我的女儿在学习。",
+    "exampleZhHant": "我的兒子在學習。我的女兒在學習。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0092",
+    "legacyIds": [
+      "m1-qual"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "qual",
+    "english": "which; what",
+    "zhHans": "哪一个/什么",
+    "zhHant": "哪一個/什麼",
+    "examplePt": "Qual é a sua morada?",
+    "exampleEn": "What is your address?",
+    "exampleZhHans": "您的住址是什么？",
+    "exampleZhHant": "您的住址是什麼？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0009",
+    "legacyIds": [
+      "m1-masculino"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "masculino",
+    "english": "male",
+    "zhHans": "男性",
+    "zhHant": "男性",
+    "examplePt": "O Ahmed é do sexo masculino.",
+    "exampleEn": "Ahmed is male.",
+    "exampleZhHans": "Ahmed 是男性。",
+    "exampleZhHant": "Ahmed 是男性。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1345",
+    "modulo": "Módulo 1",
+    "theme": "Mobiliário",
+    "portuguese": "o armário",
+    "english": "cupboard",
+    "zhHans": "柜子",
+    "zhHant": "櫃子",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O armário da cozinha está cheio.",
+    "exampleEn": "The kitchen cupboard is full.",
+    "exampleZhHans": "厨房的柜子装满了。",
+    "exampleZhHant": "廚房的櫃子裝滿了。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0020",
+    "legacyIds": [
+      "m1-rua"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Morada",
+    "portuguese": "a rua",
+    "english": "street",
+    "zhHans": "街道",
+    "zhHant": "街道",
+    "pos": "noun",
+    "gender": "f",
+    "examplePt": "A rua tem um supermercado.",
+    "exampleEn": "The street has a supermarket.",
+    "exampleZhHans": "这条街有一家超市。",
+    "exampleZhHant": "這條街有一家超市。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0032",
+    "legacyIds": [
+      "m1-oito"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "oito",
+    "english": "eight",
+    "zhHans": "八",
+    "zhHant": "八",
+    "examplePt": "A loja abre às oito.",
+    "exampleEn": "The shop opens at eight.",
+    "exampleZhHans": "商店八点开门。",
+    "exampleZhHant": "商店八點開門。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1432",
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "de nada",
+    "english": "you're welcome",
+    "zhHans": "不客气",
+    "zhHant": "不客氣",
+    "pos": "expr",
+    "examplePt": "De nada, Ana. Até amanhã!",
+    "exampleEn": "You're welcome, Ana. See you tomorrow!",
+    "exampleZhHans": "不客气，安娜。明天见！",
+    "exampleZhHant": "不客氣，安娜。明天見！",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0050",
+    "legacyIds": [
+      "m1-marco"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "março",
+    "english": "March",
+    "zhHans": "三月",
+    "zhHant": "三月",
+    "examplePt": "O nosso aniversário é em março.",
+    "exampleEn": "Our anniversary is in March.",
+    "exampleZhHans": "我们的纪念日在三月。",
+    "exampleZhHant": "我們的紀念日在三月。",
     "source": "pdf"
   },
   {
@@ -2544,6 +1528,578 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
+    "id": "az-1439",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "onze",
+    "english": "eleven",
+    "zhHans": "十一",
+    "zhHant": "十一",
+    "pos": "num",
+    "examplePt": "O autocarro chega às onze da manhã.",
+    "exampleEn": "The bus arrives at eleven in the morning.",
+    "exampleZhHans": "公交车上午十一点到。",
+    "exampleZhHant": "公車上午十一點到。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0058",
+    "legacyIds": [
+      "m1-novembro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "novembro",
+    "english": "November",
+    "zhHans": "十一月",
+    "zhHant": "十一月",
+    "examplePt": "Tenho uma consulta em novembro.",
+    "exampleEn": "I have an appointment in November.",
+    "exampleZhHans": "我在十一月有个预约。",
+    "exampleZhHant": "我在十一月有個預約。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1514",
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "quando",
+    "english": "when",
+    "zhHans": "什么时候",
+    "zhHant": "什麼時候",
+    "pos": "adv",
+    "examplePt": "Quando é o teu aniversário?",
+    "exampleEn": "When is your birthday?",
+    "exampleZhHans": "你的生日是什么时候？",
+    "exampleZhHant": "你的生日是什麼時候？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0037",
+    "legacyIds": [
+      "m1-quarenta"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "quarenta",
+    "english": "forty",
+    "zhHans": "四十",
+    "zhHant": "四十",
+    "examplePt": "A minha mãe tem quarenta anos.",
+    "exampleEn": "My mother is forty years old.",
+    "exampleZhHans": "我母亲四十岁。",
+    "exampleZhHant": "我母親四十歲。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0002",
+    "legacyIds": [
+      "m1-apelido"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "o apelido",
+    "english": "surname",
+    "zhHans": "姓",
+    "zhHant": "姓",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "Qual é o seu apelido?",
+    "exampleEn": "What is your surname?",
+    "exampleZhHans": "您的姓是什么？",
+    "exampleZhHant": "您的姓是什麼？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1361",
+    "modulo": "Módulo 1",
+    "theme": "Localização",
+    "portuguese": "em cima de",
+    "english": "on top of",
+    "zhHans": "在……上面",
+    "zhHant": "在……上面",
+    "pos": "prep",
+    "examplePt": "Pus os livros em cima de uma cadeira.",
+    "exampleEn": "I put the books on a chair.",
+    "exampleZhHans": "我把书放在一把椅子上。",
+    "exampleZhHant": "我把書放在一把椅子上。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1433",
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "desculpe",
+    "english": "excuse me; sorry",
+    "zhHans": "打扰一下；对不起",
+    "zhHant": "打擾一下；對不起",
+    "pos": "expr",
+    "examplePt": "Desculpe, onde fica a farmácia?",
+    "exampleEn": "Excuse me, where is the pharmacy?",
+    "exampleZhHans": "打扰一下，请问药店在哪里？",
+    "exampleZhHant": "打擾一下，請問藥局在哪裡？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1453",
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "o avô",
+    "english": "grandfather",
+    "zhHans": "祖父；外祖父",
+    "zhHant": "祖父；外祖父",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O avô paterno da Ana mora perto da escola.",
+    "exampleEn": "Ana’s paternal grandfather lives near the school.",
+    "exampleZhHans": "安娜的爷爷住在学校附近。",
+    "exampleZhHant": "安娜的爺爺住在學校附近。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0078",
+    "legacyIds": [
+      "m1-andar"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Casa",
+    "portuguese": "o andar",
+    "english": "floor",
+    "zhHans": "楼层",
+    "zhHant": "樓層",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "Moro no segundo andar.",
+    "exampleEn": "I live on the second floor.",
+    "exampleZhHans": "我住在二楼。",
+    "exampleZhHant": "我住在二樓。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0028",
+    "legacyIds": [
+      "m1-quatro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "quatro",
+    "english": "four",
+    "zhHans": "四",
+    "zhHant": "四",
+    "examplePt": "Há quatro cadeiras à mesa.",
+    "exampleEn": "There are four chairs at the table.",
+    "exampleZhHans": "桌边有四把椅子。",
+    "exampleZhHant": "桌邊有四把椅子。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1192",
+    "legacyIds": [
+      "situacao-as-escadas"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Partes da casa",
+    "portuguese": "as escadas",
+    "english": "stairs",
+    "zhHans": "楼梯",
+    "zhHant": "樓梯",
+    "pos": "noun",
+    "gender": "f-pl",
+    "examplePt": "As escadas ficam ao lado do elevador.",
+    "exampleEn": "The stairs are next to the elevator.",
+    "exampleZhHans": "楼梯在电梯旁边。",
+    "exampleZhHant": "樓梯在電梯旁邊。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0057",
+    "legacyIds": [
+      "m1-outubro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "outubro",
+    "english": "October",
+    "zhHans": "十月",
+    "zhHant": "十月",
+    "examplePt": "O meu filho faz anos em outubro.",
+    "exampleEn": "My son's birthday is in October.",
+    "exampleZhHans": "我儿子的生日在十月。",
+    "exampleZhHant": "我兒子的生日在十月。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0096",
+    "legacyIds": [
+      "m1-quantos"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "quantos",
+    "english": "how many",
+    "zhHans": "多少",
+    "zhHant": "多少",
+    "examplePt": "Quantos filhos tem?",
+    "exampleEn": "How many children do you have?",
+    "exampleZhHans": "您有几个孩子？",
+    "exampleZhHant": "您有幾個孩子？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1443",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "quinze",
+    "english": "fifteen",
+    "zhHans": "十五",
+    "zhHant": "十五",
+    "pos": "num",
+    "examplePt": "O bilhete custa quinze euros.",
+    "exampleEn": "The ticket costs fifteen euros.",
+    "exampleZhHans": "票价是十五欧元。",
+    "exampleZhHant": "票價是十五歐元。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0008",
+    "legacyIds": [
+      "m1-estado-civil"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "o estado civil",
+    "english": "marital status",
+    "zhHans": "婚姻状况",
+    "zhHant": "婚姻狀況",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "Qual é o seu estado civil?",
+    "exampleEn": "What is your marital status?",
+    "exampleZhHans": "您的婚姻状况是什么？",
+    "exampleZhHant": "您的婚姻狀況是什麼？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0076",
+    "legacyIds": [
+      "m1-muito-prazer"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "muito prazer",
+    "english": "pleased to meet you",
+    "zhHans": "幸会",
+    "zhHant": "幸會",
+    "examplePt": "Olá Iona, muito prazer.",
+    "exampleEn": "Hello Iona, pleased to meet you.",
+    "exampleZhHans": "你好，Iona，很高兴认识你。",
+    "exampleZhHant": "你好，Iona，很高興認識你。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0043",
+    "legacyIds": [
+      "m1-quarta-feira"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "quarta-feira",
+    "english": "Wednesday",
+    "zhHans": "周三",
+    "zhHant": "週三",
+    "examplePt": "A consulta é na quarta-feira.",
+    "exampleEn": "The appointment is on Wednesday.",
+    "exampleZhHans": "预约在星期三。",
+    "exampleZhHant": "預約在星期三。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1343",
+    "modulo": "Módulo 1",
+    "theme": "Divisões da casa",
+    "portuguese": "o corredor",
+    "english": "hallway",
+    "zhHans": "走廊",
+    "zhHant": "走廊",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O corredor liga a sala aos quartos.",
+    "exampleEn": "The hallway connects the living room to the bedrooms.",
+    "exampleZhHans": "走廊连接客厅和卧室。",
+    "exampleZhHant": "走廊連接客廳和臥室。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1512",
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "o bebé",
+    "english": "baby",
+    "zhHans": "婴儿",
+    "zhHant": "嬰兒",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O bebé está a dormir no quarto.",
+    "exampleEn": "The baby is sleeping in the bedroom.",
+    "exampleZhHans": "婴儿正在卧室里睡觉。",
+    "exampleZhHant": "嬰兒正在臥室裡睡覺。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0095",
+    "legacyIds": [
+      "m1-que"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "que",
+    "english": "what",
+    "zhHans": "什么/哪一个",
+    "zhHant": "什麼/哪一個",
+    "examplePt": "Que trabalho faz?",
+    "exampleEn": "What work do you do?",
+    "exampleZhHans": "您做什么工作？",
+    "exampleZhHant": "您做什麼工作？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1346",
+    "modulo": "Módulo 1",
+    "theme": "Mobiliário",
+    "portuguese": "o candeeiro",
+    "english": "lamp",
+    "zhHans": "灯具",
+    "zhHant": "燈具",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O candeeiro está em cima da mesa.",
+    "exampleEn": "The lamp is on the table.",
+    "exampleZhHans": "灯放在桌子上。",
+    "exampleZhHant": "燈放在桌子上。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0030",
+    "legacyIds": [
+      "m1-seis"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "seis",
+    "english": "six",
+    "zhHans": "六",
+    "zhHant": "六",
+    "examplePt": "Acordo às seis.",
+    "exampleEn": "I wake up at six.",
+    "exampleZhHans": "我六点醒来。",
+    "exampleZhHant": "我六點醒來。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0023",
+    "legacyIds": [
+      "m1-professor"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Profissões",
+    "portuguese": "professor(a)",
+    "english": "teacher",
+    "zhHans": "老师",
+    "zhHant": "老師",
+    "examplePt": "O professor ensina Português. A professora ensina Português.",
+    "exampleEn": "The male teacher teaches Portuguese. The female teacher teaches Portuguese.",
+    "exampleZhHans": "男老师教葡萄牙语。女老师教葡萄牙语。",
+    "exampleZhHant": "男老師教葡萄牙語。女老師教葡萄牙語。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1448",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "sessenta",
+    "english": "sixty",
+    "zhHans": "六十",
+    "zhHant": "六十",
+    "pos": "num",
+    "examplePt": "Uma hora tem sessenta minutos.",
+    "exampleEn": "An hour has sixty minutes.",
+    "exampleZhHans": "一小时有六十分钟。",
+    "exampleZhHant": "一小時有六十分鐘。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0044",
+    "legacyIds": [
+      "m1-quinta-feira"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "quinta-feira",
+    "english": "Thursday",
+    "zhHans": "周四",
+    "zhHant": "週四",
+    "examplePt": "Trabalho em casa à quinta-feira.",
+    "exampleEn": "I work from home on Thursdays.",
+    "exampleZhHans": "我每周四在家工作。",
+    "exampleZhHant": "我每週四在家工作。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0005",
+    "legacyIds": [
+      "m1-local-nascimento"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "o local de nascimento",
+    "english": "place of birth",
+    "zhHans": "出生地",
+    "zhHant": "出生地",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O local de nascimento é Islamabad.",
+    "exampleEn": "The place of birth is Islamabad.",
+    "exampleZhHans": "出生地是 Islamabad。",
+    "exampleZhHant": "出生地是 Islamabad。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1364",
+    "modulo": "Módulo 1",
+    "theme": "Localização",
+    "portuguese": "em frente de",
+    "english": "in front of",
+    "zhHans": "在……前面",
+    "zhHant": "在……前面",
+    "pos": "prep",
+    "examplePt": "O táxi parou em frente de uma loja.",
+    "exampleEn": "The taxi stopped in front of a shop.",
+    "exampleZhHans": "出租车停在一家商店前面。",
+    "exampleZhHant": "計程車停在一家店前面。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1430",
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "obrigado(a)",
+    "english": "thank you",
+    "zhHans": "谢谢",
+    "zhHant": "謝謝",
+    "pos": "expr",
+    "examplePt": "Muito obrigado pela ajuda!",
+    "exampleEn": "Thank you very much for your help!",
+    "exampleZhHans": "非常感谢你的帮助！",
+    "exampleZhHant": "非常感謝你的幫忙！",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0091",
+    "legacyIds": [
+      "m1-quem"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "quem",
+    "english": "who",
+    "zhHans": "谁",
+    "zhHant": "誰",
+    "examplePt": "Quem é o Ahmed?",
+    "exampleEn": "Who is Ahmed?",
+    "exampleZhHans": "Ahmed 是谁？",
+    "exampleZhHant": "Ahmed 是誰？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0031",
+    "legacyIds": [
+      "m1-sete"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "sete",
+    "english": "seven",
+    "zhHans": "七",
+    "zhHant": "七",
+    "examplePt": "O autocarro chega às sete.",
+    "exampleEn": "The bus arrives at seven.",
+    "exampleZhHans": "公交车七点到。",
+    "exampleZhHant": "巴士七點到。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0014",
+    "legacyIds": [
+      "m1-viuvo"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Estado civil",
+    "portuguese": "viúvo(a)",
+    "english": "widowed",
+    "zhHans": "鳏寡/丧偶",
+    "zhHant": "鰥寡/喪偶",
+    "examplePt": "Ele é viúvo. Ela é viúva.",
+    "exampleEn": "He is a widower. She is a widow.",
+    "exampleZhHans": "他是鳏夫。她是寡妇。",
+    "exampleZhHant": "他是鰥夫。她是寡婦。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0061",
+    "legacyIds": [
+      "m1-irmao"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "o irmão",
+    "english": "brother",
+    "zhHans": "兄弟",
+    "zhHant": "兄弟",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O meu irmão chama-se José.",
+    "exampleEn": "My brother is called José.",
+    "exampleZhHans": "我的兄弟叫 José。",
+    "exampleZhHant": "我的兄弟叫 José。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0016",
+    "legacyIds": [
+      "m1-codigo-postal"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Morada",
+    "portuguese": "o código postal",
+    "english": "postal code",
+    "zhHans": "邮政编码",
+    "zhHant": "郵遞區號",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "Qual é o seu código postal?",
+    "exampleEn": "What is your postal code?",
+    "exampleZhHans": "您的邮政编码是什么？",
+    "exampleZhHant": "您的郵遞區號是什麼？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0046",
+    "legacyIds": [
+      "m1-sabado"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "sábado",
+    "english": "Saturday",
+    "zhHans": "周六",
+    "zhHant": "週六",
+    "examplePt": "Vamos ao mercado no sábado.",
+    "exampleEn": "We go to the market on Saturday.",
+    "exampleZhHans": "我们星期六去市场。",
+    "exampleZhHant": "我們星期六去市場。",
+    "source": "pdf"
+  },
+  {
     "id": "az-0083",
     "legacyIds": [
       "m1-predio"
@@ -2563,19 +2119,463 @@ export const vocabulary: VocabularyEntry[] = [
     "source": "pdf"
   },
   {
-    "id": "az-1340",
+    "id": "az-1449",
     "modulo": "Módulo 1",
-    "theme": "Tipos de habitação",
-    "portuguese": "a moradia",
-    "english": "single-family house",
-    "zhHans": "独户住宅",
-    "zhHant": "獨戶住宅",
+    "theme": "Números",
+    "portuguese": "setenta",
+    "english": "seventy",
+    "zhHans": "七十",
+    "zhHant": "七十",
+    "pos": "num",
+    "examplePt": "O saco custa setenta cêntimos.",
+    "exampleEn": "The bag costs seventy cents.",
+    "exampleZhHans": "袋子要七十欧分。",
+    "exampleZhHant": "袋子要七十歐分。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0086",
+    "legacyIds": [
+      "m1-ser"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "ser",
+    "english": "to be",
+    "zhHans": "是",
+    "zhHant": "是",
+    "examplePt": "Eu sou o Ahmed.",
+    "exampleEn": "I am Ahmed.",
+    "exampleZhHans": "我是 Ahmed。",
+    "exampleZhHant": "我是 Ahmed。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0003",
+    "legacyIds": [
+      "m1-nome-completo"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "o nome completo",
+    "english": "full name",
+    "zhHans": "姓名",
+    "zhHant": "姓名",
     "pos": "noun",
-    "gender": "f",
-    "examplePt": "A moradia tem um jardim.",
-    "exampleEn": "The single-family house has a garden.",
-    "exampleZhHans": "这栋独户住宅有一个花园。",
-    "exampleZhHant": "這棟獨戶住宅有一座花園。",
+    "gender": "m",
+    "examplePt": "Escreva o seu nome completo.",
+    "exampleEn": "Write your full name.",
+    "exampleZhHans": "请写下您的全名。",
+    "exampleZhHant": "請寫下您的全名。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0067",
+    "legacyIds": [
+      "m1-ola"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "olá",
+    "english": "hello",
+    "zhHans": "你好",
+    "zhHant": "你好",
+    "examplePt": "Olá, Joana!",
+    "exampleEn": "Hello, Joana!",
+    "exampleZhHans": "你好，Joana！",
+    "exampleZhHant": "你好，Joana！",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0079",
+    "legacyIds": [
+      "m1-quarto"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Casa",
+    "portuguese": "o quarto",
+    "english": "bedroom; room",
+    "zhHans": "房间/卧室",
+    "zhHant": "房間/臥室",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "A cozinha fica entre a sala e o quarto.",
+    "exampleEn": "The kitchen is between the living room and the bedroom.",
+    "exampleZhHans": "厨房在客厅和卧室之间。",
+    "exampleZhHant": "廚房在客廳和臥室之間。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0027",
+    "legacyIds": [
+      "m1-tres"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "três",
+    "english": "three",
+    "zhHans": "三",
+    "zhHant": "三",
+    "examplePt": "Tenho três gatos.",
+    "exampleEn": "I have three cats.",
+    "exampleZhHans": "我有三只猫。",
+    "exampleZhHant": "我有三隻貓。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1191",
+    "legacyIds": [
+      "situacao-o-elevador"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Partes da casa",
+    "portuguese": "o elevador",
+    "english": "elevator",
+    "zhHans": "电梯",
+    "zhHant": "電梯",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O elevador está avariado.",
+    "exampleEn": "The elevator is out of order.",
+    "exampleZhHans": "电梯坏了。",
+    "exampleZhHant": "電梯故障了。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0041",
+    "legacyIds": [
+      "m1-segunda-feira"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "segunda-feira",
+    "english": "Monday",
+    "zhHans": "周一",
+    "zhHant": "週一",
+    "examplePt": "A semana começa na segunda-feira.",
+    "exampleEn": "The week starts on Monday.",
+    "exampleZhHans": "一周从星期一开始。",
+    "exampleZhHant": "一週從星期一開始。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0065",
+    "legacyIds": [
+      "m1-marido"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "o marido",
+    "english": "husband",
+    "zhHans": "丈夫",
+    "zhHant": "丈夫",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O meu marido trabalha hoje.",
+    "exampleEn": "My husband works today.",
+    "exampleZhHans": "我的丈夫今天工作。",
+    "exampleZhHant": "我的丈夫今天工作。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1437",
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "soletrar",
+    "english": "to spell out (letter by letter)",
+    "zhHans": "逐个字母拼读",
+    "zhHant": "逐一拼讀字母",
+    "pos": "verb",
+    "examplePt": "Pode soletrar o seu apelido?",
+    "exampleEn": "Could you spell out your surname?",
+    "exampleZhHans": "您能逐个字母拼出您的姓氏吗？",
+    "exampleZhHant": "您能逐一拼出您姓氏的字母嗎？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1347",
+    "modulo": "Módulo 1",
+    "theme": "Mobiliário",
+    "portuguese": "o sofá",
+    "english": "sofa",
+    "zhHans": "沙发",
+    "zhHant": "沙發",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O sofá fica em frente da televisão.",
+    "exampleEn": "The sofa is in front of the TV.",
+    "exampleZhHans": "沙发在电视机前面。",
+    "exampleZhHant": "沙發在電視機前面。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1441",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "treze",
+    "english": "thirteen",
+    "zhHans": "十三",
+    "zhHant": "十三",
+    "pos": "num",
+    "examplePt": "A Marta faz treze anos em maio.",
+    "exampleEn": "Marta turns thirteen in May.",
+    "exampleZhHans": "玛尔塔五月满十三岁。",
+    "exampleZhHant": "瑪爾塔五月滿十三歲。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0056",
+    "legacyIds": [
+      "m1-setembro"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "setembro",
+    "english": "September",
+    "zhHans": "九月",
+    "zhHant": "九月",
+    "examplePt": "A escola começa em setembro.",
+    "exampleEn": "School starts in September.",
+    "exampleZhHans": "学校在九月开学。",
+    "exampleZhHant": "學校在九月開學。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0001",
+    "legacyIds": [
+      "m1-primeiro-nome"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "o primeiro nome",
+    "english": "first name",
+    "zhHans": "名",
+    "zhHant": "名",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O meu primeiro nome é Ahmed.",
+    "exampleEn": "My first name is Ahmed.",
+    "exampleZhHans": "我的名是 Ahmed。",
+    "exampleZhHant": "我的名是 Ahmed。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1367",
+    "modulo": "Módulo 1",
+    "theme": "Localização",
+    "portuguese": "entre",
+    "english": "between",
+    "zhHans": "在……之间",
+    "zhHant": "在……之間",
+    "pos": "prep",
+    "examplePt": "A cadeira está entre a mesa e a janela.",
+    "exampleEn": "The chair is between the table and the window.",
+    "exampleZhHans": "椅子在桌子和窗户之间。",
+    "exampleZhHant": "椅子在桌子和窗戶之間。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1431",
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "por favor",
+    "english": "please",
+    "zhHans": "请",
+    "zhHant": "請",
+    "pos": "expr",
+    "examplePt": "Pode falar mais devagar, por favor?",
+    "exampleEn": "Could you speak more slowly, please?",
+    "exampleZhHans": "请您说慢一点，好吗？",
+    "exampleZhHant": "請您說慢一點，好嗎？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0036",
+    "legacyIds": [
+      "m1-trinta"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "trinta",
+    "english": "thirty",
+    "zhHans": "三十",
+    "zhHant": "三十",
+    "examplePt": "Tenho trinta anos.",
+    "exampleEn": "I am thirty years old.",
+    "exampleZhHans": "我三十岁。",
+    "exampleZhHant": "我三十歲。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0088",
+    "legacyIds": [
+      "m1-ter"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "ter",
+    "english": "to have",
+    "zhHans": "拥有",
+    "zhHant": "擁有",
+    "examplePt": "Tenho 32 anos.",
+    "exampleEn": "I am 32 years old.",
+    "exampleZhHans": "我32岁。",
+    "exampleZhHant": "我32歲。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0025",
+    "legacyIds": [
+      "m1-um"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "um",
+    "english": "one",
+    "zhHans": "一",
+    "zhHant": "一",
+    "examplePt": "O meu irmão tem um cão.",
+    "exampleEn": "My brother has one dog.",
+    "exampleZhHans": "我哥哥有一只狗。",
+    "exampleZhHant": "我哥哥有一隻狗。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0045",
+    "legacyIds": [
+      "m1-sexta-feira"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "sexta-feira",
+    "english": "Friday",
+    "zhHans": "星期五",
+    "zhHant": "星期五",
+    "examplePt": "O meu filho joga futebol à sexta-feira.",
+    "exampleEn": "My son plays football on Fridays.",
+    "exampleZhHans": "我儿子每周五踢足球。",
+    "exampleZhHant": "我兒子每週五踢足球。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0066",
+    "legacyIds": [
+      "m1-pai"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Família",
+    "portuguese": "o pai",
+    "english": "father",
+    "zhHans": "父亲",
+    "zhHant": "父親",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O meu pai chama-se António.",
+    "exampleEn": "My father is called António.",
+    "exampleZhHans": "我的父亲叫 António。",
+    "exampleZhHant": "我的父親叫 António。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0007",
+    "legacyIds": [
+      "m1-sexo"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Identificação pessoal",
+    "portuguese": "o sexo",
+    "english": "sex",
+    "zhHans": "性别",
+    "zhHant": "性別",
+    "pos": "noun",
+    "gender": "m",
+    "examplePt": "O sexo é masculino.",
+    "exampleEn": "The sex is male.",
+    "exampleZhHans": "性别为男性。",
+    "exampleZhHant": "性別為男性。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0071",
+    "legacyIds": [
+      "m1-tudo-bem"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Saudações",
+    "portuguese": "tudo bem?",
+    "english": "all good?",
+    "zhHans": "都好吗？",
+    "zhHant": "都好嗎？",
+    "examplePt": "Olá, tudo bem?",
+    "exampleEn": "Hello, is everything all right?",
+    "exampleZhHans": "你好，一切都好吗？",
+    "exampleZhHant": "你好，一切都好嗎？",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0035",
+    "legacyIds": [
+      "m1-vinte"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "vinte",
+    "english": "twenty",
+    "zhHans": "二十",
+    "zhHant": "二十",
+    "examplePt": "O livro tem vinte páginas.",
+    "exampleEn": "The book has twenty pages.",
+    "exampleZhHans": "这本书有二十页。",
+    "exampleZhHant": "這本書有二十頁。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0090",
+    "legacyIds": [
+      "m1-trabalhar"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Gramática",
+    "portuguese": "trabalhar",
+    "english": "to work",
+    "zhHans": "工作",
+    "zhHant": "工作",
+    "examplePt": "Ela trabalha no supermercado.",
+    "exampleEn": "She works at the supermarket.",
+    "exampleZhHans": "她在超市工作。",
+    "exampleZhHant": "她在超市工作。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-0042",
+    "legacyIds": [
+      "m1-terca-feira"
+    ],
+    "modulo": "Módulo 1",
+    "theme": "Tempo",
+    "portuguese": "terça-feira",
+    "english": "Tuesday",
+    "zhHans": "周二",
+    "zhHant": "週二",
+    "examplePt": "Tenho aulas de português à terça-feira.",
+    "exampleEn": "I have Portuguese classes on Tuesdays.",
+    "exampleZhHans": "我每周二有葡萄牙语课。",
+    "exampleZhHant": "我每週二有葡萄牙語課。",
+    "source": "pdf"
+  },
+  {
+    "id": "az-1438",
+    "modulo": "Módulo 1",
+    "theme": "Números",
+    "portuguese": "zero",
+    "english": "zero",
+    "zhHans": "零",
+    "zhHant": "零",
+    "pos": "num",
+    "examplePt": "Hoje estão zero graus.",
+    "exampleEn": "It is zero degrees today.",
+    "exampleZhHans": "今天是零度。",
+    "exampleZhHant": "今天是零度。",
     "source": "pdf"
   },
   {

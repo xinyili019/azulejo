@@ -189,14 +189,14 @@ export function Flashcard({
       pendingExitRef.current = null;
       if (motionTimerRef.current !== null) window.clearTimeout(motionTimerRef.current);
       motionTimerRef.current = null;
-      // Replace the preview with the interactive card in the same frame.
-      resetTileMotion(tile);
+      // Keep the outgoing tile offscreen and the preview visible until React swaps the cards.
       flushSync(goingNext ? onKnown : onPrevious);
+      if (tileRef.current === tile) resetTileMotion(tile);
     };
     pendingExitRef.current = { property: transitionProperty, finish: finishExit };
     tile.dataset.swipeExiting = "true";
     showSwipePreview(tile, (goingNext ? nextEntry : previousEntry) ? target : undefined);
-    tile.style.backgroundColor = "var(--tile-surface)";
+    tile.style.backgroundColor = "var(--surface-cream)";
     // Establish the light surface before starting the tint transition.
     void tile.offsetWidth;
     if (reducedMotion) {
@@ -204,7 +204,7 @@ export function Flashcard({
     } else {
       const timing = "380ms cubic-bezier(0.25, 0.8, 0.3, 1)";
       setSlotReveal(tile, 1, timing);
-      tile.style.transition = `transform ${timing}, opacity 210ms ease-out 170ms, background-color ${timing}, scale ${timing}`;
+      tile.style.transition = `transform ${timing}, opacity 180ms ease-out 105ms, background-color ${timing}, scale ${timing}`;
       tile.style.transform = `translateX(${exitSide * 115}vw) translateZ(-140px) rotateY(${exitSide * 38}deg) rotateZ(${exitSide * 6}deg) scale(0.96)`;
     }
     tile.style.opacity = "0";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { searchEntries } from "../src/components/GlobalSearchView";
 import { getUiCopy } from "../src/lib/i18n";
-import { translateInstruction } from "../src/lib/instructionLanguages";
+import { quizCheckpointInstruction, screenshotTourInstruction, translateInstruction } from "../src/lib/instructionLanguages";
 import { translateLearningText, learningTranslations } from "../src/lib/learningTranslations";
 import { vocabulary } from "../src/data/vocabulary";
 import { situacaoVocabularyRows, situacaoDialogueLines, situacaoCheatSheetLines } from "../src/data/situacoes";
@@ -60,6 +60,10 @@ describe("instruction languages", () => {
     const locale = getUiCopy(direction).instructionLocale!;
     const tour = "If you know the word, swipe left. If you are unsure, tap the tile to check the meaning.";
     expect(translateInstruction(tour, locale)).not.toBe(tour);
+    expect(translateInstruction(screenshotTourInstruction, locale)).not.toBe(screenshotTourInstruction);
+    expect(translateInstruction(quizCheckpointInstruction, locale)).not.toBe(quizCheckpointInstruction);
+    const quizTour = "Take a quiz here or after each study session.";
+    expect(translateInstruction(quizTour, locale)).not.toBe(quizTour);
     const milestone = "Congrats! You have recognized 12 words!";
     expect(translateInstruction(milestone, locale)).not.toBe(milestone);
     expect(translateInstruction(milestone, locale)).toContain("12");

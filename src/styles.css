@@ -1648,6 +1648,7 @@ input[type="search"] {
   --slot-orn-inset: 20px;
   --flashcard-tile-width: min(100%, 776px);
   --flashcard-tile-radius: 6px;
+  --flashcard-frame-width: 8px;
   min-width: 0;
   max-width: 100%;
   display: grid;
@@ -1762,7 +1763,7 @@ input[type="search"] {
   box-sizing: border-box;
   border: 0;
   border-radius: var(--flashcard-tile-radius);
-  padding: 8px;
+  padding: var(--flashcard-frame-width);
   overflow: hidden;
   outline: 0;
   background: var(--surface-cream);
@@ -1824,7 +1825,7 @@ input[type="search"] {
 }
 
 .tile-preview > .tile-face {
-  inset: 8px;
+  inset: var(--flashcard-frame-width);
   height: auto;
   visibility: hidden;
 }
@@ -2725,11 +2726,23 @@ progress::-moz-progress-bar {
   gap: 10px;
 }
 
-.milestone-quiz-action {
-  border-color: var(--ink-navy);
-  background: transparent;
+.milestone-actions .milestone-quiz-action {
+  min-height: 44px;
+  padding-inline: 20px;
+  border: 1px solid var(--ink-navy);
+  border-radius: 999px;
+  background: var(--ink-navy);
+  color: var(--surface-cream);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ink-navy) 24%, transparent);
+}
+
+.milestone-actions .milestone-quiz-action:hover {
+  background: var(--cobalt);
+}
+
+.milestone-quiz-note {
+  margin: 0;
   color: var(--ink-navy);
-  box-shadow: none;
 }
 
 .retrieval-actions {

@@ -54,6 +54,15 @@ for (const entry of entries) {
 if (entries.length === 0) errors.push("No vocabulary entries found.");
 if (modulos.size === 0) errors.push("No modules found.");
 
+let previousTheme;
+let consecutive = 0;
+for (const { modulo, theme } of entries) {
+  if (modulo !== "Módulo 1" || !theme) continue;
+  consecutive = theme === previousTheme ? consecutive + 1 : 1;
+  if (consecutive === 7) errors.push(`Módulo 1 has more than six consecutive entries in ${theme}.`);
+  previousTheme = theme;
+}
+
 if (errors.length > 0) {
   console.error(errors.join("\n"));
   process.exit(1);

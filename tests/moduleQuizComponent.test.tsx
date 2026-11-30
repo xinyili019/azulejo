@@ -57,11 +57,14 @@ describe("ModuleQuiz audio", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /listen/i }));
     expect(play).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("list", { name: "Multiple choice answers" }).querySelector("button")!);
+    expect(play).toHaveBeenCalledTimes(2);
   });
 
-  it("locks choices, shows feedback, and waits for Next before advancing", () => {
+  it("plays the full cloze sentence as soon as a choice is selected and waits for Next", () => {
     const entries = createClozeEntries();
     const scope = createScope(entries);
+    const play = vi.mocked(window.HTMLMediaElement.prototype.play);
 
     const { container } = render(
       <ModuleQuiz
@@ -76,7 +79,12 @@ describe("ModuleQuiz audio", () => {
 
     const initialSegments = container.querySelectorAll(".module-quiz-progress-segment").length;
     const choices = screen.getAllByRole("button").filter((button) => button.closest(".module-quiz-choices"));
+    expect(play).not.toHaveBeenCalled();
     fireEvent.click(choices[0]);
+    const answer = container.querySelector(".module-quiz-choice.is-correct span")?.textContent;
+    const entry = entries.find((candidate) => candidate.portuguese === answer)!;
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(play.mock.contexts[0].src).toContain(`/audio/pt/examples/${entry.id}.m4a`);
 
     expect(choices.every((choice) => choice.hasAttribute("disabled"))).toBe(true);
     const wasCorrect = choices[0].classList.contains("is-correct");

@@ -2,6 +2,8 @@ import { learningTranslations } from "./learningTranslations";
 // Instruction translations are separate from the available vocabulary translations.
 export type InstructionLocale = "en" | "zhHans" | "zhHant" | "fr" | "es" | "bn" | "ar" | "hi" | "ur" | "uk" | "ne" | "fa" | "ru" | "it";
 const swipeTourInstruction = "If you know the word, swipe left. If you are unsure, tap the tile to check the meaning.";
+export const screenshotTourInstruction = "Tap the camera to screenshot your favourite word today.";
+export const quizCheckpointInstruction = "After the first 40 words, finish the quiz to continue.";
 const swipeTourTranslations: Partial<Record<InstructionLocale, string>> = {
   fr: "Si vous connaissez le mot, balayez vers la gauche. Sinon, touchez la tuile pour voir son sens.",
   es: "Si conoces la palabra, desliza a la izquierda. Si no estás seguro, toca la ficha para ver su significado.",
@@ -14,6 +16,34 @@ const swipeTourTranslations: Partial<Record<InstructionLocale, string>> = {
   fa: "اگر واژه را می‌دانید، به چپ بکشید. اگر مطمئن نیستید، برای دیدن معنی روی کاشی بزنید.",
   ru: "Если знаете слово, проведите влево. Если не уверены, коснитесь плитки, чтобы увидеть значение.",
   it: "Se conosci la parola, scorri a sinistra. Se non sei sicuro, tocca la tessera per vedere il significato."
+};
+const screenshotTourTranslations: Partial<Record<InstructionLocale, string>> = {
+  fr: "Touchez l’icône de l’appareil photo pour prendre une capture d’écran de votre mot préféré du jour.",
+  es: "Toca el icono de la cámara para hacer una captura de tu palabra favorita de hoy.",
+  bn: "আজকের প্রিয় শব্দটির স্ক্রিনশট নিতে ক্যামেরা আইকনে ট্যাপ করুন।",
+  ar: "اضغط على أيقونة الكاميرا لأخذ لقطة شاشة لكلمتك المفضلة اليوم.",
+  hi: "आज के अपने पसंदीदा शब्द का स्क्रीनशॉट लेने के लिए कैमरा आइकन पर टैप करें।",
+  ur: "آج کے اپنے پسندیدہ لفظ کا اسکرین شاٹ لینے کے لیے کیمرے کے آئیکن پر ٹیپ کریں۔",
+  uk: "Торкніться значка камери, щоб зробити знімок екрана з улюбленим словом дня.",
+  ne: "आजको आफ्नो मनपर्ने शब्दको स्क्रिनसट लिन क्यामेराको आइकनमा ट्याप गर्नुहोस्।",
+  fa: "برای گرفتن اسکرین‌شات از واژهٔ محبوب امروزتان، روی نماد دوربین بزنید.",
+  ru: "Нажмите на значок камеры, чтобы сделать снимок экрана с любимым словом дня.",
+  it: "Tocca l’icona della fotocamera per fare uno screenshot della tua parola preferita di oggi."
+};
+const quizCheckpointTranslations: Partial<Record<InstructionLocale, string>> = {
+  zhHans: "学完前 40 个词后，必须完成小测验才能继续。",
+  zhHant: "學完前 40 個單字後，必須完成小測驗才能繼續。",
+  fr: "Après les 40 premiers mots, terminez le quiz pour continuer.",
+  es: "Después de las primeras 40 palabras, termina la prueba para continuar.",
+  bn: "প্রথম ৪০টি শব্দ শেখার পর এগিয়ে যেতে কুইজটি শেষ করুন।",
+  ar: "بعد أول ٤٠ كلمة، أكمل الاختبار للمتابعة.",
+  hi: "पहले 40 शब्दों के बाद आगे बढ़ने के लिए क्विज़ पूरा करें।",
+  ur: "پہلے 40 الفاظ کے بعد آگے بڑھنے کے لیے کوئز مکمل کریں۔",
+  uk: "Після перших 40 слів завершіть тест, щоб продовжити.",
+  ne: "पहिला ४० शब्दपछि अगाडि बढ्न क्विज पूरा गर्नुहोस्।",
+  fa: "پس از ۴۰ واژهٔ اول، برای ادامه آزمون را تمام کنید.",
+  ru: "После первых 40 слов завершите тест, чтобы продолжить.",
+  it: "Dopo le prime 40 parole, completa il quiz per continuare."
 };
 const translations: Record<string, Record<string, string>> = {
   "fr": {
@@ -104,7 +134,7 @@ const translations: Record<string, Record<string, string>> = {
     "Tap Again if you want to see this word again soon.": "Touchez « À revoir » pour revoir ce mot bientôt.",
     "Tap Known if you've got it. It'll come back later, less often.": "Touchez « Maîtrisé » si vous connaissez ce mot. Il reviendra plus tard, moins souvent.",
     "Swipe right on the tile, or tap here, to go back a word.": "Balayez la tuile vers la droite ou touchez ici pour revenir au mot précédent.",
-    "Test yourself on the words you've studied. After 40 words, a quiz will appear automatically.": "Testez vos connaissances sur les mots étudiés. Un quiz apparaît automatiquement après 40 mots.",
+    "Take a quiz here or after each study session.": "Faites un quiz ici ou à la fin de chaque séance.",
     "Use this menu to choose the real-life situation you want to practise.": "Utilisez ce menu pour choisir la situation de la vie quotidienne à travailler.",
     "Practise real-life conversations in Dialogue, and use Cheat sheet to review key phrases at a glance.": "Entraînez-vous aux conversations du quotidien dans « Dialogue » et consultez les expressions clés dans « Aide-mémoire ».",
     "In Dialogue, tap any sentence to reveal its meaning.": "Dans « Dialogue », touchez une phrase pour afficher son sens.",
@@ -271,7 +301,7 @@ const translations: Record<string, Record<string, string>> = {
     "Tap Again if you want to see this word again soon.": "Toca « Repasar » para volver a ver esta palabra pronto.",
     "Tap Known if you've got it. It'll come back later, less often.": "Toca « Dominada » si ya conoces la palabra. Volverá a aparecer más adelante, con menos frecuencia.",
     "Swipe right on the tile, or tap here, to go back a word.": "Desliza la ficha hacia la derecha o toca aquí para volver a la palabra anterior.",
-    "Test yourself on the words you've studied. After 40 words, a quiz will appear automatically.": "Ponte a prueba con las palabras estudiadas. Tras 40 palabras, aparecerá una prueba automáticamente.",
+    "Take a quiz here or after each study session.": "Puedes hacer una prueba aquí o al terminar cada sesión de estudio.",
     "Use this menu to choose the real-life situation you want to practise.": "Usa este menú para elegir la situación de la vida real que quieres practicar.",
     "Practise real-life conversations in Dialogue, and use Cheat sheet to review key phrases at a glance.": "Practica conversaciones reales en « Diálogo » y consulta las frases clave en « Guía rápida ».",
     "In Dialogue, tap any sentence to reveal its meaning.": "En « Diálogo », toca cualquier frase para ver su significado.",
@@ -438,7 +468,7 @@ const translations: Record<string, Record<string, string>> = {
     "Tap Again if you want to see this word again soon.": "শব্দটি শিগগির আবার দেখতে চাইলে «আবার অনুশীলন» চাপুন।",
     "Tap Known if you've got it. It'll come back later, less often.": "শব্দটি জানা থাকলে «শেখা হয়েছে» চাপুন। পরে এটি কম ঘন ঘন দেখানো হবে।",
     "Swipe right on the tile, or tap here, to go back a word.": "আগের শব্দে ফিরতে টালিতে ডানদিকে সোয়াইপ করুন অথবা এখানে চাপুন।",
-    "Test yourself on the words you've studied. After 40 words, a quiz will appear automatically.": "শেখা শব্দগুলো যাচাই করুন। ৪০টি শব্দের পর স্বয়ংক্রিয়ভাবে একটি কুইজ আসবে।",
+    "Take a quiz here or after each study session.": "এখানে বা প্রতিটি পড়ার পর্ব শেষে কুইজ দিতে পারেন।",
     "Use this menu to choose the real-life situation you want to practise.": "যে বাস্তব পরিস্থিতি অনুশীলন করতে চান তা এই মেনু থেকে বেছে নিন।",
     "Practise real-life conversations in Dialogue, and use Cheat sheet to review key phrases at a glance.": "«সংলাপ»-এ দৈনন্দিন কথোপকথন অনুশীলন করুন এবং «সহায়িকা»-য় গুরুত্বপূর্ণ বাক্যগুলো এক নজরে দেখুন।",
     "In Dialogue, tap any sentence to reveal its meaning.": "«সংলাপ»-এ যেকোনো বাক্যের অর্থ দেখতে তাতে চাপুন।",
@@ -605,7 +635,7 @@ const translations: Record<string, Record<string, string>> = {
     "Tap Again if you want to see this word again soon.": "اضغط على «مراجعة مجددًا» لرؤية هذه الكلمة مرة أخرى قريبًا.",
     "Tap Known if you've got it. It'll come back later, less often.": "اضغط على «متقنة» إذا كنت تعرف الكلمة. ستظهر لاحقًا بوتيرة أقل.",
     "Swipe right on the tile, or tap here, to go back a word.": "اسحب البلاطة إلى اليمين أو اضغط هنا للعودة إلى الكلمة السابقة.",
-    "Test yourself on the words you've studied. After 40 words, a quiz will appear automatically.": "اختبر نفسك في الكلمات التي درستها. سيظهر اختبار تلقائيًا بعد ٤٠ كلمة.",
+    "Take a quiz here or after each study session.": "يمكنك إجراء اختبار هنا أو بعد كل جلسة دراسة.",
     "Use this menu to choose the real-life situation you want to practise.": "استخدم هذه القائمة لاختيار الموقف اليومي الذي تريد التدرب عليه.",
     "Practise real-life conversations in Dialogue, and use Cheat sheet to review key phrases at a glance.": "تدرب على المحادثات اليومية في «الحوار»، وراجع العبارات الأساسية بسرعة في «ملخص سريع».",
     "In Dialogue, tap any sentence to reveal its meaning.": "في «الحوار»، اضغط على أي جملة لعرض معناها.",
@@ -695,6 +725,8 @@ export function instructionLocale(direction: string): InstructionLocale {
 
 export function translateInstruction(text: string, locale: InstructionLocale): string {
   if (text === swipeTourInstruction && swipeTourTranslations[locale]) return swipeTourTranslations[locale];
+  if (text === screenshotTourInstruction && screenshotTourTranslations[locale]) return screenshotTourTranslations[locale];
+  if (text === quizCheckpointInstruction && quizCheckpointTranslations[locale]) return quizCheckpointTranslations[locale];
   const dictionary = translations[locale] ?? learningTranslations[locale];
   if (!dictionary) return text;
   if (dictionary[text]) return dictionary[text];

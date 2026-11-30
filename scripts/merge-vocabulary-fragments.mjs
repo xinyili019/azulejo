@@ -55,14 +55,31 @@ for (const entry of entries) {
 }
 
 deduped.sort((a, b) => moduleNumber(a.modulo) - moduleNumber(b.modulo) || a.theme.localeCompare(b.theme) || a.portuguese.localeCompare(b.portuguese, "pt"));
+const moduleOne = deduped.filter((entry) => moduleNumber(entry.modulo) === 1);
+const studyOrder = [...spreadThemes(moduleOne), ...deduped.slice(moduleOne.length)];
 
 const output = `import type { VocabularyEntry } from "../types";
 
-export const vocabulary: VocabularyEntry[] = ${JSON.stringify(deduped, null, 2)} satisfies VocabularyEntry[];
+export const vocabulary: VocabularyEntry[] = ${JSON.stringify(studyOrder, null, 2)} satisfies VocabularyEntry[];
 `;
 
 writeFileSync("src/data/vocabulary.ts", output);
 console.log(`Merged ${entries.length} fragment entries into ${deduped.length} deduped vocabulary entries.`);
+
+function spreadThemes(entries) {
+  const themes = new Map();
+  for (const entry of entries) {
+    const themeEntries = themes.get(entry.theme) ?? [];
+    themeEntries.push(entry);
+    themes.set(entry.theme, themeEntries);
+  }
+
+  // Space each theme across the deck in proportion to its size.
+  return [...themes.values()]
+    .flatMap((themeEntries) => themeEntries.map((entry, index) => ({ entry, position: index / themeEntries.length })))
+    .sort((a, b) => a.position - b.position)
+    .map(({ entry }) => entry);
+}
 
 function validateEntry(entry) {
   for (const field of ["id", "modulo", "theme", "portuguese", "english", "zhHans", "zhHant", "source"]) {

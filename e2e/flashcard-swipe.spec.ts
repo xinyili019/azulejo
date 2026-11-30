@@ -103,6 +103,8 @@ test("reveals the next word under a left drag and grades only a completed swipe"
   await expect(preview).toBeVisible();
   await expect(prompt).toHaveText(firstWord!);
   expect(await preview.boundingBox()).toEqual(bounds);
+  const previewFaceBounds = await preview.locator('[data-preview-face="next"]').boundingBox();
+  expect(previewFaceBounds).not.toBeNull();
   const previewPosition = await previewPrompt.boundingBox();
   const dragPosition = await shell.boundingBox();
   expect(dragPosition!.x + dragPosition!.width).toBeLessThan(previewPosition!.x + previewPosition!.width);
@@ -112,6 +114,8 @@ test("reveals the next word under a left drag and grades only a completed swipe"
   await expect(prompt).toHaveText(nextWord!);
   await expect(tile).toHaveAttribute("aria-pressed", "false");
   await expect(preview).toBeHidden();
+  expect(await shell.boundingBox()).toEqual(bounds);
+  expect(await tile.locator(".tile-front").boundingBox()).toEqual(previewFaceBounds);
   expect(await prompt.boundingBox()).toEqual(previewPosition);
   await expect.poll(() => page.evaluate(() => (window as SwipeWindow).swipeSamples.at(-1)?.word)).toBe(nextWord);
   const samples = await page.evaluate(() => (window as SwipeWindow).swipeSamples);

@@ -119,5 +119,8 @@ test("renders every study surface on the shared navy ground", async ({ page }) =
     await page.locator(".review-known").click();
   }
   await expect(page.locator(".milestone-panel")).toBeVisible();
+  const milestoneQuiz = page.locator(".milestone-panel").getByRole("button", { name: "Start quiz" });
+  await expect(milestoneQuiz).toHaveCSS("border-radius", "999px");
+  await expect(milestoneQuiz).toHaveCSS("background-color", "rgb(30, 43, 107)");
   await page.screenshot({ path: "/tmp/azulejo-navy-milestone.png" });
 });

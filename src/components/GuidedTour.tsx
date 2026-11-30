@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 
 interface GuidedTourProps {
   targetSelector: string;
+  allowTargetInteraction?: boolean;
   copy: string;
   step: number;
   totalSteps: number;
@@ -28,7 +29,7 @@ const TARGET_PADDING_PX = 4;
 const VIEWPORT_MARGIN_PX = 12;
 const POPUP_GAP_PX = 10;
 
-export function GuidedTour({ targetSelector, copy, step, totalSteps, labels, onAdvance, onSkip }: GuidedTourProps) {
+export function GuidedTour({ targetSelector, allowTargetInteraction, copy, step, totalSteps, labels, onAdvance, onSkip }: GuidedTourProps) {
   const [targetBounds, setTargetBounds] = useState<TargetBounds | null>(null);
   const [popupPosition, setPopupPosition] = useState<CSSProperties>({ visibility: "hidden" });
   const popupRef = useRef<HTMLDivElement | null>(null);
@@ -128,18 +129,20 @@ export function GuidedTour({ targetSelector, copy, step, totalSteps, labels, onA
         aria-label={labels.continue}
         onClick={onAdvance}
       />
-      <span
-        className="tour-target-blocker"
-        style={{
-          position: "fixed",
-          top: targetBounds.top,
-          left: targetBounds.left,
-          width: targetBounds.width,
-          height: targetBounds.height
-        }}
-        aria-hidden="true"
-      />
-      <div className="tour-popup" ref={popupRef} role="dialog" aria-label={labels.dialog} aria-modal="true" style={popupPosition}>
+      {!allowTargetInteraction && (
+        <span
+          className="tour-target-blocker"
+          style={{
+            position: "fixed",
+            top: targetBounds.top,
+            left: targetBounds.left,
+            width: targetBounds.width,
+            height: targetBounds.height
+          }}
+          aria-hidden="true"
+        />
+      )}
+      <div className="tour-popup" ref={popupRef} role="dialog" aria-label={labels.dialog} aria-modal={!allowTargetInteraction} style={popupPosition}>
         <p>{copy}</p>
         <div className="tour-popup-actions">
           <span className="tour-step-counter">{step + 1} / {totalSteps}</span>

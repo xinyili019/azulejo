@@ -1,5 +1,5 @@
 import { isLearningTranslationLoaded, loadLearningTranslations, translateLearningText } from "./lib/learningTranslations";
-import { translateCopy, translateInstruction } from "./lib/instructionLanguages";
+import { quizCheckpointInstruction, screenshotTourInstruction, translateCopy, translateInstruction } from "./lib/instructionLanguages";
 import { Brain, ChevronLeft, Download, Printer, Save, Search, Settings, Volume2 } from "lucide-react";
 import { type ChangeEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Flashcard } from "./components/Flashcard";
@@ -33,7 +33,7 @@ import {
   type RetrievalReviewResult
 } from "./lib/retrievalReview";
 import { playPortugueseAudio } from "./lib/portugueseAudio";
-import { buildSessionPlan, type VocabularySession } from "./lib/sessionPlan";
+import { buildSessionPlan, REQUIRED_QUIZ_WORD_COUNT } from "./lib/sessionPlan";
 import {
   clearActiveSession,
   exportAll,
@@ -55,6 +55,7 @@ import type {
   Direction,
   LastLocationState,
   ModuleQuizResult,
+  ModuleQuizScope,
   ProgressState,
   SituacaoContentLine,
   VocabularyEntry
@@ -79,11 +80,16 @@ type AppView = "entry" | "study";
 type SituacaoTab = "vocabulario" | "dialogo" | "cartao";
 const DEFAULT_SITUACAO_ID = situacaoGroups[0]?.items[0]?.id ?? "banco";
 const DEFAULT_MODULO = "Módulo 1";
+const MODULE_ONE_ENTRIES = vocabulary.filter((entry) => entry.modulo === DEFAULT_MODULO);
 const RESUME_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const LANGUAGE_SETTING = "translationLanguage";
 const GUIDED_TOUR_SETTING = "guidedTour";
 const MANUAL_TOUR_SETTING = "manualTourCompleted";
 const SITUACAO_TOUR_SETTING = "situacaoTourCompleted";
+const LEGACY_MANUAL_TOUR_STEPS = 7;
+const LEGACY_SITUACAO_TOUR_STEPS = 8;
+const SCREENSHOT_TOUR_STEP = { targetSelector: ".flashcard-screenshot-trigger" } as const;
+const QUIZ_TOUR_STEP = { targetSelector: ".module-quiz-start" } as const;
 const STUDY_TOUR_STEPS = [
   { targetSelector: ".study-entry-back" },
   { targetSelector: ".study-selector-pill" },
@@ -91,7 +97,8 @@ const STUDY_TOUR_STEPS = [
   { targetSelector: ".review-again" },
   { targetSelector: ".review-known" },
   { targetSelector: ".card-previous" },
-  { targetSelector: ".module-quiz-start" }
+  SCREENSHOT_TOUR_STEP,
+  QUIZ_TOUR_STEP
 ] as const;
 const SITUACAO_TOUR_STEPS = [
   ...STUDY_TOUR_STEPS.slice(0, -1),
@@ -109,7 +116,8 @@ const STUDY_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", readonly string[]> = {
     "Tap Again if you want to see this word again soon.",
     "Tap Known if you've got it. It'll come back later, less often.",
     "Swipe right on the tile, or tap here, to go back a word.",
-    "Test yourself on the words you've studied. After 40 words, a quiz will appear automatically."
+    screenshotTourInstruction,
+    "Take a quiz here or after each study session."
   ],
   zhHans: [
     "点击 ‹ 返回并切换“课本”和“场景”。",
@@ -118,7 +126,8 @@ const STUDY_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", readonly string[]> = {
     "如果想很快再看到这个词，请点击“再练习”。",
     "如果已经掌握，请点击“已掌握”。之后它会降低出现频率。",
     "在卡片上向右滑，或点击这里，返回上一个词。",
-    "用小测验检查学过的词。学习 40 个词后，小测验会自动出现。"
+    "点击相机图标，为你今天最喜欢的单词截图。",
+    "点击这里可以参加小测验，每组学习结束后也可以参加。"
   ],
   zhHant: [
     "點擊 ‹ 返回並切換「課本」和「場景」。",
@@ -127,7 +136,8 @@ const STUDY_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", readonly string[]> = {
     "如果想很快再看到這個單字，請點擊「再練習」。",
     "如果已經掌握，請點擊「已掌握」。之後它會降低出現頻率。",
     "在卡片上向右滑，或點擊這裡，返回上一個單字。",
-    "用小測驗檢查學過的單字。學習 40 個單字後，小測驗會自動出現。"
+    "點一下相機圖示，為你今天最喜歡的單字截圖。",
+    "點這裡就能開始小測驗，每組學完後也可以測驗。"
   ]
 };
 const SITUACAO_SELECTOR_TOUR_COPY: Record<"en" | "zhHans" | "zhHant", string> = {
@@ -251,6 +261,7 @@ interface BeforeInstallPromptEvent extends Event {
 interface GuidedTourProgress {
   completed: boolean;
   step: number;
+  mode?: AppMode;
 }
 
 export default function App() {
@@ -369,11 +380,11 @@ export default function App() {
           setGuidedTourProgress(normalizedTour);
           setManualTourCompleted(
             storedManualTourCompleted === true ||
-              (normalizedTour.completed && normalizedTour.step === STUDY_TOUR_STEPS.length)
+              (normalizedTour.completed && normalizedTour.mode === "manual")
           );
           setSituacaoTourCompleted(
             storedSituacaoTourCompleted === true ||
-              (normalizedTour.completed && normalizedTour.step >= SITUACAO_TOUR_STEPS.length)
+              (normalizedTour.completed && normalizedTour.mode === "situacoes")
           );
         }
       )
@@ -485,7 +496,13 @@ export default function App() {
   const modulos = useMemo(() => getModulos(vocabulary), []);
   const wordById = useMemo(() => new Map(wordBank.map((entry) => [entry.id, entry])), []);
   const selectedEntries = useMemo(() => {
-    if (modulo === "all") return shuffleWithRng(vocabulary);
+    if (modulo === "all") {
+      let moduleOneIndex = 0;
+      // Keep Módulo 1's interleaving within the shuffled deck.
+      return shuffleWithRng(vocabulary).map((entry) =>
+        entry.modulo === DEFAULT_MODULO ? MODULE_ONE_ENTRIES[moduleOneIndex++] : entry
+      );
+    }
     return vocabulary.filter((entry) => entry.modulo === modulo);
   }, [modulo]);
   const selectedSituacaoEntries = useMemo(() => getVocabularyForSituacao(situacaoId), [situacaoId]);
@@ -530,11 +547,35 @@ export default function App() {
   const sessionPlan = useMemo(() => buildSessionPlan(selectedEntries), [selectedEntries]);
   const quizScopes = useMemo(() => buildModuleQuizScopes(selectedEntries), [selectedEntries]);
   const currentSession = sessionPlan.sessions[sessionIndex];
+  const requiresCheckpointQuiz = currentSession?.endIndex === REQUIRED_QUIZ_WORD_COUNT;
   const ui = getUiCopy(direction);
   const instructionLang = ui.instructionLocale ?? ui.locale;
   const t = (text: string) => translateInstruction(text, instructionLang);
 
-  const currentStudyEntries = manualQueueOverride ? entriesFromIds(manualQueueOverride.queue, wordById) : currentSession?.entries;
+  const currentStudyEntries = useMemo(
+    () => manualQueueOverride ? entriesFromIds(manualQueueOverride.queue, wordById) : currentSession?.entries,
+    [currentSession, manualQueueOverride, wordById]
+  );
+  const sessionQuizScopes = useMemo<ModuleQuizScope[]>(() => {
+    if (!currentSession || !currentStudyEntries?.length) return [];
+    const { modulo, moduleIndex, startIndex, endIndex } = currentSession;
+    const quizStartIndex = requiresCheckpointQuiz ? 0 : startIndex;
+    let entries = currentStudyEntries;
+    if (requiresCheckpointQuiz) {
+      const previousEntries = manualQueueOverride?.precedingQueue
+        ? entriesFromIds(manualQueueOverride.precedingQueue, wordById)
+        : sessionPlan.modules[moduleIndex].entries.slice(0, startIndex);
+      entries = [...new Map([...previousEntries, ...currentStudyEntries].map((entry) => [entry.id, entry])).values()];
+    }
+    return [{
+      id: `session:${modulo}:${quizStartIndex}-${endIndex}`,
+      label: `${modulo} ${quizStartIndex + 1}-${endIndex}`,
+      modulo,
+      startIndex: quizStartIndex,
+      endIndex,
+      entries
+    }];
+  }, [currentSession, currentStudyEntries, manualQueueOverride, requiresCheckpointQuiz, sessionPlan, wordById]);
   const visibleEntries =
     phase === "sessionAgainFlashcards" ? reviewQueue : currentStudyEntries ?? selectedEntries;
   const firstStudyEntry = visibleEntries[0];
@@ -685,12 +726,12 @@ export default function App() {
     const startsSituacaoFollowup =
       mode === "situacoes" &&
       guidedTourProgress?.completed === true &&
-      guidedTourProgress.step === STUDY_TOUR_STEPS.length &&
+      manualTourCompleted &&
       !situacaoTourCompleted;
     const startsManualFollowup =
       mode === "manual" &&
       guidedTourProgress?.completed === true &&
-      guidedTourProgress.step >= SITUACAO_TOUR_STEPS.length &&
+      situacaoTourCompleted &&
       !manualTourCompleted;
     setManualFollowupStep(startsManualFollowup ? 0 : null);
     setSituacaoFollowupStep(startsSituacaoFollowup ? 0 : null);
@@ -760,7 +801,7 @@ export default function App() {
     const nextStep = guidedTourProgress.step + 1;
     if (appMode === "situacoes" && nextStep === SITUACAO_DIALOGUE_TOUR_STEP) setSituacaoTab("dialogo");
     if (nextStep >= guidedTourTotalSteps) {
-      persistGuidedTour({ completed: true, step: guidedTourTotalSteps });
+      persistGuidedTour({ completed: true, step: guidedTourTotalSteps, mode: appMode });
       if (appMode === "situacoes") completeSituacaoTour();
       else completeManualTour();
       return;
@@ -777,7 +818,7 @@ export default function App() {
       completeSituacaoTour();
       return;
     }
-    persistGuidedTour({ completed: true, step: guidedTourTotalSteps });
+    persistGuidedTour({ completed: true, step: guidedTourTotalSteps, mode: appMode });
     if (appMode === "situacoes") completeSituacaoTour();
     else completeManualTour();
   }
@@ -811,7 +852,8 @@ export default function App() {
     return (
       <GuidedTour
         targetSelector={step.targetSelector}
-        copy={copy}
+        allowTargetInteraction={step === SCREENSHOT_TOUR_STEP}
+        copy={step === QUIZ_TOUR_STEP ? `${copy} ${t(quizCheckpointInstruction)}` : copy}
         step={activeGuidedTourStep}
         totalSteps={guidedTourTotalSteps}
         labels={translateCopy(getGuidedTourLabels(ui.locale), instructionLang)}
@@ -1136,7 +1178,17 @@ export default function App() {
       const matchingSession = sessionPlan.sessions
         .filter((session) => session.entries.some((entry) => savedCards.has(entry.id)))
         .at(-1);
-      restoredSessionIndex = matchingSession?.globalSessionIndex ?? restoredSessionIndex ?? 0;
+      const savedSession = sessionPlan.sessions[restoredSessionIndex ?? -1];
+      // Keep the session position when an existing Módulo 1 queue predates the new card order.
+      const precedingCount = resumeSession.precedingQueue?.length;
+      const savedModuleOneSession = precedingCount === undefined
+        ? savedSession
+        : sessionPlan.sessions.find((session) => session.modulo === DEFAULT_MODULO &&
+            session.startIndex <= precedingCount && precedingCount < session.endIndex);
+      const restoredSession = matchingSession?.modulo === DEFAULT_MODULO && savedModuleOneSession?.modulo === DEFAULT_MODULO
+        ? savedModuleOneSession
+        : matchingSession;
+      restoredSessionIndex = restoredSession?.globalSessionIndex ?? restoredSessionIndex ?? 0;
       setSessionIndex(restoredSessionIndex);
       setSessionAgainIds(resumeSession.againQueue);
       setCardIndex(position);
@@ -1219,26 +1271,26 @@ export default function App() {
     setPhase("sessionRetrievalComplete");
   }
 
-  function continueAfterSession({ skipBoundaryQuiz = false }: { skipBoundaryQuiz?: boolean } = {}) {
+  function continueAfterSession() {
+    if (requiresCheckpointQuiz) {
+      startModuleQuiz(phase === "sessionRetrievalComplete" ? phase : "sessionMilestone", sessionQuizScopes[0]?.id);
+      return;
+    }
+    advanceToNextSession();
+  }
+
+  function advanceToNextSession() {
     const completedSessionIndex = sessionIndex;
     const completedSession = sessionPlan.sessions[completedSessionIndex];
     const nextSession = sessionPlan.sessions[completedSessionIndex + 1];
     const finishedModule = !nextSession || nextSession.moduleIndex !== completedSession?.moduleIndex;
-    const pendingQuizScope = getSessionBoundaryQuizScope(completedSession);
-
     setSessionAgainIds([]);
     setReviewQueue([]);
     setCardIndex(0);
     setRevealed(false);
     setManualQueueOverride(null);
+    setQuizScopeId(null);
     clearPersistedActiveSession();
-
-    if (!skipBoundaryQuiz && pendingQuizScope && !moduleQuizResults[pendingQuizScope.id]) {
-      setQuizScopeId(pendingQuizScope.id);
-      setQuizReturnPhase("sessionRetrievalComplete");
-      setPhase("quiz");
-      return;
-    }
 
     if (finishedModule) {
       setPhase("moduleMilestone");
@@ -1333,12 +1385,8 @@ export default function App() {
     continueAfterModule();
   }
 
-  function continueAfterSessionQuiz() {
-    setQuizScopeId(null);
-    continueAfterSession({ skipBoundaryQuiz: true });
-  }
-
   function handleModuleQuizComplete(result: ModuleQuizResult) {
+    if (result.scopeId === sessionQuizScopes[0]?.id) return;
     setModuleQuizResults((current) => ({
       ...current,
       [result.scopeId]: result
@@ -1395,7 +1443,7 @@ export default function App() {
 
   function getCurrentSessionAgainEntries() {
     const idSet = new Set(sessionAgainIds);
-    return (currentSession?.entries ?? []).filter((entry) => idSet.has(entry.id));
+    return (currentStudyEntries ?? []).filter((entry) => idSet.has(entry.id));
   }
 
   function getCurrentModuleEntries() {
@@ -1415,13 +1463,6 @@ export default function App() {
     return [...quizScopes]
       .reverse()
       .find((scope) => scope.modulo === firstEntry.modulo && scope.endIndex === moduleEntries.length);
-  }
-
-  function getSessionBoundaryQuizScope(session?: VocabularySession) {
-    if (!session) return null;
-    const modulePlan = sessionPlan.modules[session.moduleIndex];
-    if (!modulePlan || session.endIndex >= modulePlan.totalEntries) return null;
-    return quizScopes.find((scope) => scope.modulo === session.modulo && scope.endIndex === session.endIndex) ?? null;
   }
 
   function getNextStandaloneModulo() {
@@ -1800,9 +1841,10 @@ export default function App() {
 
   function renderStudyContent() {
     if (phase === "quiz") {
+      const sessionQuiz = quizReturnPhase === "sessionMilestone" || quizReturnPhase === "sessionRetrievalComplete";
       return (
         <ModuleQuiz
-          scopes={quizScopes}
+          scopes={sessionQuiz ? sessionQuizScopes : quizScopes}
           allEntries={selectedEntries}
           direction={direction}
           initialScopeId={quizScopeId}
@@ -1812,14 +1854,14 @@ export default function App() {
           onCompletionExit={
             quizReturnPhase === "moduleMilestone"
               ? startNewModuleAfterQuiz
-              : quizReturnPhase === "sessionRetrievalComplete"
-                ? continueAfterSessionQuiz
+              : sessionQuiz
+                ? advanceToNextSession
                 : finishModuleQuiz
           }
           completionExitLabel={
             quizReturnPhase === "moduleMilestone"
               ? ui.startNewModule
-              : quizReturnPhase === "sessionRetrievalComplete"
+              : sessionQuiz
                 ? ui.startNextSession
                 : ui.goBack
           }
@@ -1840,23 +1882,25 @@ export default function App() {
       );
     }
 
-    if (phase === "sessionMilestone") {
+    if (phase === "sessionMilestone" || phase === "sessionRetrievalComplete") {
+      const copy = translateCopy(getSessionMilestoneCopy(direction, recognizedCount), instructionLang);
+      const reviewComplete = phase === "sessionRetrievalComplete";
+      const reviewActions = reviewComplete ? copy.actions.slice(0, 1) : getCurrentSessionAgainEntries().length > 0 ? copy.actions : [];
+      const sessionScope = sessionQuizScopes[0];
       return (
         <MilestonePanel
-          title={translateCopy(getSessionMilestoneCopy(direction, recognizedCount), instructionLang).title}
-          actions={
-            getCurrentSessionAgainEntries().length === 0
-              ? [{ id: "continue", label: ui.startNextSession, onClick: continueAfterSession }]
-              : translateCopy(getSessionMilestoneCopy(direction, recognizedCount), instructionLang).actions.map((action) => ({
-                  id: action.id,
-                  label: t(action.label),
-                  onClick:
-                    action.id === REVIEW_MODE.sessionAgainFlashcards
-                      ? startSessionAgainFlashcards
-                      : startSessionTypedReview
-                }))
-          }
-        />
+          title={reviewComplete ? ui.sessionReviewComplete : copy.title}
+          actions={[
+            ...reviewActions.map((action) => ({
+              ...action,
+              onClick: action.id === REVIEW_MODE.sessionAgainFlashcards ? startSessionAgainFlashcards : startSessionTypedReview
+            })),
+            ...(sessionScope ? [{ id: "quiz", label: ui.startQuiz, onClick: () => startModuleQuiz(phase, sessionScope.id) }] : []),
+            ...(!requiresCheckpointQuiz ? [{ id: "continue", label: ui.startNextSession, onClick: continueAfterSession }] : [])
+          ]}
+        >
+          {requiresCheckpointQuiz && <p className="milestone-quiz-note">{t(quizCheckpointInstruction)}</p>}
+        </MilestonePanel>
       );
     }
 
@@ -1889,22 +1933,6 @@ export default function App() {
                   { id: "continue", label: moduleContinueLabel, onClick: continueAfterModule }
                 ]
           }
-        />
-      );
-    }
-
-    if (phase === "sessionRetrievalComplete") {
-      return (
-        <MilestonePanel
-          title={ui.sessionReviewComplete}
-          actions={[
-            {
-              id: REVIEW_MODE.sessionAgainFlashcards,
-              label: translateCopy(getSessionMilestoneCopy(direction, recognizedCount), instructionLang).actions[0].label,
-              onClick: startSessionAgainFlashcards
-            },
-            { id: "continue", label: ui.startNextSession, onClick: continueAfterSession }
-          ]}
         />
       );
     }
@@ -2138,6 +2166,7 @@ function MilestonePanel({ title, actions, children }: MilestonePanelProps) {
             type="button"
             onClick={action.onClick}
           >
+            {action.id === "quiz" && <Brain size={17} aria-hidden="true" />}
             {action.label}
           </button>
         ))}
@@ -2216,7 +2245,15 @@ function normalizeGuidedTourProgress(value: GuidedTourProgress | undefined): Gui
   if (!value || typeof value.completed !== "boolean" || !Number.isInteger(value.step) || value.step < 0) {
     return { completed: false, step: 0 };
   }
-  return { completed: value.completed, step: Math.min(value.step, Math.max(STUDY_TOUR_STEPS.length, SITUACAO_TOUR_STEPS.length)) };
+  const step = Math.min(value.step, Math.max(STUDY_TOUR_STEPS.length, SITUACAO_TOUR_STEPS.length));
+  if (!value.completed) return { completed: false, step };
+  if (value.mode === "manual" || value.mode === "situacoes") return { completed: true, step, mode: value.mode };
+
+  // Previously only the final step count identified which walkthrough was completed.
+  const mode = value.step === LEGACY_MANUAL_TOUR_STEPS ? "manual"
+    : value.step >= LEGACY_SITUACAO_TOUR_STEPS ? "situacoes"
+    : undefined;
+  return { completed: true, step, mode };
 }
 
 function getModuleThemeLabel(modulo: string, locale: "en" | "zhHans" | "zhHant") {

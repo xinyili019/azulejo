@@ -7,6 +7,7 @@ import { situacaoDialogueLines } from "../src/data/situacoes";
 import { vocabulary } from "../src/data/vocabulary";
 import { wordBank } from "../src/data/wordBank";
 import { buildClozeAnswer, buildClozeSentence } from "../src/lib/moduleQuiz";
+import { quizCheckpointInstruction } from "../src/lib/instructionLanguages";
 import { getActiveSession, getProgress, getSetting, importAll } from "../src/lib/storage";
 
 const STUDY_TOUR_COPY = [
@@ -16,7 +17,8 @@ const STUDY_TOUR_COPY = [
   "Tap Again if you want to see this word again soon.",
   "Tap Known if you've got it. It'll come back later, less often.",
   "Swipe right on the tile, or tap here, to go back a word.",
-  "Test yourself on the words you've studied. After 40 words, a quiz will appear automatically."
+  "Tap the camera to screenshot your favourite word today.",
+  `Take a quiz here or after each study session. ${quizCheckpointInstruction}`
 ];
 
 function completeVisibleModuleQuiz() {
@@ -520,7 +522,7 @@ describe("App", () => {
     audioSpy.mockRestore();
   });
 
-  it("runs and persists the seven-step Manual walkthrough", async () => {
+  it("runs and persists the eight-step Manual walkthrough", async () => {
     await importAll({ app: "azulejo", progress: {}, settings: { translationLanguage: "pt-en" } });
     const { unmount } = render(<App />);
 
@@ -528,11 +530,11 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /manual work through/i }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[0])).toBeInTheDocument();
-    expect(screen.getByText("1 / 7")).toBeInTheDocument();
+    expect(screen.getByText("1 / 8")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[1])).toBeInTheDocument();
-    expect(screen.getByText("2 / 7")).toBeInTheDocument();
+    expect(screen.getByText("2 / 8")).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: "Continue tour" })[0]);
 
     expect(await screen.findByText(STUDY_TOUR_COPY[2])).toBeInTheDocument();
@@ -546,11 +548,16 @@ describe("App", () => {
     expect(await screen.findByText(STUDY_TOUR_COPY[5])).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
     expect(await screen.findByText(STUDY_TOUR_COPY[6])).toBeInTheDocument();
-    expect(screen.getByText("7 / 7")).toBeInTheDocument();
+    expect(screen.getByText("7 / 8")).toBeInTheDocument();
+    expect(screen.getByTestId("flashcard-screenshot")).toHaveClass("tour-spotlight-target");
+    fireEvent.click(screen.getByRole("button", { name: "Got it" }));
+
+    expect(await screen.findByText(STUDY_TOUR_COPY[7])).toBeInTheDocument();
+    expect(screen.getByText("8 / 8")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     await waitFor(async () => {
-      expect(await getSetting("guidedTour")).toEqual({ completed: true, step: 7 });
+      expect(await getSetting("guidedTour")).toEqual({ completed: true, step: 8, mode: "manual" });
       expect(screen.queryByRole("dialog", { name: /tour/i })).not.toBeInTheDocument();
     });
 
@@ -560,12 +567,12 @@ describe("App", () => {
     expect(screen.queryByText(STUDY_TOUR_COPY[0])).not.toBeInTheDocument();
   });
 
-  it("shows only steps 1, 2, 7, and 8 on the first Situation entry after Manual", async () => {
+  it("shows only steps 1, 2, 8, and 9 on the first Situation entry after Manual", async () => {
     await importAll({ app: "azulejo", progress: {}, settings: { translationLanguage: "pt-en" } });
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: /manual work through/i }));
-    for (let step = 0; step < 7; step += 1) {
+    for (let step = 0; step < 8; step += 1) {
       fireEvent.click(await screen.findByRole("button", { name: "Got it" }));
     }
     expect(screen.queryByRole("dialog", { name: /tour/i })).not.toBeInTheDocument();
@@ -574,13 +581,13 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /situation learn by real-life/i }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[0])).toBeInTheDocument();
-    expect(screen.getByText("1 / 8")).toBeInTheDocument();
+    expect(screen.getByText("1 / 9")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     expect(
       await screen.findByText("Use this menu to choose the real-life situation you want to practise.")
     ).toBeInTheDocument();
-    expect(screen.getByText("2 / 8")).toBeInTheDocument();
+    expect(screen.getByText("2 / 9")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     expect(
@@ -588,11 +595,11 @@ describe("App", () => {
         "Practise real-life conversations in Dialogue, and use Cheat sheet to review key phrases at a glance."
       )
     ).toBeInTheDocument();
-    expect(screen.getByText("7 / 8")).toBeInTheDocument();
+    expect(screen.getByText("8 / 9")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     expect(await screen.findByText("In Dialogue, tap any sentence to reveal its meaning.")).toBeInTheDocument();
-    expect(screen.getByText("8 / 8")).toBeInTheDocument();
+    expect(screen.getByText("9 / 9")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     await waitFor(async () => {
@@ -605,12 +612,12 @@ describe("App", () => {
     expect(screen.queryByRole("dialog", { name: /tour/i })).not.toBeInTheDocument();
   });
 
-  it("shows only steps 1, 2, and 7 on the first Manual entry after Situation", async () => {
+  it("shows only steps 1, 2, and 8 on the first Manual entry after Situation", async () => {
     await importAll({ app: "azulejo", progress: {}, settings: { translationLanguage: "pt-en" } });
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: /situation learn by real-life/i }));
-    for (let step = 0; step < 8; step += 1) {
+    for (let step = 0; step < 9; step += 1) {
       fireEvent.click(await screen.findByRole("button", { name: "Got it" }));
     }
     expect(screen.queryByRole("dialog", { name: /tour/i })).not.toBeInTheDocument();
@@ -619,15 +626,15 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /manual work through/i }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[0])).toBeInTheDocument();
-    expect(screen.getByText("1 / 7")).toBeInTheDocument();
+    expect(screen.getByText("1 / 8")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[1])).toBeInTheDocument();
-    expect(screen.getByText("2 / 7")).toBeInTheDocument();
+    expect(screen.getByText("2 / 8")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
-    expect(await screen.findByText(STUDY_TOUR_COPY[6])).toBeInTheDocument();
-    expect(screen.getByText("7 / 7")).toBeInTheDocument();
+    expect(await screen.findByText(STUDY_TOUR_COPY[7])).toBeInTheDocument();
+    expect(screen.getByText("8 / 8")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     await waitFor(async () => {
@@ -640,20 +647,33 @@ describe("App", () => {
     expect(screen.queryByRole("dialog", { name: /tour/i })).not.toBeInTheDocument();
   });
 
-  it("adds Dialogue and Cheat sheet guidance to the eight-step Situações walkthrough", async () => {
+  it("keeps a legacy eight-step completion associated with Situações", async () => {
+    await importAll({ app: "azulejo", progress: {}, settings: { guidedTour: { completed: true, step: 8 } } });
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: /situation learn by real-life/i }));
+    await screen.findByRole("tab", { name: "Dialogue" });
+    expect(screen.queryByRole("dialog", { name: /tour/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /back to modes/i }));
+    fireEvent.click(screen.getByRole("button", { name: /manual work through/i }));
+    expect(await screen.findByText("1 / 8")).toBeInTheDocument();
+  });
+
+  it("adds Dialogue and Cheat sheet guidance to the nine-step Situações walkthrough", async () => {
     await importAll({ app: "azulejo", progress: {}, settings: { translationLanguage: "pt-en" } });
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /situation learn by real-life/i }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[0])).toBeInTheDocument();
-    expect(screen.getByText("1 / 8")).toBeInTheDocument();
+    expect(screen.getByText("1 / 9")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
     expect(
       await screen.findByText("Use this menu to choose the real-life situation you want to practise.")
     ).toBeInTheDocument();
-    expect(screen.getByText("2 / 8")).toBeInTheDocument();
+    expect(screen.getByText("2 / 9")).toBeInTheDocument();
 
-    for (let step = 2; step < 7; step += 1) {
+    for (let step = 2; step < 8; step += 1) {
       fireEvent.click(screen.getByRole("button", { name: "Got it" }));
     }
 
@@ -662,23 +682,23 @@ describe("App", () => {
         "Practise real-life conversations in Dialogue, and use Cheat sheet to review key phrases at a glance."
       )
     ).toBeInTheDocument();
-    expect(screen.getByText("7 / 8")).toBeInTheDocument();
+    expect(screen.getByText("8 / 9")).toBeInTheDocument();
     expect(document.querySelectorAll(".situacao-conversation-tab.tour-spotlight-target")).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: "Got it" }));
 
     expect(await screen.findByText("In Dialogue, tap any sentence to reveal its meaning.")).toBeInTheDocument();
-    expect(screen.getByText("8 / 8")).toBeInTheDocument();
+    expect(screen.getByText("9 / 9")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Dialogue" })).toHaveAttribute("aria-selected", "true");
     fireEvent.click(screen.getByRole("button", { name: "Skip tour" }));
 
     await waitFor(async () => {
-      expect(await getSetting("guidedTour")).toEqual({ completed: true, step: 8 });
+      expect(await getSetting("guidedTour")).toEqual({ completed: true, step: 9, mode: "situacoes" });
     });
     fireEvent.click(screen.getByRole("button", { name: /settings/i }));
     fireEvent.click(screen.getByRole("button", { name: "Replay tour" }));
 
     expect(await screen.findByText(STUDY_TOUR_COPY[0])).toBeInTheDocument();
-    expect(screen.getByText("1 / 8")).toBeInTheDocument();
+    expect(screen.getByText("1 / 9")).toBeInTheDocument();
   });
 
   it.each([
@@ -686,6 +706,7 @@ describe("App", () => {
       direction: "pt-zh-hans" as const,
       mode: "课本",
       copy: "点击 ‹ 返回并切换“课本”和“场景”。",
+      screenshotCopy: "点击相机图标，为你今天最喜欢的单词截图。",
       settings: "设置",
       skip: "跳过导览",
       replay: "重新查看导览"
@@ -694,11 +715,12 @@ describe("App", () => {
       direction: "pt-zh-hant" as const,
       mode: "課本",
       copy: "點擊 ‹ 返回並切換「課本」和「場景」。",
+      screenshotCopy: "點一下相機圖示，為你今天最喜歡的單字截圖。",
       settings: "設定",
       skip: "略過導覽",
       replay: "重新查看導覽"
     }
-  ])("localizes every walkthrough control for $direction", async ({ direction, mode, copy, settings, skip, replay }) => {
+  ])("localizes every walkthrough control for $direction", async ({ direction, mode, copy, screenshotCopy, settings, skip, replay }) => {
     await importAll({ app: "azulejo", progress: {}, settings: {} });
     render(<App />);
 
@@ -706,7 +728,11 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${mode}`) }));
     expect(await screen.findByText(copy)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: skip })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "了解" })).toBeInTheDocument();
+    for (let step = 0; step < 6; step += 1) {
+      fireEvent.click(await screen.findByRole("button", { name: "了解" }));
+    }
+    expect(await screen.findByText(screenshotCopy)).toBeInTheDocument();
+    expect(screen.getByTestId("flashcard-screenshot")).toHaveClass("tour-spotlight-target");
     fireEvent.click(screen.getByRole("button", { name: skip }));
     fireEvent.click(screen.getByRole("button", { name: settings }));
     expect(screen.getByRole("button", { name: replay })).toBeInTheDocument();
@@ -757,20 +783,25 @@ describe("App", () => {
   });
 
   it("uses a right tile swipe only to revisit the previous word without changing progress", async () => {
+    const restored = vi.spyOn(window.history, "replaceState");
     render(<App />);
+    await waitFor(() => expect(restored).toHaveBeenCalledWith({ azulejoView: "home" }, ""));
+    restored.mockRestore();
     toggleAutoAudio();
 
     let tile = screen.getByRole("button", { name: /reveal/i });
     const swipe = (start: { x: number; y: number }, end: { x: number; y: number }) => {
       const shell = tile.closest(".tile-shell")!;
+      Object.defineProperty(shell, "offsetWidth", { configurable: true, value: 320 });
       for (const [phase, point] of [["down", start], ["move", end], ["up", end]] as const) {
         const event = new MouseEvent(`pointer${phase}`, { bubbles: true, clientX: point.x, clientY: point.y });
         Object.defineProperties(event, { pointerId: { value: 1 }, pointerType: { value: "touch" } });
-        fireEvent(shell, event);
+        fireEvent(tile, event);
       }
       const transition = new Event("transitionend", { bubbles: true });
       Object.defineProperty(transition, "propertyName", { value: "transform" });
       fireEvent(shell, transition);
+      tile = screen.getByRole("button", { name: /reveal/i });
     };
 
     swipe({ x: 20, y: 200 }, { x: 120, y: 215 });
@@ -822,7 +853,7 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: /reveal/i })).toHaveTextContent(vocabulary[20].portuguese);
   }, 10_000);
 
-  it("opens the first module quiz after the 40-word session boundary", () => {
+  it("offers an optional quiz at 20 words and requires a quiz on the first 40 words", () => {
     render(<App />);
     toggleAutoAudio();
 
@@ -831,21 +862,48 @@ describe("App", () => {
       fireEvent.click(screen.getByRole("button", { name: /known/i }));
     }
 
-    fireEvent.click(screen.getByRole("button", { name: "Start next session" }));
+    expect(screen.getByRole("heading", { name: /you have recognized 20 words/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start next session" })).toBeEnabled();
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.9999);
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Start quiz" }));
+      expect(screen.getByText(buildClozeSentence(vocabulary[0]))).toBeInTheDocument();
+      expect(screen.getByText("1 / 20")).toBeInTheDocument();
+      expect(screen.queryByLabelText(/quiz scope/i)).not.toBeInTheDocument();
+      expect(document.querySelector(".module-control")).not.toBeInTheDocument();
+      expect(document.querySelector(".language-control")).not.toBeInTheDocument();
+      completeVisibleModuleQuiz();
+      expect(screen.getByText("Módulo 1 1-20")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Start next session" }));
+    } finally {
+      random.mockRestore();
+    }
+    expect(screen.getByRole("button", { name: /reveal/i })).toHaveTextContent(vocabulary[20].portuguese);
 
     for (let index = 20; index < 40; index += 1) {
       fireEvent.click(screen.getByRole("button", { name: /reveal/i }));
       fireEvent.click(screen.getByRole("button", { name: /known/i }));
     }
 
-    fireEvent.click(screen.getByRole("button", { name: "Start next session" }));
+    expect(screen.getByText(quizCheckpointInstruction)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start next session" })).not.toBeInTheDocument();
+    const checkpointRandom = vi.spyOn(Math, "random").mockReturnValue(0.9999);
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Start quiz" }));
+      expect(screen.getByText(buildClozeSentence(vocabulary[0]))).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Exit quiz" }));
+      fireEvent.click(screen.getByRole("button", { name: "Tap again to exit" }));
+      expect(screen.queryByRole("button", { name: "Start next session" })).not.toBeInTheDocument();
 
-    expect(screen.queryByLabelText(/quiz scope/i)).not.toBeInTheDocument();
-    expect(document.querySelector(".module-control")).not.toBeInTheDocument();
-    expect(document.querySelector(".language-control")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Exit quiz" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /fresh 20/i })).not.toBeInTheDocument();
-  }, 10_000);
+      fireEvent.click(screen.getByRole("button", { name: "Start quiz" }));
+      completeVisibleModuleQuiz();
+      expect(screen.getByText("Módulo 1 1-40")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Start next session" }));
+      expect(screen.getByRole("button", { name: /reveal/i })).toHaveTextContent(vocabulary[40].portuguese);
+    } finally {
+      checkpointRandom.mockRestore();
+    }
+  }, 15_000);
 
   it("starts the quiz for the active flashcard's scope when reviewing a later session", async () => {
     const now = new Date().toISOString();
@@ -945,17 +1003,19 @@ describe("App", () => {
       fireEvent.click(screen.getByRole("button", { name: /reveal/i }));
       fireEvent.click(screen.getByRole("button", { name: /known/i }));
 
+      if (screen.queryByText(quizCheckpointInstruction)) {
+        fireEvent.click(screen.getByRole("button", { name: "Start quiz" }));
+        completeVisibleModuleQuiz();
+      }
       const startNextSession = screen.queryByRole("button", { name: "Start next session" });
       if (startNextSession) {
         fireEvent.click(startNextSession);
-        if (screen.queryByRole("list", { name: /multiple choice answers/i })) {
-          completeVisibleModuleQuiz();
-          fireEvent.click(screen.getByRole("button", { name: "Start next session" }));
-        }
       }
     }
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Start quiz" }).at(-1) as HTMLElement);
+    const moduleQuiz = screen.getByRole("button", { name: "Start quiz" });
+    expect(moduleQuiz).toHaveClass("milestone-quiz-action");
+    fireEvent.click(moduleQuiz);
     expect(screen.queryByLabelText(/quiz scope/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Exit quiz" }));
     fireEvent.click(screen.getByRole("button", { name: "Tap again to exit" }));
