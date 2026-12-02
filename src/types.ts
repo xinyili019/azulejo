@@ -31,6 +31,7 @@ export interface SituacaoGroup {
   items: Array<{
     id: string;
     label: string;
+    section?: string;
   }>;
 }
 

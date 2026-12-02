@@ -1,5 +1,5 @@
 import { translateLearningText } from "./learningTranslations";
-import type { Direction, ProgressState, VocabularyEntry } from "../types";
+import type { Direction, ProgressState, SituacaoGroup, VocabularyEntry } from "../types";
 import { getCardProgress } from "./progress";
 import { getPortugueseDisplayText } from "./portugueseDisplay";
 
@@ -10,6 +10,16 @@ export interface FilterOptions {
 
 export function getModulos(entries: VocabularyEntry[]) {
   return Array.from(new Set(entries.map((entry) => entry.modulo).filter((modulo): modulo is string => Boolean(modulo))));
+}
+
+export function getSituacaoSections(group: SituacaoGroup) {
+  const sections = new Map<string | undefined, SituacaoGroup["items"]>();
+  for (const item of group.items) {
+    const items = sections.get(item.section) ?? [];
+    items.push(item);
+    sections.set(item.section, items);
+  }
+  return Array.from(sections, ([label, items]) => ({ label, items }));
 }
 
 export function filterEntries(

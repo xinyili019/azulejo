@@ -101,6 +101,21 @@ describe("situation examples", () => {
 });
 
 describe("complete situation content", () => {
+  it("keeps a location question and avoids repeating dialogue lines in professional cheat sheets", () => {
+    const professionalIds = new Set(situacaoGroups.find((group) => group.label === "Contextos profissionais")?.items.map((item) => item.id));
+    const cheatSheet = situacaoCheatSheetLines.filter((line) => professionalIds.has(line.situacao));
+    const locationQuestions = cheatSheet.filter((line) => line.pt.startsWith("Onde posso encontrar "));
+    expect(locationQuestions.map((line) => line.pt)).toEqual(["Onde posso encontrar o elevador de serviço?"]);
+
+    const normalize = (text: string) => text.toLocaleLowerCase("pt-PT").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const dialogueLines = new Set(
+      situacaoDialogueLines
+        .filter((line) => professionalIds.has(line.situacao))
+        .map((line) => `${line.situacao}:${normalize(line.pt)}`)
+    );
+    expect(cheatSheet.filter((line) => dialogueLines.has(`${line.situacao}:${normalize(line.pt)}`))).toEqual([]);
+  });
+
   it.each(allSituationIds)("provides at least 20 dialogue and Cartao lines for %s", (situacao) => {
     expect(situacaoDialogueLines.filter((line) => line.situacao === situacao).length).toBeGreaterThanOrEqual(20);
     expect(situacaoCheatSheetLines.filter((line) => line.situacao === situacao).length).toBeGreaterThanOrEqual(20);

@@ -453,7 +453,7 @@ describe("App", () => {
     expect(screen.getByRole("tab", { name: "Vocabulary" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("progressbar", { name: "Bureaucracy readiness" })).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Practical life readiness" })).toBeInTheDocument();
-    expect(screen.getByRole("progressbar", { name: "Work readiness" })).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Professional contexts readiness" })).toBeInTheDocument();
 
     const bureaucracySection = screen.getByText("Bureaucracy").closest("details");
     expect(bureaucracySection).not.toHaveAttribute("open");
@@ -467,6 +467,46 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: "Cheat sheet" }));
     expect(screen.getByRole("button", { name: "Print" })).toBeInTheDocument();
+  });
+
+  it("organizes professional contexts in order and opens a new workplace lesson", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: /back to modes/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^situation/i }));
+    const selector = screen.getByRole("combobox", { name: "Situação" });
+    const sections = Array.from(selector.querySelectorAll<HTMLOptGroupElement>('optgroup[label^="Contextos profissionais"]'));
+    expect(sections.map((section) => section.label.replace("Contextos profissionais › ", ""))).toEqual([
+      "Restauração e hotelaria",
+      "Transportes e logística",
+      "Limpeza e manutenção",
+      "Comércio e atendimento ao público",
+      "Administração e trabalho de escritório",
+      "Saúde e cuidados pessoais",
+      "Tecnologia e serviços especializados"
+    ]);
+    expect(sections.every((section) => section.querySelector("option"))).toBe(true);
+    for (const name of [
+      "Food service · Restauração",
+      "Hospitality · Hotelaria",
+      "Deliveries · Entregas",
+      "Cleaning · Limpezas",
+      "Construction · Construção",
+      "Office · Escritório"
+    ]) {
+      expect(within(selector).getByRole("option", { name })).toBeInTheDocument();
+    }
+
+    fireEvent.click(screen.getByText("Professional contexts", { selector: ".situacao-readiness-group-name" }));
+    expect(screen.getByRole("heading", { name: "Administration and office operations" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Technology and specialist services" })).toBeVisible();
+
+    fireEvent.change(selector, { target: { value: "trabalho_apoio_tecnico" } });
+    expect(screen.getByRole("button", { name: /reveal/i })).toHaveTextContent("o pedido de suporte");
+    fireEvent.click(screen.getByRole("tab", { name: "Dialogue" }));
+    expect(screen.getByText("Apoio técnico, bom dia. Em que posso ajudar?")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Cheat sheet" }));
+    expect(screen.getByText("Que equipamento está a dar problemas?")).toBeInTheDocument();
   });
 
   it("alternates dialogue speakers, toggles translations, and plays every line in order", () => {

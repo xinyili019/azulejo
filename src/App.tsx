@@ -13,7 +13,7 @@ import { situacaoCheatSheetLines, situacaoDialogueLines, situacaoGroups, situaca
 import { vocabulary } from "./data/vocabulary";
 import { getVocabularyForSituacao, situacaoVocabulary, wordBank, WORDBANK_VERSION } from "./data/wordBank";
 import { AUTHORSHIP_FINGERPRINT, AUTHORSHIP_OWNER } from "./lib/authorshipFingerprint";
-import { getModulos } from "./lib/filtering";
+import { getModulos, getSituacaoSections } from "./lib/filtering";
 import { getUiCopy } from "./lib/i18n";
 import {
   getFinalMilestoneCopy,
@@ -216,11 +216,15 @@ const SITUACAO_TARGET_LABELS: Record<string, Record<"en" | "zhHans" | "zhHant", 
   seguranca_social: { en: "social security", zhHans: "社会保障", zhHant: "社會保障" },
   arrendamento: { en: "renting", zhHans: "租房", zhHant: "租屋" },
   transportes: { en: "transport", zhHans: "交通", zhHant: "交通" },
-  trabalho_hotelaria: { en: "hotel work", zhHans: "酒店工作", zhHant: "酒店工作" },
-  trabalho_restauracao: { en: "restaurant work", zhHans: "餐饮工作", zhHant: "餐飲工作" },
-  trabalho_limpezas: { en: "cleaning work", zhHans: "清洁工作", zhHant: "清潔工作" },
-  trabalho_construcao: { en: "construction work", zhHans: "建筑工作", zhHant: "建築工作" },
-  trabalho_entregas: { en: "delivery work", zhHans: "外送工作", zhHant: "外送工作" },
+  trabalho_hotelaria: { en: "Hospitality", zhHans: "酒店工作", zhHant: "酒店工作" },
+  trabalho_restauracao: { en: "Food service", zhHans: "餐饮工作", zhHant: "餐飲工作" },
+  trabalho_limpezas: { en: "Cleaning", zhHans: "清洁工作", zhHant: "清潔工作" },
+  trabalho_construcao: { en: "Construction", zhHans: "建筑工作", zhHant: "建築工作" },
+  trabalho_entregas: { en: "Deliveries", zhHans: "外送工作", zhHant: "外送工作" },
+  trabalho_loja: { en: "shop and customer service", zhHans: "商店与顾客服务", zhHant: "商店與顧客服務" },
+  trabalho_escritorio: { en: "Office", zhHans: "办公室工作", zhHant: "辦公室工作" },
+  trabalho_clinica: { en: "clinic reception", zhHans: "诊所前台", zhHant: "診所櫃檯" },
+  trabalho_apoio_tecnico: { en: "technical support", zhHans: "技术支持", zhHant: "技術支援" },
   veterinario: { en: "vet", zhHans: "兽医", zhHant: "獸醫" },
   ginasio: { en: "gym", zhHans: "健身房", zhHant: "健身房" },
   convivio: { en: "social gathering", zhHans: "聚会", zhHant: "聚會" },
@@ -245,7 +249,14 @@ const SITUACAO_TARGET_LABELS: Record<string, Record<"en" | "zhHans" | "zhHant", 
 const SITUACAO_GROUP_LABELS: Record<string, Record<"en" | "zhHans" | "zhHant", string>> = {
   Burocracia: { en: "Bureaucracy", zhHans: "行政办事", zhHant: "行政辦事" },
   "Vida prática": { en: "Practical life", zhHans: "日常生活", zhHant: "日常生活" },
-  Trabalho: { en: "Work", zhHans: "工作", zhHant: "工作" }
+  "Contextos profissionais": { en: "Professional contexts", zhHans: "职场情境", zhHant: "職場情境" },
+  "Restauração e hotelaria": { en: "Food service and hospitality", zhHans: "餐饮与酒店", zhHant: "餐飲與旅宿" },
+  "Transportes e logística": { en: "Transport and logistics", zhHans: "运输与物流", zhHant: "運輸與物流" },
+  "Limpeza e manutenção": { en: "Cleaning and maintenance", zhHans: "清洁与维护", zhHant: "清潔與維護" },
+  "Comércio e atendimento ao público": { en: "Retail and customer service", zhHans: "零售与顾客服务", zhHant: "零售與顧客服務" },
+  "Administração e trabalho de escritório": { en: "Administration and office operations", zhHans: "行政与办公", zhHant: "行政與辦公" },
+  "Saúde e cuidados pessoais": { en: "Health and personal care", zhHans: "医疗与个人护理", zhHant: "醫療與個人照護" },
+  "Tecnologia e serviços especializados": { en: "Technology and specialist services", zhHans: "技术与专业服务", zhHant: "技術與專業服務" }
 };
 
 interface RetrievalState {
@@ -1580,15 +1591,18 @@ export default function App() {
         value={situacaoId}
         onChange={(event) => setSituacaoId(event.target.value)}
       >
-        {situacaoGroups.map((group) => (
-          <optgroup key={group.label} label={getSituacaoGroupSelectorLabel(group.label, ui.locale, t)}>
-            {group.items.map((item) => (
+        {situacaoGroups.flatMap((group) => getSituacaoSections(group).map((section) => (
+          <optgroup
+            key={section.label ?? group.label}
+            label={section.label ? `${group.label} › ${section.label}` : getSituacaoGroupSelectorLabel(group.label, ui.locale, t)}
+          >
+            {section.items.map((item) => (
               <option key={item.id} value={item.id}>
                 {getSituacaoSelectorLabel(item.id, item.label, ui.locale, t)}
               </option>
             ))}
           </optgroup>
-        ))}
+        )))}
       </select>
     );
   }
